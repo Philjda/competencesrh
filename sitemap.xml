@@ -8,10 +8,10 @@
   <url><loc>https://competencesrh.fr/organisation-ia.html</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://competencesrh.fr/competences.html</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://competencesrh.fr/competences-tacites.html</loc><lastmod>2026-10-02</lastmod><priority>0.7</priority></url>
-  <url><loc>https://competencesrh.fr/analyse-donnees-rh.html</loc><lastmod>2026-11-28</lastmod><priority>0.9</priority></url>
+  <url><loc>https://competencesrh.fr/analyse-donnees-rh.html</loc><lastmod>2026-11-30</lastmod><priority>0.9</priority></url>
   <url><loc>https://competencesrh.fr/conformite.html</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://competencesrh.fr/modelisation-donnees-rh.html</loc><lastmod>2026-08-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://competencesrh.fr/data-rh.html</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
+  <url><loc>https://competencesrh.fr/data-rh.html</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://competencesrh.fr/turnover.html</loc><lastmod>2026-11-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://competencesrh.fr/lexique.html</loc><lastmod>2026-08-04</lastmod><priority>0.7</priority></url>
   <url><loc>https://competencesrh.fr/contact.html</loc><lastmod>2026-08-04</lastmod><priority>0.6</priority></url>
@@ -83,16 +83,16 @@
   <url><loc>https://competencesrh.fr/semantic-search/vector-database-rh.html</loc><lastmod>2026-08-04</lastmod><priority>0.7</priority></url>
   <url><loc>https://competencesrh.fr/semantic-search/rag.html</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
   
-  <url><loc>https://competencesrh.fr/automatisation.html</loc><lastmod>2026-11-28</lastmod><priority>0.9</priority></url>
-  <url><loc>https://competencesrh.fr/automatisation/avantages-automatisation.html</loc><lastmod>2026-08-04</lastmod><priority>0.6</priority></url>
-  <url><loc>https://competencesrh.fr/automatisation/experience-collaborateur.html</loc><lastmod>2026-08-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://competencesrh.fr/automatisation/outils-automatisation-rh.html</loc><lastmod>2026-08-04</lastmod><priority>0.6</priority></url>
-  <url><loc>https://competencesrh.fr/automatisation/processus-gepp-pme.html</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
-  <url><loc>https://competencesrh.fr/automatisation/processus-rh-conges.html</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
-  <url><loc>https://competencesrh.fr/automatisation/processus-rh-pme.html</loc><lastmod>2026-08-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://competencesrh.fr/automatisation.html</loc><lastmod>2026-11-30</lastmod><priority>0.9</priority></url>
+  <url><loc>https://competencesrh.fr/automatisation/avantages-automatisation.html</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://competencesrh.fr/automatisation/experience-collaborateur.html</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://competencesrh.fr/automatisation/outils-automatisation-rh.html</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://competencesrh.fr/automatisation/processus-gepp-pme.html</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://competencesrh.fr/automatisation/processus-rh-conges.html</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://competencesrh.fr/automatisation/processus-rh-pme.html</loc><lastmod>2026-08-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://competencesrh.fr/automatisation/processus-rh-recrutement.html</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://competencesrh.fr/automatisation/recrutement-automatise.html</loc><lastmod>2026-08-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://competencesrh.fr/automatisation/cas-pratiques-pme.html</loc><lastmod>2026-08-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://competencesrh.fr/automatisation/cas-pratiques-pme.html</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://competencesrh.fr/automatisation/workflow-rh-pme.html</loc><lastmod>2026-08-04</lastmod><priority>0.6</priority></url>
   <url><loc>https://competencesrh.fr/automatisation/processus-rh-formation.html</loc><lastmod>2026-08-04</lastmod><priority>0.6</priority></url>
   <url><loc>https://competencesrh.fr/automatisation/entretiens-annuels-data.html</loc><lastmod>2026-08-04</lastmod><priority>0.6</priority></url>
