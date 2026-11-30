@@ -1,33 +1,61 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Analyse de données RH en PME : méthode, indicateurs, outils | CompétencesRH</title>
-  <meta name="description" content="Turnover, absentéisme, masse salariale : une méthode en 4 étapes pour fiabiliser vos données RH, choisir vos indicateurs et en tirer des décisions, dans un cadre RGPD maîtrisé.">
-  <link rel="canonical" href="https://competencesrh.fr/analyse-donnees-rh.html">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Data RH en PME : données, usages et pilotage | CompétencesRH</title>
+
+  <meta
+    name="description"
+    content="Data RH en PME : recensez vos données de paie, DSN, SIRH et absences, constituez un socle fiable et passez au people analytics. Sources, gouvernance et accompagnement."
+  />
+
+  <link
+    rel="canonical"
+    href="https://competencesrh.fr/data-rh.html"
+  />
 
   <!--
     Chargement conditionnel des outils de mesure.
+
     À relier à votre dispositif de gestion du consentement :
     appeler window.crhActiverMesure() après acceptation.
-    Ce script ne remplace pas une CMP.
+
+    Ce script ne remplace pas une CMP :
+    le recueil, la durée de validité et le retrait du consentement
+    doivent être gérés par le dispositif du site.
   -->
   <script>
     (function () {
       var charge = false;
+
       window.crhActiverMesure = function () {
         if (charge) return;
         charge = true;
+
         (function (c, l, a, r, i, t, y) {
-          c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
-          t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
-          y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+          c[a] = c[a] || function () {
+            (c[a].q = c[a].q || []).push(arguments);
+          };
+
+          t = l.createElement(r);
+          t.async = 1;
+          t.src = "https://www.clarity.ms/tag/" + i;
+
+          y = l.getElementsByTagName(r)[0];
+          y.parentNode.insertBefore(t, y);
         })(window, document, "clarity", "script", "ymacclcqrb");
+
         window.dataLayer = window.dataLayer || [];
-        window.gtag = function () { window.dataLayer.push(arguments); };
+
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+
         window.gtag("js", new Date());
         window.gtag("config", "G-3ZT1R1H6RV");
+
         var g = document.createElement("script");
         g.async = true;
         g.src = "https://www.googletagmanager.com/gtag/js?id=G-3ZT1R1H6RV";
@@ -36,26 +64,115 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="https://competencesrh.fr/style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&display=swap"
+    rel="stylesheet"
+  />
 
   <style>
-    .table-wrap{overflow-x:auto;margin:2rem 0;}
-    .data-table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.55;min-width:640px;}
-    .data-table caption{text-align:left;font-family:var(--font-head,'Syne',sans-serif);font-weight:700;margin-bottom:.75rem;}
-    .data-table th,.data-table td{padding:.75rem .9rem;border-bottom:1px solid rgba(128,128,128,.25);text-align:left;vertical-align:top;}
-    .data-table th{font-family:var(--font-head,'Syne',sans-serif);font-weight:700;}
-    .author-box{margin-top:1.5rem;font-size:.9rem;opacity:.9;}
-    .case-box,.limits-box{border-left:4px solid var(--accent);padding:1.5rem 1.75rem;margin:2rem 0;border-radius:8px;background:rgba(128,128,128,.06);}
-    .case-box .case-tag{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;opacity:.75;}
-    .case-box ol,.limits-box ul{line-height:1.8;padding-left:1.2rem;}
-    .limits-box h3{margin:0 0 1rem;}
-    .card h3 a{color:inherit;}
-    .faq-item{margin-bottom:1.5rem;border-bottom:1px solid rgba(128,128,128,.25);padding-bottom:1rem;}
-    .faq-item summary{font-weight:700;cursor:pointer;font-family:var(--font-head,'Syne',sans-serif);}
-    .faq-item p{margin-top:1rem;}
+    .table-wrap {
+      overflow-x: auto;
+      margin: 2rem 0;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .92rem;
+      line-height: 1.55;
+      min-width: 640px;
+    }
+
+    .data-table caption {
+      text-align: left;
+      font-family: var(--font-head, 'Syne', sans-serif);
+      font-weight: 700;
+      margin-bottom: .75rem;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: .75rem .9rem;
+      border-bottom: 1px solid rgba(128, 128, 128, .25);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .data-table th {
+      font-family: var(--font-head, 'Syne', sans-serif);
+      font-weight: 700;
+    }
+
+    .data-example {
+      margin: 2rem 0;
+      padding: clamp(1.25rem, 4vw, 2.5rem);
+      border: 1px solid rgba(128, 128, 128, .35);
+      background: rgba(128, 128, 128, .06);
+    }
+
+    .data-example h3 {
+      margin-bottom: 1rem;
+    }
+
+    .data-example ul,
+    .data-content-list {
+      padding-left: 1.25rem;
+      line-height: 1.8;
+    }
+
+    .data-example li,
+    .data-content-list li {
+      margin-bottom: .65rem;
+    }
+
+    .data-note {
+      font-size: .9rem;
+      line-height: 1.7;
+      opacity: .8;
+    }
+
+    .data-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem 1.25rem;
+      margin-top: 1.5rem;
+      font-size: .9rem;
+      line-height: 1.7;
+    }
+
+    .data-summary a {
+      text-underline-offset: .2em;
+    }
+
+    .offer-details {
+      margin-top: 1rem;
+      line-height: 1.7;
+    }
+
+    .offer-details p + p {
+      margin-top: .65rem;
+    }
+
+    .data-faq-item {
+      margin-bottom: 2rem;
+    }
+
+    .data-faq-item h3 {
+      margin-bottom: .75rem;
+    }
+
+    section[id] {
+      scroll-margin-top: 6rem;
+    }
   </style>
 
   <script type="application/ld+json">
@@ -63,24 +180,67 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Article",
-        "@id": "https://competencesrh.fr/analyse-donnees-rh.html#article",
-        "mainEntityOfPage": "https://competencesrh.fr/analyse-donnees-rh.html",
-        "headline": "Analyse de données RH en PME : méthode, indicateurs, outils",
-        "description": "Méthode en 4 étapes pour fiabiliser les données RH d'une PME, choisir les indicateurs prioritaires, sélectionner les outils et utiliser l'IA de façon encadrée.",
+        "@type": "WebPage",
+        "@id": "https://competencesrh.fr/data-rh.html",
+        "url": "https://competencesrh.fr/data-rh.html",
+        "name": "Data RH en PME : données, usages et pilotage",
+        "description": "Comprendre la data RH, recenser les sources disponibles (paie, DSN, SIRH, absences), constituer un socle fiable et aller vers le people analytics en PME.",
         "inLanguage": "fr",
-        "datePublished": "2026-05-26",
-        "dateModified": "2026-11-27",
-        "author": {"@type": "Organization", "name": "CompétencesRH", "url": "https://competencesrh.fr"},
-        "publisher": {"@type": "Organization", "name": "CompétencesRH", "url": "https://competencesrh.fr"},
-        "about": ["Analyse de données RH", "People Analytics", "Indicateurs RH", "Tableau de bord RH"],
-        "audience": {"@type": "Audience", "audienceType": "DRH, responsables RH et dirigeants de PME et ETI"}
+        "dateModified": "2026-11-30",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://competencesrh.fr/#website",
+          "name": "CompétencesRH",
+          "url": "https://competencesrh.fr/"
+        },
+        "about": [
+          {
+            "@type": "Thing",
+            "name": "Data RH"
+          },
+          {
+            "@type": "Thing",
+            "name": "Pilotage social"
+          },
+          {
+            "@type": "Thing",
+            "name": "Qualité des données RH"
+          },
+          {
+            "@type": "Thing",
+            "name": "People analytics"
+          }
+        ],
+        "audience": {
+          "@type": "Audience",
+          "audienceType": "DRH, responsables RH et dirigeants de PME et ETI"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://competencesrh.fr/#organization",
+          "name": "CompétencesRH",
+          "url": "https://competencesrh.fr/"
+        },
+        "breadcrumb": {
+          "@id": "https://competencesrh.fr/data-rh.html#breadcrumb"
+        }
       },
       {
         "@type": "BreadcrumbList",
+        "@id": "https://competencesrh.fr/data-rh.html#breadcrumb",
         "itemListElement": [
-          {"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://competencesrh.fr/"},
-          {"@type": "ListItem", "position": 2, "name": "Analyse de données RH", "item": "https://competencesrh.fr/analyse-donnees-rh.html"}
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Accueil",
+            "item": "https://competencesrh.fr/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Data RH",
+            "item": "https://competencesrh.fr/data-rh.html"
+          }
         ]
       }
     ]
@@ -89,588 +249,794 @@
 </head>
 
 <body>
-<nav class="nav" aria-label="Navigation principale">
-  <a class="nav-logo" href="https://competencesrh.fr">DATA<span>RH</span></a>
-  <ul class="nav-links">
-    <li><a href="https://competencesrh.fr/">Accueil</a></li>
-    <li><a href="https://competencesrh.fr/services.html">Consultant data RH</a></li>
-    <li><a href="https://competencesrh.fr/conseil-implementation-ia-rh.html">Conseil IA RH</a></li>
-    <li><a href="https://competencesrh.fr/data-rh.html" class="active" aria-current="page">Data RH</a></li>
-    <li><a href="https://competencesrh.fr/automatisation.html">Automatisation</a></li>
-    <li><a href="https://competencesrh.fr/ia-rh.html">IA RH</a></li>
-    <li><a href="https://competencesrh.fr/realisations.html">Réalisations</a></li>
-    <li><a href="https://competencesrh.fr/blog.html">Blog</a></li>
-  </ul>
-  <a href="https://competencesrh.fr/contact.html" class="nav-cta">Réserver un appel →</a>
-</nav>
 
-<header class="page-hero fade-in">
-  <div class="section-label"><span class="dot"></span> Guide pratique · PME et ETI · Mis à jour : <time datetime="2026-11-27">novembre 2026</time></div>
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="https://competencesrh.fr/" class="nav-logo">
+      DATA<span>RH</span>
+    </a>
 
-  <h1 class="page-title">
-    Analyse de données RH en PME :<br>
-    <em>de vos fichiers Excel à des décisions utiles</em>
-  </h1>
-
-  <p class="page-sub">
-    Vos exports de paie, votre SIRH ou vos fichiers Excel ne répondent pas encore aux questions de la direction :
-    pourquoi les départs augmentent dans tel métier, d’où vient la hausse de la masse salariale, où l’absentéisme désorganise le plus.
-    Ce guide pour DRH et dirigeants de PME présente une méthode en quatre étapes, les indicateurs à suivre en premier,
-    les outils adaptés (Excel, Power BI, Python) et la place réelle de l’IA.
-  </p>
-
-  <div class="author-box">
-    Rédigé par un consultant People Analytics : 15 ans de métier RH, pratique de la data science ;
-    méthodes et code publiés sur
-    <a href="https://github.com/CompetencesRH" class="link-white-underline" rel="noopener">GitHub</a>.
-  </div>
-
-  <div class="hero-stats">
-    <div class="stat">
-      <span class="stat-num">1</span>
-      <span class="stat-label">question de gestion<br>pour démarrer</span>
-    </div>
-    <div class="stat-divider"></div>
-    <div class="stat">
-      <span class="stat-num">4</span>
-      <span class="stat-label">étapes : cadrer, fiabiliser,<br>mesurer, décider</span>
-    </div>
-    <div class="stat-divider"></div>
-    <div class="stat">
-      <span class="stat-num">5</span>
-      <span class="stat-label">indicateurs fiables valent mieux<br>que 30 que personne ne lit</span>
-    </div>
-  </div>
-</header>
-
-<main>
-
-<!-- 01 · DÉFINITION -->
-<section class="section fade-in">
-  <div class="section-label">// 01</div>
-  <h2 class="section-title">Qu’est-ce que l’analyse<br><em>de données RH ?</em></h2>
-
-  <p>
-    <strong>L’analyse de données RH transforme les données de paie, d’absences, d’effectifs ou de recrutement en informations qui éclairent une décision de gestion.</strong>
-    On parle aussi d’analytique RH, de HR Analytics ou de <a href="https://competencesrh.fr/data-rh/people-analytics.html" class="link-white-underline">People Analytics</a>.
-    Un indicateur isolé n’explique rien : il faut préciser sa définition, vérifier ses données et le replacer dans son contexte.
-    La <a href="https://competencesrh.fr/data-rh.html" class="link-white-underline">data RH</a> devient ainsi un support de pilotage, et non une fin en soi.
-  </p>
-
-  <p>
-    Le reporting RH restitue des indicateurs à fréquence fixe ; l’analyse RH cherche à expliquer un écart et à orienter une action ;
-    le People Analytics couvre l’ensemble de la démarche, jusqu’aux méthodes prédictives. Voir
-    <a href="https://competencesrh.fr/analyse-donnees-rh/reporting-vs-analyse-avancee.html" class="link-white-underline">Reporting RH vs analyse avancée</a>.
-  </p>
-</section>
-
-<!-- 02 · PROBLÈME RH -->
-<section class="section fade-in">
-  <div class="section-label">// 02</div>
-  <h2 class="section-title">Pourquoi les données RH des PME<br><em>restent inexploitées</em></h2>
-
-  <div class="cards">
-    <div class="card">
-      <div class="card-icon">⧉</div>
-      <h3>Des sources dispersées</h3>
-      <p>Paie, DSN, SIRH partiel, gestion des temps, fichiers Excel : chaque export a son format, son périmètre et sa date d’arrêté.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">≠</div>
-      <h3>Des définitions instables</h3>
-      <p>Un départ inclut-il les fins de CDD ? Sans règle écrite, deux personnes obtiennent deux chiffres différents.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">?</div>
-      <h3>Des chiffres sans question</h3>
-      <p>Bilan social ou BDESE sont produits, mais aucun indicateur n’est relié à une décision attendue par la direction ou le CSE.</p>
-    </div>
-  </div>
-</section>
-
-<!-- 03 · MÉTHODE -->
-<section class="section fade-in">
-  <div class="section-label">// 03</div>
-  <h2 class="section-title">Méthode : analyser ses données RH<br><em>en 4 étapes</em></h2>
-
-  <div class="services-list">
-    <div class="service-item">
-      <div class="service-num">01</div>
-      <div class="service-body">
-        <h3>Formuler la question de gestion</h3>
-        <p>
-          « Réduire le turnover » est trop large. « Comprendre dans quels métiers et à quelles périodes les départs augmentent »
-          est exploitable : la décision, la population et la période sont définies.
-        </p>
-      </div>
-      <div class="service-accent">◈</div>
-    </div>
-
-    <div class="service-item">
-      <div class="service-num">02</div>
-      <div class="service-body">
-        <h3>Recenser et fiabiliser les données (paie, SIRH, DSN)</h3>
-        <p>
-          Recensez les sources, les définitions, les périodes couvertes et les données manquantes.
-          La <a href="https://competencesrh.fr/ia/nettoyage-donnees-rh.html" class="link-white-underline">qualité et le nettoyage des données RH</a>
-          conditionnent la fiabilité des analyses, tout comme des règles de
-          <a href="https://competencesrh.fr/data-rh/qualite-et-gouvernance-donnees-rh.html" class="link-white-underline">gouvernance des données RH</a> partagées.
-        </p>
-      </div>
-      <div class="service-accent">◉</div>
-    </div>
-
-    <div class="service-item">
-      <div class="service-num">03</div>
-      <div class="service-body">
-        <h3>Définir des indicateurs RH documentés</h3>
-        <p>
-          Documentez le calcul, le périmètre et la fréquence de chaque mesure dans un dictionnaire partagé.
-          Le <a href="https://competencesrh.fr/analyse-donnees-rh/indicateurs-rh.html" class="link-white-underline">choix des indicateurs RH</a>
-          dépend de la question posée.
-        </p>
-      </div>
-      <div class="service-accent">⬡</div>
-    </div>
-
-    <div class="service-item">
-      <div class="service-num">04</div>
-      <div class="service-body">
-        <h3>Analyser, interpréter avec le terrain, décider</h3>
-        <p>
-          Comparez dans le temps et entre des groupes suffisamment grands, confrontez vos hypothèses aux managers,
-          décidez d’une action proportionnée et fixez dès maintenant la date à laquelle vous mesurerez son effet.
-        </p>
-      </div>
-      <div class="service-accent">◈</div>
-    </div>
-  </div>
-
-  <p style="margin-top:2rem;">
-    <strong>Vos données peuvent-elles répondre à votre question ?</strong>
-    Faites-le vérifier lors d’un
-    <a href="https://competencesrh.fr/contact.html" class="link-white-underline">échange de cadrage gratuit de 45 minutes</a>.
-  </p>
-</section>
-
-<!-- 04 · INDICATEURS -->
-<section class="section fade-in">
-  <div class="section-label">// 04</div>
-  <h2 class="section-title">Quels indicateurs RH suivre<br><em>en premier dans une PME ?</em></h2>
-
-  <p>
-    Commencez par quelques indicateurs associés à une décision réelle. Formules, seuils et exemples sont détaillés dans le
-    <a href="https://competencesrh.fr/analyse-donnees-rh/indicateurs-rh.html" class="link-white-underline">guide des indicateurs RH pour PME</a>.
-  </p>
-
-  <div class="table-wrap">
-    <table class="data-table">
-      <caption>Indicateurs RH prioritaires : usage et source</caption>
-      <thead>
-        <tr>
-          <th scope="col">Indicateur</th>
-          <th scope="col">Question à laquelle il répond</th>
-          <th scope="col">Source</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>Effectif et ETP</td><td>Quelle est la taille réelle des équipes ?</td><td>Paie, DSN</td></tr>
-        <tr><td>Taux de turnover</td><td>Où et quand les départs se concentrent-ils ?</td><td>SIRH, DSN</td></tr>
-        <tr><td>Taux d’absentéisme</td><td>Où l’absence désorganise-t-elle le plus ?</td><td>Gestion des temps, paie</td></tr>
-        <tr><td>Masse salariale</td><td>D’où vient la hausse : effectifs, salaires ou structure ?</td><td>Paie</td></tr>
-        <tr><td>Délai de recrutement</td><td>Quelle étape ralentit les recrutements ?</td><td>Outil de recrutement, SIRH</td></tr>
-        <tr><td>Index égalité professionnelle (dès 50 salariés)*</td><td>Où sont les écarts de rémunération femmes-hommes ?</td><td>Paie, SIRH</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <p style="font-size:.9rem;opacity:.8;">
-    * Réforme en cours : le projet de loi de transposition de la directive européenne sur la transparence des rémunérations,
-    déposé au Sénat le 10 septembre 2026, prévoit de remplacer l’index par sept indicateurs. Tant qu’il n’est pas adopté,
-    l’index actuel reste dû.
-  </p>
-
-  <div class="cards">
-    <div class="card">
-      <div class="card-icon">↗</div>
-      <h3><a href="https://competencesrh.fr/blog/absenteeisme-2026-chiffres-enjeux-rh.html" class="link-white-underline">Absentéisme</a></h3>
-      <p>Suivez-le selon une définition stable, puis examinez les contextes et périodes concernés. Un taux ne prouve pas la cause d’une absence.</p>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">⟳</div>
-      <h3><a href="https://competencesrh.fr/turnover.html" class="link-white-underline">Turnover</a></h3>
-      <p>Définissez les départs inclus et observez les écarts par métier, ancienneté ou période, sans conclure sur de petits effectifs.</p>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">∑</div>
-      <h3><a href="https://competencesrh.fr/analyse-donnees-rh/pilotage-masse-salariale.html" class="link-white-underline">Masse salariale</a></h3>
-      <p>
-        Décomposez son évolution (effectif, salaires, périmètre) et mesurez l’<a href="https://competencesrh.fr/analyse-donnees-rh/impact-conges-tresorerie.html" class="link-white-underline">impact des congés sur la trésorerie</a>.
-        Complétez par les enjeux d’<a href="https://competencesrh.fr/analyse-donnees-rh/equite-salariale.html" class="link-white-underline">équité salariale</a>.
-      </p>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">⧖</div>
-      <h3><a href="https://competencesrh.fr/automatisation/processus-rh-recrutement.html" class="link-white-underline">Recrutement</a></h3>
-      <p>Délai, coût par embauche et étapes du processus révèlent les points de blocage, si les dates et les règles de calcul sont cohérentes.</p>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">◎</div>
-      <h3>Effectifs et ancienneté</h3>
-      <p>Ils décrivent la structure des équipes et éclairent compétences, mobilité et renouvellement des effectifs.</p>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">▤</div>
-      <h3>Formation et compétences</h3>
-      <p>Reliez les actions aux besoins métiers, sans confondre participation à une formation et compétence acquise.</p>
-    </div>
-  </div>
-
-  <p>
-    Pour une restitution lisible, voir le guide du
-    <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-rh.html" class="link-white-underline">tableau de bord RH</a>
-    et les principes de
-    <a href="https://competencesrh.fr/analyse-donnees-rh/dataviz.html" class="link-white-underline">datavisualisation RH</a>.
-  </p>
-</section>
-
-<!-- 05 · CAS D'USAGE -->
-<section class="section fade-in">
-  <div class="section-label">// 05</div>
-  <h2 class="section-title">Exemple : analyser le turnover<br><em>d’une PME de 150 salariés</em></h2>
-
-  <div class="case-box">
-    <div class="case-tag">Exemple illustratif · données fictives</div>
-    <ol>
-      <li><strong>Constat.</strong> Le turnover annuel atteint 18 %. La direction envisage une hausse générale des salaires.</li>
-      <li><strong>Analyse.</strong> Ventilés par métier, site et ancienneté, les départs se concentrent sur les préparateurs de commandes d’un site, dans les six premiers mois.</li>
-      <li><strong>Interprétation avec le terrain.</strong> Entretiens de sortie et managers pointent un accueil inexistant et des horaires annoncés différemment au recrutement.</li>
-      <li><strong>Décision.</strong> Un parcours d’intégration est mis en place sur ce site et les offres d’emploi sont corrigées, plutôt qu’une hausse générale.</li>
-      <li><strong>Mesure.</strong> L’indicateur suivi devient le taux de départ avant six mois d’ancienneté sur ce site, revu à six mois.</li>
-    </ol>
-  </div>
-
-  <div class="compare-grid">
-    <div class="compare-col">
-      <div class="compare-head">Un constat</div>
-      <div class="compare-item">Le taux d’absence évolue sur une période</div>
-      <div class="compare-item">Les départs se concentrent dans certains métiers</div>
-      <div class="compare-item">Les recrutements dépassent le délai attendu</div>
-      <div class="compare-item">La masse salariale augmente plus vite que prévu</div>
-    </div>
-
-    <div class="compare-col after">
-      <div class="compare-head">Une analyse à conduire</div>
-      <div class="compare-item">Vérifier la définition, le périmètre et la saisonnalité</div>
-      <div class="compare-item">Comparer des groupes pertinents et vérifier les effectifs</div>
-      <div class="compare-item">Examiner les étapes et les causes de retard</div>
-      <div class="compare-item">Décomposer l’évolution : effectifs, rémunérations, structure</div>
-    </div>
-  </div>
-
-  <p>
-    Cette démarche ne démontre pas une causalité : elle construit des hypothèses à confronter aux acteurs concernés.
-    Une <a href="https://competencesrh.fr/analyse-donnees-rh/analyse-diagnostique-rh.html" class="link-white-underline">analyse diagnostique RH</a>
-    va plus loin que le simple constat. Découvrez aussi des
-    <a href="https://competencesrh.fr/realisations.html" class="link-white-underline">cas réels d’analyse de données RH en PME et ETI</a>.
-  </p>
-</section>
-
-<!-- 06 · OUTILS -->
-<section class="section fade-in">
-  <div class="section-label">// 06</div>
-  <h2 class="section-title">Avec quels outils<br><em>analyser ses données RH ?</em></h2>
-
-  <p>
-    Le bon outil est celui qui répond au besoin avec une complexité maîtrisable. Une analyse peut commencer avec un tableur bien structuré.
-  </p>
-
-  <div class="table-wrap">
-    <table class="data-table">
-      <caption>Excel, Power BI ou Python : lequel choisir en PME ?</caption>
-      <thead>
-        <tr>
-          <th scope="col">Critère</th>
-          <th scope="col">Excel + Power Query</th>
-          <th scope="col">Power BI</th>
-          <th scope="col">Python / SQL</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>Nombre de sources</td><td>1 à 3 exports</td><td>Plusieurs sources reliées</td><td>Sans limite pratique</td></tr>
-        <tr><td>Mise à jour</td><td>Semi-automatique (actualisation des requêtes)</td><td>Automatisable, rapports partagés</td><td>Entièrement scriptée et reproductible</td></tr>
-        <tr><td>Compétences requises</td><td>Bureautique avancée</td><td>Modélisation de données, DAX</td><td>Programmation</td></tr>
-        <tr><td>Cas typique en PME</td><td>Premier tableau de bord RH, indicateurs mensuels</td><td>Tableau de bord partagé avec la direction et les managers</td><td>Analyses statistiques, contrôles de qualité, modèles prédictifs</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <p>
-    Guides détaillés :
-    <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-excel-powerquery.html" class="link-white-underline">Excel et Power Query pour un tableau de bord RH</a>,
-    <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-power-bi.html" class="link-white-underline">tableau de bord RH avec Power BI</a>,
-    <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-python.html" class="link-white-underline">Python pour l’analyse RH</a>
-    et <a href="https://competencesrh.fr/modelisation-donnees-rh.html" class="link-white-underline">modélisation des données RH</a>.
-    Quel que soit l’outil, maîtrisez les versions, les définitions et les contrôles de qualité.
-  </p>
-</section>
-
-<!-- 07 · IA ET CONFORMITÉ -->
-<section class="section fade-in">
-  <div class="section-label">// 07</div>
-  <h2 class="section-title">Analyser ses données RH avec l’IA :<br><em>usages utiles et limites</em></h2>
-
-  <p>
-    L’IA est un moyen, pas le point de départ. Elle ne remplace ni la qualité des données, ni la connaissance du travail réel, ni la validation humaine.
-    Vue d’ensemble : <a href="https://competencesrh.fr/ia-rh.html" class="link-white-underline">usages de l’IA en RH dans une PME</a>.
-  </p>
-
-  <ul style="line-height:1.9;">
-    <li><strong>Aider à produire l’analyse</strong> : écrire une formule Excel, une requête Power Query ou un script Python.</li>
-    <li><strong>Traiter du texte</strong> : regrouper par thème les commentaires d’une enquête ou des entretiens de sortie.</li>
-    <li><strong>Repérer des anomalies</strong> : doublons, dates incohérentes, valeurs aberrantes.</li>
-    <li><strong>Estimer un risque</strong> : un modèle prédictif peut signaler des populations exposées, si l’historique est suffisant et testé.</li>
-  </ul>
-
-  <p>
-    Une probabilité issue d’un modèle n’est ni une certitude ni une explication de la situation d’une personne :
-    il faut tester les résultats sur des données distinctes et examiner les erreurs. Voir l’<a href="https://competencesrh.fr/analyse-donnees-rh/analyse-predictive-rh.html" class="link-white-underline">analyse prédictive RH</a>,
-    l’<a href="https://competencesrh.fr/analyse-donnees-rh/analyse-descriptive-rh.html" class="link-white-underline">analyse descriptive</a>,
-    l’<a href="https://competencesrh.fr/analyse-donnees-rh/analyse-inferentielle-rh.html" class="link-white-underline">analyse inférentielle</a>
-    et les <a href="https://competencesrh.fr/analyse-donnees-rh/statistiques-descriptives-rh.html" class="link-white-underline">statistiques descriptives RH</a>.
-  </p>
-
-  <h3>RGPD, CSE, AI Act : les conditions d’un usage conforme</h3>
-  <ul style="line-height:1.9;">
-    <li>
-      <strong>RGPD.</strong> Finalité définie, données limitées au nécessaire, salariés informés, accès restreints, durée de conservation fixée.
-      Ne collez jamais de données nominatives dans un outil d’IA grand public. Les absences appellent une vigilance particulière :
-      certaines catégories peuvent révéler des informations de santé.
-    </li>
-    <li>
-      <strong>Profilage.</strong> Un modèle qui attribue un score à chaque salarié constitue un profilage RH :
-      une analyse d’impact (AIPD) est requise avant sa mise en œuvre.
-    </li>
-    <li>
-      <strong>CSE (dès 50 salariés).</strong> Il est informé avant l’introduction de traitements automatisés de gestion du personnel,
-      et informé et consulté avant la mise en œuvre de moyens de contrôle de l’activité des salariés (article L2312-38 du Code du travail).
-    </li>
-    <li>
-      <strong>AI Act.</strong> Certains systèmes d’IA utilisés pour recruter, évaluer ou décider de la carrière des salariés sont classés
-      à haut risque ; d’autres pratiques, comme la reconnaissance des émotions au travail, sont interdites. Voir la fiche
-      <a href="https://competencesrh.fr/conformite/ai-act-conformite-pme.html" class="link-white-underline">IA RH à haut risque</a>.
-    </li>
-  </ul>
-  <p>
-    Consultez aussi le <a href="https://competencesrh.fr/conformite/rgpd-donnees-salaries.html" class="link-white-underline">RGPD des données salariés</a>
-    et les <a href="https://competencesrh.fr/data-rh/people-analytics-limites.html" class="link-white-underline">limites du People Analytics</a>.
-  </p>
-</section>
-
-<!-- 08 · LIVRABLES ET LIMITES -->
-<section class="section fade-in">
-  <div class="section-label">// 08</div>
-  <h2 class="section-title">Ce que l’analyse produit,<br><em>et ce qu’elle ne prouve pas</em></h2>
-
-  <div class="cards">
-    <div class="card">
-      <div class="card-icon">▦</div>
-      <h3>Un dictionnaire d’indicateurs</h3>
-      <p>Définition, formule, périmètre, source et responsable pour chaque indicateur : les chiffres cessent d’être contestés en comité.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">⇄</div>
-      <h3>Une base consolidée</h3>
-      <p>Paie, SIRH et absences rapprochés selon des règles écrites, avec des contrôles à chaque mise à jour.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">◧</div>
-      <h3>Un tableau de bord utilisé</h3>
-      <p>Quelques indicateurs reliés à des décisions, lisibles par la direction et les managers, actualisés sans ressaisie.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">✎</div>
-      <h3>Une note d’analyse</h3>
-      <p>Constats, limites, hypothèses vérifiées avec le terrain et actions retenues, avec la date de leur évaluation.</p>
-    </div>
-  </div>
-
-  <h3>Trois erreurs fréquentes</h3>
-  <div class="process-steps">
-    <div class="process-step">
-      <span class="step-num">01</span>
-      <h3>Comparer l’incomparable</h3>
-      <p>Une définition qui change, une période incomplète ou un périmètre différent rend une comparaison trompeuse.</p>
-    </div>
-    <div class="process-arrow">→</div>
-    <div class="process-step">
-      <span class="step-num">02</span>
-      <h3>Confondre corrélation et cause</h3>
-      <p>Deux phénomènes qui évoluent ensemble ne prouvent pas que l’un provoque l’autre.</p>
-    </div>
-    <div class="process-arrow">→</div>
-    <div class="process-step">
-      <span class="step-num">03</span>
-      <h3>Mesurer sans décider</h3>
-      <p>Associez à chaque mesure une question, un responsable de suivi et une décision possible.</p>
-    </div>
-  </div>
-
-  <p>
-    Voir le guide sur les
-    <a href="https://competencesrh.fr/analyse-donnees-rh/erreurs-analyse-rh.html" class="link-white-underline">erreurs d’analyse RH</a>.
-  </p>
-
-  <div class="limits-box">
-    <h3>Ce que l’analyse RH ne peut pas prouver</h3>
-    <ul>
-      <li>Un indicateur ne révèle pas à lui seul la cause d’une situation.</li>
-      <li>Un modèle ne prédit pas avec certitude les décisions individuelles.</li>
-      <li>Des données historiques peuvent refléter des pratiques passées et leurs biais.</li>
-      <li>La pseudonymisation n’est pas l’anonymisation : des données pseudonymisées restent des données personnelles.</li>
+    <ul class="nav-links">
+      <li><a href="https://competencesrh.fr/">Accueil</a></li>
+      <li><a href="https://competencesrh.fr/services.html">Consultant data RH</a></li>
+      <li><a href="https://competencesrh.fr/conseil-implementation-ia-rh.html">Conseil IA RH</a></li>
+      <li><a href="https://competencesrh.fr/data-rh.html" class="active" aria-current="page">Data RH</a></li>
+      <li><a href="https://competencesrh.fr/automatisation.html">Automatisation</a></li>
+      <li><a href="https://competencesrh.fr/ia-rh.html">IA RH</a></li>
+      <li><a href="https://competencesrh.fr/realisations.html">Réalisations</a></li>
+      <li><a href="https://competencesrh.fr/blog.html">Blog</a></li>
     </ul>
-  </div>
-</section>
 
-<!-- 09 · ACCOMPAGNEMENT -->
-<section class="section fade-in">
-  <div class="section-label">// 09</div>
-  <h2 class="section-title">Être accompagné :<br><em>diagnostic de vos données RH</em></h2>
+    <a href="https://competencesrh.fr/contact.html" class="nav-cta">Réserver un appel →</a>
+  </nav>
 
-  <p>
-    Une petite structure peut commencer par clarifier quelques indicateurs et fiabiliser ses fichiers ; une organisation aux sources multiples
-    peut avoir besoin d’un modèle de données et d’une restitution automatisée. L’accompagnement suit les quatre étapes de la méthode,
-    sur un premier périmètre limité et vérifiable, avec une double compétence RH et data.
-  </p>
-
-  <p>
-    Les offres (diagnostic, tableau de bord, analyse du turnover) sont présentées sur la page
-    <a href="https://competencesrh.fr/data-rh.html" class="link-white-underline">Data RH en PME</a>.
-    Voir aussi la <a href="https://competencesrh.fr/methodologie.html" class="link-white-underline">méthodologie d’accompagnement</a>,
-    <a href="https://competencesrh.fr/ia/python-rh.html" class="link-white-underline">Python appliqué aux RH</a>
-    et <a href="https://competencesrh.fr/semantic-search/rag.html" class="link-white-underline">RAG et recherche sémantique</a>.
-  </p>
-</section>
-
-<!-- FAQ -->
-<section class="section fade-in">
-  <div class="section-label">// FAQ</div>
-  <h2 class="section-title">Questions fréquentes sur<br><em>l’analyse de données RH</em></h2>
-
-  <div class="faq-container" style="max-width:800px;margin-top:2rem;">
-    <details class="faq-item">
-      <summary>Comment analyser les données RH d’une PME ?</summary>
-      <p>
-        Partez d’une question précise, rassemblez les données utiles, vérifiez leurs définitions, calculez quelques indicateurs documentés
-        et confrontez les résultats aux managers avant de décider. Voir
-        <a href="https://competencesrh.fr/analyse-donnees-rh/reporting-vs-analyse-avancee.html" class="link-white-underline">reporting RH et analyse avancée</a>.
-      </p>
-    </details>
-
-    <details class="faq-item">
-      <summary>Quels indicateurs RH suivre en priorité ?</summary>
-      <p>
-        Ceux qui répondent à une décision en cours : effectif et ETP, turnover, absentéisme, masse salariale, délai de recrutement,
-        et l’index égalité dès 50 salariés. Voir le guide des <a href="https://competencesrh.fr/analyse-donnees-rh/indicateurs-rh.html" class="link-white-underline">indicateurs RH</a>.
-      </p>
-    </details>
-
-    <details class="faq-item">
-      <summary>Peut-on analyser ses données RH avec Excel ?</summary>
-      <p>
-        Oui. Excel et Power Query suffisent pour la plupart des analyses d’une PME. Power BI ou Python prennent le relais quand les sources
-        se multiplient ou que plusieurs personnes consultent le tableau de bord. Voir
-        <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-excel-powerquery.html" class="link-white-underline">Excel et Power Query</a>.
-      </p>
-    </details>
-
-    <details class="faq-item">
-      <summary>Peut-on utiliser l’IA ou ChatGPT pour analyser des données RH ?</summary>
-      <p>
-        Pour des usages précis, oui. Travaillez sur des données agrégées dans un outil encadré contractuellement, jamais avec des données nominatives
-        dans un outil grand public, et faites valider chaque résultat. Voir l’<a href="https://competencesrh.fr/analyse-donnees-rh/analyse-predictive-rh.html" class="link-white-underline">analyse prédictive RH</a>.
-      </p>
-    </details>
-
-    <details class="faq-item">
-      <summary>Quelles données RH peut-on analyser au regard du RGPD ?</summary>
-      <p>
-        Celles qui sont nécessaires à une finalité définie et proportionnée, avec une information des salariés, des accès restreints et une durée
-        de conservation fixée. Les données d’absence et le profilage individuel demandent un examen renforcé. Voir le
-        <a href="https://competencesrh.fr/conformite/rgpd-donnees-salaries.html" class="link-white-underline">RGPD des données salariés</a>.
-      </p>
-    </details>
-
-    <details class="faq-item">
-      <summary>Combien coûte et combien de temps dure un projet ?</summary>
-      <p>
-        Cela dépend du nombre de sources, de leur qualité, du périmètre et du niveau d’automatisation. Un échange de cadrage permet de l’estimer
-        à partir de vos données réelles. Voir les offres sur la page
-        <a href="https://competencesrh.fr/data-rh.html" class="link-white-underline">Data RH en PME</a> ou
-        <a href="https://competencesrh.fr/contact.html" class="link-white-underline">contactez CompétencesRH</a>.
-      </p>
-    </details>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="fade-in" style="max-width:900px;margin:0 auto 5rem;padding:0 2.5rem;">
-  <div style="background:linear-gradient(135deg,var(--accent),#c9a227);color:white;padding:3rem 2.5rem;border-radius:16px;text-align:center;">
-    <h2 style="font-family:var(--font-head);font-size:1.7rem;margin-bottom:1rem;">Faites le point sur vos données RH</h2>
-    <p style="max-width:650px;margin:0 auto 1.5rem;line-height:1.7;">
-      En 45 minutes, nous clarifions votre question, identifions les données disponibles et vérifions si une analyse peut y répondre.
-      Échange gratuit, sans engagement.
-    </p>
-    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
-      <a href="https://competencesrh.fr/contact.html" class="btn-primary" style="background:white;color:var(--accent);font-weight:700;">Réserver un échange de cadrage →</a>
-      <a href="https://competencesrh.fr/realisations.html" class="btn-ghost" style="color:white;border-color:white;">Voir les réalisations</a>
+  <header class="page-hero">
+    <div class="section-label">
+      // Data RH · PME et ETI · Mis à jour :
+      <time datetime="2026-11-30">30 novembre 2026</time>
     </div>
-    <p style="max-width:650px;margin:1.5rem auto 0;font-size:.9rem;">
-      Voir aussi les <a href="https://competencesrh.fr/services.html" class="link-white-underline" style="color:white;">prestations de consultant data RH</a>,
-      le <a href="https://competencesrh.fr/blog.html" class="link-white-underline" style="color:white;">blog RH, data et IA</a>
-      et l’<a href="https://competencesrh.fr/ia-rh.html" class="link-white-underline" style="color:white;">IA appliquée aux RH</a>.
+
+    <h1 class="page-title">
+      Data RH en PME : exploitez vos données
+      pour mieux décider.
+    </h1>
+
+    <p class="page-sub">
+      Paie, SIRH, fichiers Excel : vos données existent déjà.
+      Je vous aide à les recenser, à les fiabiliser et à les relier
+      aux questions qui comptent pour votre entreprise : départs, absences,
+      effectifs et masse salariale, jusqu'au <a href="https://competencesrh.fr/data-rh/workforce-planning.html" class="link-white-underline">workforce planning</a>.
     </p>
-  </div>
-</section>
 
-</main>
+    <p class="page-sub">
+      Un accompagnement qui associe expérience RH, analyse de données
+      et transmission des règles de calcul, sans présumer
+      qu’un nouvel outil est nécessaire.
+    </p>
 
-<footer class="footer">
-  <div class="footer-left">
-    <div class="nav-logo">DATA<span>RH</span></div>
-    <p>L’intelligence RH par la donnée.</p>
-  </div>
+    <div class="hero-actions">
+      <a
+        href="https://competencesrh.fr/contact.html"
+        class="btn-primary"
+      >
+        Faire le point sur mes données RH →
+      </a>
 
-  <div class="footer-links">
-    <a href="https://competencesrh.fr/">Accueil</a>
-    <a href="https://competencesrh.fr/services.html">Services</a>
-    <a href="https://competencesrh.fr/lexique.html">Lexique IA</a>
-    <a href="https://competencesrh.fr/contact.html">Contact</a>
-  </div>
+      <a href="#exemple" class="btn-ghost">
+        Voir un exemple de socle data RH
+      </a>
+    </div>
+  </header>
 
-  <div class="footer-copy">© 2026 CompétencesRH. Tous droits réservés.</div>
-</footer>
+  <main>
 
-<script src="https://competencesrh.fr/main.js"></script>
-<script>
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08 });
-    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-  } else {
-    document.querySelectorAll('.fade-in').forEach(el => el.classList.add('visible'));
-  }
-</script>
+    <!-- DÉFINITION -->
+    <section class="section" id="definition">
+      <div class="blog-article">
+
+        <div class="section-label">// Comprendre la data RH</div>
+
+        <h2 class="section-title">
+          Qu’est-ce que la data RH ?
+        </h2>
+
+        <p class="article-text">
+          La data RH désigne les données relatives aux effectifs,
+          aux rémunérations, aux absences, aux recrutements, aux formations
+          et aux parcours, ainsi que leur organisation et leur exploitation
+          pour éclairer les décisions RH.
+        </p>
+
+        <p class="article-text">
+          En PME, la première difficulté n’est pas toujours le manque
+          de données. Ce sont souvent des fichiers dispersés, des périmètres
+          différents ou des indicateurs dont le calcul varie selon
+          l’interlocuteur. Avant de chercher à prédire les départs,
+          il faut déjà s’accorder sur ce que l’on compte.
+        </p>
+
+        <ul class="data-content-list">
+          <li>
+            <strong>Les données RH :</strong>
+            les informations disponibles et les règles qui encadrent
+            leur qualité, leur utilisation et leurs accès.
+            C’est l’objet de cette page.
+          </li>
+          <li>
+            <strong>L’analyse des données RH :</strong>
+            les méthodes utilisées pour répondre à une question,
+            comparer des situations et examiner des hypothèses.
+            Voir la <a href="https://competencesrh.fr/analyse-donnees-rh.html" class="link-white-underline">méthode d’analyse des données RH</a>.
+          </li>
+          <li>
+            <strong>Le people analytics :</strong>
+            une démarche d’analyse des questions liées aux personnes
+            et au travail, qui peut mobiliser des méthodes descriptives,
+            statistiques ou prédictives.
+            Voir le <a href="https://competencesrh.fr/data-rh/people-analytics.html" class="link-white-underline">people analytics en PME</a>.
+          </li>
+        </ul>
+
+        <nav class="data-summary" aria-label="Sommaire de la page">
+          <a href="#sources" class="link-white-underline">Les sources</a>
+          <a href="#questions" class="link-white-underline">Les questions</a>
+          <a href="#aller-plus-loin" class="link-white-underline">Aller plus loin</a>
+          <a href="#exemple" class="link-white-underline">Un exemple</a>
+          <a href="#qualite" class="link-white-underline">Qualité et confidentialité</a>
+          <a href="#accompagnement" class="link-white-underline">Les offres</a>
+        </nav>
+
+      </div>
+    </section>
+
+    <!-- SOURCES -->
+    <section class="section" id="sources">
+      <div class="blog-article">
+
+        <div class="section-label">// Partir de l’existant</div>
+
+        <h2 class="section-title">
+          Quelles données RH pouvez-vous exploiter ?
+        </h2>
+
+        <p class="article-text">
+          Le point de départ est un inventaire : quelles données
+          sont disponibles, sur quelle période, pour quelle population
+          et avec quelles restrictions d’utilisation ?
+          Un premier périmètre cohérent vaut mieux qu’une collecte exhaustive
+          que personne ne peut expliquer.
+        </p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>
+              Sources de données RH et questions qu’elles peuvent éclairer
+            </caption>
+
+            <thead>
+              <tr>
+                <th scope="col">Source</th>
+                <th scope="col">Données à examiner</th>
+                <th scope="col">Questions possibles</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>Paie et DSN</td>
+                <td>
+                  Rémunérations, contrats, entrées, sorties
+                  et périodes de présence
+                </td>
+                <td>
+                  Comment évoluent les effectifs et les rémunérations ?
+                  Quels éléments contribuent à la variation
+                  de la masse salariale ?
+                </td>
+              </tr>
+
+              <tr>
+                <td>SIRH ou fichier du personnel</td>
+                <td>
+                  Postes, ancienneté, établissements,
+                  rattachements et mobilités
+                </td>
+                <td>
+                  Où se concentrent les départs ?
+                  Quels métiers ou établissements faut-il examiner ?
+                </td>
+              </tr>
+
+              <tr>
+                <td>Gestion des temps et des absences</td>
+                <td>
+                  Dates, durées, temps théorique et catégories
+                  d’absence autorisées pour l’analyse
+                </td>
+                <td>
+                  Comment les absences évoluent-elles ?
+                  Quels écarts nécessitent une investigation ?
+                </td>
+              </tr>
+
+              <tr>
+                <td>Outil de recrutement</td>
+                <td>
+                  Candidatures, étapes, dates et statuts
+                </td>
+                <td>
+                  À quelle étape le recrutement ralentit-il ?
+                  Combien de temps faut-il pour pourvoir un poste ?
+                </td>
+              </tr>
+
+              <tr>
+                <td>Suivi de la formation</td>
+                <td>
+                  Actions suivies, bénéficiaires, durées et coûts
+                </td>
+                <td>
+                  Comment se répartit l’effort de formation ?
+                  Quelles populations sont peu couvertes ?
+                </td>
+              </tr>
+
+              <tr>
+                <td>Entretiens et enquêtes internes</td>
+                <td>
+                  Réponses, souhaits de mobilité et évaluations,
+                  selon les finalités et accès autorisés
+                </td>
+                <td>
+                  Quels besoins récurrents apparaissent ?
+                  Quelles pistes faut-il approfondir avec les équipes ?
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="data-note">
+          Une source ne répond pas à toutes les questions. Calculer
+          un coût de recrutement demande aussi des données de dépenses
+          et de temps mobilisé. Mesurer le développement des compétences
+          demande davantage qu’un relevé d’heures de formation.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- QUESTIONS -->
+    <section class="section expertise" id="questions">
+
+      <div class="section-label">// Ce que vos données peuvent éclairer</div>
+
+      <h2 class="section-title">
+        Commencez par une question RH,
+        pas par un outil.
+      </h2>
+
+      <div class="cards">
+
+        <div class="card fade-in">
+          <div class="card-icon">01</div>
+          <h3>Comprendre les départs</h3>
+          <p>
+            Qui part, après combien de temps, dans quels métiers ?
+            Les dates d’entrée et de sortie de la paie suffisent
+            souvent pour commencer.
+          </p>
+          <a href="https://competencesrh.fr/turnover.html" class="link-white-underline">
+            Analyser le turnover →
+          </a>
+        </div>
+
+        <div class="card fade-in">
+          <div class="card-icon">02</div>
+          <h3>Examiner l’absentéisme</h3>
+          <p>
+            La gestion des temps fournit les données ;
+            la règle de calcul fait la comparabilité.
+          </p>
+          <a href="https://competencesrh.fr/blog/absenteeisme-2026-chiffres-enjeux-rh.html" class="link-white-underline">
+            Consulter les repères sur l’absentéisme →
+          </a>
+        </div>
+
+        <div class="card fade-in">
+          <div class="card-icon">03</div>
+          <h3>Éclairer la masse salariale</h3>
+          <p>
+            Paie et effectifs reliés permettent d’expliquer
+            une hausse et de construire des scénarios.
+          </p>
+          <a href="https://competencesrh.fr/analyse-donnees-rh/pilotage-masse-salariale.html" class="link-white-underline">
+            Piloter la masse salariale →
+          </a>
+        </div>
+
+        <div class="card fade-in">
+          <div class="card-icon">04</div>
+          <h3>Anticiper les effectifs</h3>
+          <p>
+            Départs prévisibles, recrutements, compétences à renouveler :
+            l’historique des effectifs sert de base aux projections.
+          </p>
+          <a href="https://competencesrh.fr/data-rh/workforce-planning.html" class="link-white-underline">
+            Découvrir le workforce planning →
+          </a>
+        </div>
+
+        <div class="card fade-in">
+          <div class="card-icon">05</div>
+          <h3>Fiabiliser le reporting</h3>
+          <p>
+            Des sources identifiées et des règles partagées
+            mettent fin aux chiffres contestés en comité.
+          </p>
+          <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-rh.html" class="link-white-underline">
+            Construire un tableau de bord RH →
+          </a>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- PEOPLE ANALYTICS -->
+    <section class="section" id="aller-plus-loin">
+      <div class="blog-article">
+
+        <div class="section-label">// Aller plus loin</div>
+
+        <h2 class="section-title">
+          Des données aux questions
+          sur les personnes et le travail.
+        </h2>
+
+        <p class="article-text">
+          Une fois le socle fiabilisé, les mêmes données RH permettent d’examiner
+          des questions sur les personnes et l’organisation du travail :
+          départs, absences, mobilité, compétences ou charge de travail.
+          C’est le champ du people analytics, qui peut mobiliser
+          des statistiques descriptives, des comparaisons entre groupes
+          ou des modèles prédictifs.
+        </p>
+
+        <p class="article-text">
+          En PME, sa valeur dépend moins de la sophistication des modèles
+          que de la solidité du socle de données et de la précision des questions.
+          Des effectifs réduits imposent aussi des précautions :
+          les petits groupes se comparent mal et exposent davantage les personnes.
+        </p>
+
+        <ul class="data-content-list">
+          <li>
+            <a href="https://competencesrh.fr/data-rh/people-analytics.html" class="link-white-underline">People analytics en PME</a>
+            : méthodes, usages et premiers projets.
+          </li>
+          <li>
+            <a href="https://competencesrh.fr/data-rh/people-analytics-limites.html" class="link-white-underline">Limites du people analytics</a>
+            : ce que les données ne permettent pas de conclure.
+          </li>
+          <li>
+            <a href="https://competencesrh.fr/data-rh/culture-data-convaincre-direction.html" class="link-white-underline">Convaincre la direction d’investir dans la data RH</a>
+            : relier la démarche à un besoin identifiable.
+          </li>
+        </ul>
+
+      </div>
+    </section>
+
+    <!-- EXEMPLE ILLUSTRATIF -->
+    <section class="section" id="exemple">
+      <div class="blog-article">
+
+        <div class="section-label">// Voir le raisonnement</div>
+
+        <h2 class="section-title">
+          Exemple : constituer un premier
+          socle data RH.
+        </h2>
+
+        <p class="article-text">
+          Avant toute analyse, beaucoup de PME ont besoin d’une base commune :
+          les mêmes salariés, les mêmes dates et les mêmes définitions,
+          quelle que soit la personne qui produit le chiffre.
+        </p>
+
+        <div class="data-example">
+
+          <p class="data-note">
+            Exemple illustratif de démarche et de livrable.
+            Il ne présente ni une mission client ni des résultats réels.
+          </p>
+
+          <h3>La question de départ</h3>
+
+          <p class="article-text">
+            « Nos effectifs, nos départs et nos absences diffèrent
+            selon qui les calcule. Pouvons-nous disposer
+            d’une base de référence ? »
+          </p>
+
+          <h3>Les sources rapprochées</h3>
+
+          <p class="article-text">
+            Un export de paie ou de DSN, le fichier du personnel
+            ou l’export du SIRH, et une extraction de la gestion des absences.
+          </p>
+
+          <h3>Les contrôles</h3>
+
+          <ul>
+            <li>
+              Un identifiant salarié commun aux trois sources,
+              et la liste des salariés présents dans une seule d’entre elles.
+            </li>
+            <li>
+              Des dates d’entrée et de sortie cohérentes d’une source à l’autre.
+            </li>
+            <li>
+              Les mêmes périmètres : établissements, types de contrat,
+              populations incluses ou exclues.
+            </li>
+            <li>
+              Les doublons, les valeurs manquantes
+              et l’historique des rattachements.
+            </li>
+          </ul>
+
+          <h3>Le livrable</h3>
+
+          <p class="article-text">
+            Une base consolidée, mise à jour à chaque période de paie ;
+            un dictionnaire de données (définition, source, règle de calcul,
+            responsable) ; la liste des anomalies à corriger à la source.
+          </p>
+
+          <h3>Ce que le socle rend possible</h3>
+
+          <p class="article-text">
+            Des effectifs et des ETP fiables, un turnover et un absentéisme
+            calculés selon une règle unique, puis des analyses ciblées.
+            Pour la suite, voir comment
+            <a href="https://competencesrh.fr/analyse-donnees-rh.html" class="link-white-underline">analyser les données RH en quatre étapes</a>.
+          </p>
+
+        </div>
+
+        <p class="article-text">
+          Retrouvez d’autres supports dans les
+          <a href="https://competencesrh.fr/realisations.html" class="link-white-underline">réalisations</a>.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- QUALITÉ ET CONFIDENTIALITÉ -->
+    <section class="section" id="qualite">
+      <div class="blog-article">
+
+        <div class="section-label">// Fiabilité et confidentialité</div>
+
+        <h2 class="section-title">
+          Un chiffre utile doit pouvoir être expliqué.
+        </h2>
+
+        <p class="article-text">
+          Que compte-t-on comme départ ? Quel effectif sert
+          de dénominateur ? Quelle période compare-t-on ?
+          Un dictionnaire de données et des règles de calcul
+          documentées permettent de réduire les écarts
+          et d’en expliquer l’origine.
+        </p>
+
+        <p class="article-text">
+          Le travail porte aussi sur les identifiants, les doublons,
+          les valeurs manquantes et l’historique des rattachements.
+          Automatiser un calcul avant d’avoir clarifié ces éléments
+          ne fait qu’accélérer la production d’un résultat contestable.
+        </p>
+
+        <p class="article-text">
+          Voir comment organiser la
+          <a href="https://competencesrh.fr/data-rh/qualite-et-gouvernance-donnees-rh.html" class="link-white-underline">qualité et la gouvernance des données RH</a>.
+        </p>
+
+        <h3>Une attention particulière aux données des salariés</h3>
+
+        <p class="article-text">
+          Le cadrage doit préciser les finalités, les données nécessaires,
+          les personnes autorisées à y accéder, les durées de conservation
+          et les modalités de restitution. Une attention particulière
+          est nécessaire lorsque les analyses portent sur de petits groupes
+          ou sur des informations sensibles.
+        </p>
+
+        <p class="article-text">
+          Pour les absences, ne pas disposer du diagnostic médical
+          ne signifie pas nécessairement ne traiter aucune donnée de santé.
+          Les catégories utilisées et les possibilités de réidentification
+          doivent être examinées avant de construire les restitutions.
+        </p>
+
+        <p class="article-text">
+          Les projets comportant du profilage individuel, des scores
+          ou des recommandations concernant les salariés demandent
+          un cadrage spécifique. Ils ne doivent pas être assimilés
+          à un simple tableau de bord agrégé.
+          Ces sujets sont approfondis dans les guides sur le
+          <a href="https://competencesrh.fr/conformite/rgpd-donnees-salaries.html" class="link-white-underline">RGPD appliqué aux données salariés</a>
+          et les
+          <a href="https://competencesrh.fr/conformite/ai-act-conformite-pme.html" class="link-white-underline">IA RH à haut risque</a>.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- OFFRES -->
+    <section class="section services-list" id="accompagnement">
+
+      <div class="section-label">// Se faire accompagner</div>
+
+      <h2 class="section-title">
+        Trois points d’entrée,
+        selon votre besoin.
+      </h2>
+
+      <p style="max-width: 700px; opacity: .8; margin-bottom: 3rem;">
+        Mon approche associe 15 ans de métier RH à la pratique de Python,
+        SQL, de l’analyse de données et de la BI. Je ne pars pas d’un outil
+        à déployer : un fichier structuré et documenté peut suffire
+        à un premier besoin, d’autres projets justifient un modèle
+        de données ou une solution de BI. Chaque mission se termine
+        par une documentation qui permet à votre équipe de reprendre le travail.
+      </p>
+
+      <div class="service-item fade-in">
+        <div class="service-num">01</div>
+
+        <div class="service-body">
+          <h3>Le Diagnostic Décisionnel RH</h3>
+
+          <p>
+            Pour savoir ce que vos données permettent réellement
+            d’analyser avant d’engager un projet.
+          </p>
+
+          <div class="offer-details">
+            <p>
+              <strong>Point de départ :</strong>
+              vos questions prioritaires, un inventaire des sources
+              et des exemples de fichiers transmis dans un cadre sécurisé.
+            </p>
+
+            <p>
+              <strong>Déroulé :</strong>
+              cadrage de la question, examen des sources
+              (définitions, dates, doublons, rapprochements), restitution.
+            </p>
+
+            <p>
+              <strong>Livrables :</strong>
+              cartographie des sources, limites identifiées
+              et proposition de premier périmètre de travail.
+            </p>
+
+            <p>
+              <strong>Périmètre :</strong>
+              un diagnostic préalable, distinct d’un déploiement
+              complet ou d’un audit juridique.
+            </p>
+          </div>
+
+          <p style="margin-top: 1.25rem;">
+            <a href="https://competencesrh.fr/contact.html" class="link-white-underline">
+              Cadrer un diagnostic →
+            </a>
+          </p>
+        </div>
+
+        <div class="service-accent" aria-hidden="true">◈</div>
+      </div>
+
+      <div class="service-item fade-in">
+        <div class="service-num">02</div>
+
+        <div class="service-body">
+          <h3>Le Cockpit RH Décisionnel</h3>
+
+          <p>
+            Pour remplacer un reporting dispersé par un ensemble
+            d’indicateurs cohérents, documentés et actualisables.
+          </p>
+
+          <div class="offer-details">
+            <p>
+              <strong>Point de départ :</strong>
+              les reportings existants, les sources retenues
+              et les usages attendus par leurs destinataires.
+            </p>
+
+            <p>
+              <strong>Déroulé :</strong>
+              définition des indicateurs, construction du tableau de bord,
+              contrôles de cohérence, documentation de l’actualisation.
+            </p>
+
+            <p>
+              <strong>Livrables :</strong>
+              indicateurs définis, tableau de bord,
+              contrôles de cohérence et documentation d’actualisation.
+            </p>
+
+            <p>
+              <strong>Périmètre :</strong>
+              les sources, les indicateurs, l’outil et le niveau
+              d’automatisation sont convenus avant la construction.
+              Une refonte du SIRH n’est pas incluse par défaut.
+            </p>
+          </div>
+
+          <p style="margin-top: 1.25rem;">
+            <a href="https://competencesrh.fr/contact.html" class="link-white-underline">
+              Cadrer mon tableau de bord RH →
+            </a>
+          </p>
+        </div>
+
+        <div class="service-accent" aria-hidden="true">◉</div>
+      </div>
+
+      <div class="service-item fade-in">
+        <div class="service-num">03</div>
+
+        <div class="service-body">
+          <h3>Le Radar Turnover</h3>
+
+          <p>
+            Pour comprendre où se concentrent les départs
+            et choisir les investigations et actions prioritaires.
+          </p>
+
+          <div class="offer-details">
+            <p>
+              <strong>Point de départ :</strong>
+              l’historique disponible des effectifs,
+              des entrées et des sorties.
+            </p>
+
+            <p>
+              <strong>Déroulé :</strong>
+              préparation de l’historique, analyse par population
+              et par période, discussion des résultats avec vous.
+            </p>
+
+            <p>
+              <strong>Livrables :</strong>
+              analyse des départs sur les périmètres convenus,
+              limites de comparaison et pistes à approfondir.
+              Une estimation des coûts peut être ajoutée
+              si les données et les hypothèses le permettent.
+            </p>
+
+            <p>
+              <strong>Périmètre :</strong>
+              une analyse des populations et des tendances,
+              sans promesse de prédire les départs individuels
+              ni de démontrer automatiquement leurs causes.
+            </p>
+          </div>
+
+          <p style="margin-top: 1.25rem;">
+            <a href="https://competencesrh.fr/turnover.html" class="link-white-underline">
+              Explorer l’analyse du turnover →
+            </a>
+          </p>
+        </div>
+
+        <div class="service-accent" aria-hidden="true">◎</div>
+      </div>
+
+      <p style="max-width: 700px; opacity: .8; margin-top: 2rem;">
+        Le périmètre et le budget dépendent des sources,
+        de leur qualité, de l’historique disponible et du niveau
+        d’autonomie attendu. Retrouvez
+        <a href="https://competencesrh.fr/services.html" class="link-white-underline">les prestations de consultant data RH</a>
+        et les <a href="https://competencesrh.fr/realisations.html" class="link-white-underline">réalisations</a>.
+      </p>
+
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq" id="faq">
+      <div class="blog-article">
+
+        <div class="section-label">// Questions fréquentes</div>
+
+        <h2 class="section-title">
+          Démarrer un projet data RH en PME
+        </h2>
+
+        <div class="data-faq-item">
+          <h3>Faut-il changer de SIRH pour commencer ?</h3>
+
+          <p class="article-text">
+            Pas nécessairement. Je commence par examiner les exports
+            et les fichiers disponibles. Le diagnostic permet
+            de déterminer ce qui peut être fait avec l’existant
+            et ce qui demande une évolution technique.
+          </p>
+        </div>
+
+        <div class="data-faq-item">
+          <h3>Faut-il un grand volume de données ?</h3>
+
+          <p class="article-text">
+            Le volume nécessaire dépend de la question.
+            Un premier reporting peut reposer sur un périmètre limité.
+            En revanche, les comparaisons entre petits groupes
+            ou les analyses prédictives demandent davantage
+            de précautions. Je précise ces limites dans le cadrage.
+          </p>
+        </div>
+
+        <div class="data-faq-item">
+          <h3>
+            Pouvez-vous travailler à partir de fichiers Excel
+            et d’exports de paie ?
+          </h3>
+
+          <p class="article-text">
+            Oui. L’examen porte d’abord sur leur structure,
+            leur historique et leur cohérence. Les rapprochements
+            possibles et les corrections nécessaires sont identifiés
+            avant de construire les indicateurs.
+          </p>
+        </div>
+
+        <div class="data-faq-item">
+          <h3>L’intelligence artificielle est-elle indispensable ?</h3>
+
+          <p class="article-text">
+            Non. Je ne prévois pas d’IA par défaut.
+            Selon votre question, un travail de préparation,
+            des indicateurs documentés et une restitution claire
+            peuvent constituer le bon premier livrable.
+            Les usages plus avancés sont examinés séparément.
+          </p>
+        </div>
+
+        <div class="data-faq-item">
+          <h3>Que faut-il préparer avant un premier échange ?</h3>
+
+          <p class="article-text">
+            Votre question principale, la liste des outils utilisés
+            et une description des reportings existants suffisent
+            pour commencer la discussion. Ne transmettez pas
+            de fichiers individuels de salariés via le formulaire
+            de contact : les modalités de transfert sont à convenir
+            après le cadrage.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="cta-band-inner">
+        <p class="cta-band-text">
+          Quel chiffre RH vous manque,
+          ou ne vous inspire pas encore confiance ?
+        </p>
+
+        <a href="https://competencesrh.fr/contact.html" class="btn-primary">
+          Décrire mon besoin →
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-left">
+      <span class="nav-logo">DATA<span>RH</span></span>
+      <p>L’intelligence RH par la donnée.</p>
+    </div>
+
+    <div class="footer-links">
+      <a href="https://competencesrh.fr/">Accueil</a>
+      <a href="https://competencesrh.fr/services.html">Services</a>
+      <a href="https://competencesrh.fr/lexique.html">Lexique IA</a>
+      <a href="https://competencesrh.fr/contact.html">Contact</a>
+    </div>
+
+    <div class="footer-copy">
+      © 2026 CompétencesRH. Tous droits réservés.
+    </div>
+  </footer>
+
+  <script src="https://competencesrh.fr/main.js"></script>
+
 </body>
 </html>
