@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- CompetencesRH : VERSION FINALE du 2026-12-01 -->
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
@@ -56,6 +57,9 @@
     .faq-item{margin-bottom:1.5rem;border-bottom:1px solid rgba(128,128,128,.25);padding-bottom:1rem;}
     .faq-item summary{font-weight:700;cursor:pointer;font-family:var(--font-head,'Syne',sans-serif);}
     .faq-item p{margin-top:1rem;}
+
+    .breadcrumb { font-size: .85rem; opacity: .8; margin-bottom: 1rem; }
+    .breadcrumb a { color: inherit; text-underline-offset: .2em; }
   </style>
 
   <script type="application/ld+json">
@@ -105,6 +109,9 @@
 </nav>
 
 <header class="page-hero fade-in">
+  <nav class="breadcrumb" aria-label="Fil d’Ariane">
+    <a href="https://competencesrh.fr/">Accueil</a> › <span aria-current="page">Analyse des données RH</span>
+  </nav>
   <div class="section-label"><span class="dot"></span> Guide pratique · PME et ETI · Mis à jour : <time datetime="2026-12-01">décembre 2026</time></div>
 
   <h1 class="page-title">
@@ -117,8 +124,8 @@
     pourquoi les départs augmentent dans tel métier, d’où vient la hausse de la masse salariale, où l’absentéisme désorganise le plus.
     Ce guide pour DRH et dirigeants de PME présente une méthode en quatre étapes, les indicateurs à suivre en premier,
     les outils adaptés (Excel, Power BI, Python) et la place réelle de l’IA.
-    Si vos données ne sont pas encore rapprochées ni fiabilisées, commencez par
-    <a href="https://competencesrh.fr/data-rh.html" class="link-white-underline">constituer votre socle de données RH</a>.
+    Si vos données ne sont pas encore prêtes, commencez par la page
+    <a href="https://competencesrh.fr/data-rh.html" class="link-white-underline">data RH en PME</a>.
   </p>
 
   <div class="author-box">
@@ -135,7 +142,7 @@
     <div class="stat-divider"></div>
     <div class="stat">
       <span class="stat-num">4</span>
-      <span class="stat-label">étapes : cadrer, fiabiliser,<br>mesurer, décider</span>
+      <span class="stat-label">étapes : cadrer, vérifier,<br>mesurer, décider</span>
     </div>
     <div class="stat-divider"></div>
     <div class="stat">
@@ -153,7 +160,7 @@
   <h2 class="section-title">Qu’est-ce que l’analyse<br><em>de données RH ?</em></h2>
 
   <p>
-    <strong>L’analyse de données RH transforme les données de paie, d’absences, d’effectifs ou de recrutement en informations qui éclairent une décision de gestion.</strong>
+    <strong>L’analyse de données RH part d’une question de gestion et produit une réponse argumentée : un constat chiffré, ses limites et une décision possible.</strong>
     On parle aussi d’analytique RH, de HR Analytics ou de <a href="https://competencesrh.fr/data-rh/people-analytics.html" class="link-white-underline">People Analytics</a>.
     Un indicateur isolé n’explique rien : il faut préciser sa définition, vérifier ses données et le replacer dans son contexte.
     La data RH devient ainsi un support de pilotage, et non une fin en soi.
@@ -175,7 +182,7 @@
     <div class="card">
       <div class="card-icon">⧉</div>
       <h3>Pas de socle commun</h3>
-      <p>Chaque chiffre est recalculé à partir d’exports différents. Avant d’analyser, il faut un socle de données partagé : voir la <a href="https://competencesrh.fr/data-rh.html" class="link-white-underline">data RH en PME</a>.</p>
+      <p>Chaque chiffre est recalculé à partir d’exports différents, et personne ne retrouve le même résultat. Préparer les données est un préalable : voir comment <a href="https://competencesrh.fr/data-rh.html" class="link-white-underline">préparer vos données RH</a>.</p>
     </div>
     <div class="card">
       <div class="card-icon">≠</div>
@@ -227,8 +234,7 @@
         <h3>Définir des indicateurs RH documentés</h3>
         <p>
           Documentez le calcul, le périmètre et la fréquence de chaque mesure dans un dictionnaire partagé.
-          Le <a href="https://competencesrh.fr/analyse-donnees-rh/indicateurs-rh.html" class="link-white-underline">choix des indicateurs RH</a>
-          dépend de la question posée.
+          Le choix des indicateurs RH dépend de la question posée (voir la section suivante).
         </p>
       </div>
       <div class="service-accent">⬡</div>
@@ -299,9 +305,7 @@
   </ul>
 
   <p>
-    Pour une restitution lisible, voir le guide du
-    <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-rh.html" class="link-white-underline">tableau de bord RH</a>
-    et les principes de
+    Pour une restitution lisible, voir les principes de
     <a href="https://competencesrh.fr/analyse-donnees-rh/dataviz.html" class="link-white-underline">datavisualisation RH</a>.
   </p>
 </section>
@@ -406,10 +410,14 @@
 
   <p>
     Une probabilité issue d’un modèle n’est ni une certitude ni une explication de la situation d’une personne :
-    il faut tester les résultats sur des données distinctes et examiner les erreurs. Voir l’<a href="https://competencesrh.fr/analyse-donnees-rh/analyse-predictive-rh.html" class="link-white-underline">analyse prédictive RH</a>,
-    l’<a href="https://competencesrh.fr/analyse-donnees-rh/analyse-descriptive-rh.html" class="link-white-underline">analyse descriptive</a>,
-    l’<a href="https://competencesrh.fr/analyse-donnees-rh/analyse-inferentielle-rh.html" class="link-white-underline">analyse inférentielle</a>
-    et les <a href="https://competencesrh.fr/analyse-donnees-rh/statistiques-descriptives-rh.html" class="link-white-underline">statistiques descriptives RH</a>.
+    avant toute <a href="https://competencesrh.fr/analyse-donnees-rh/analyse-predictive-rh.html" class="link-white-underline">analyse prédictive RH</a>,
+    testez les résultats sur des données distinctes et examinez les erreurs.
+  </p>
+  <p>
+    Le plus souvent, l’analyse commence plus simplement. L’<a href="https://competencesrh.fr/analyse-donnees-rh/analyse-descriptive-rh.html" class="link-white-underline">analyse descriptive</a>
+    résume la situation à l’aide de <a href="https://competencesrh.fr/analyse-donnees-rh/statistiques-descriptives-rh.html" class="link-white-underline">statistiques descriptives RH</a>
+    (moyennes, médianes, dispersion). L’<a href="https://competencesrh.fr/analyse-donnees-rh/analyse-inferentielle-rh.html" class="link-white-underline">analyse inférentielle</a>
+    vérifie ensuite si un écart observé entre deux groupes dépasse ce que le hasard pourrait produire.
   </p>
 
   <h3>RGPD, CSE, AI Act : les conditions d’un usage conforme</h3>
@@ -433,8 +441,7 @@
     </li>
   </ul>
   <p>
-    Consultez aussi le <a href="https://competencesrh.fr/conformite/rgpd-donnees-salaries.html" class="link-white-underline">RGPD des données salariés</a>
-    et les <a href="https://competencesrh.fr/data-rh/people-analytics-limites.html" class="link-white-underline">limites du People Analytics</a>.
+    Consultez aussi le <a href="https://competencesrh.fr/conformite/rgpd-donnees-salaries.html" class="link-white-underline">RGPD des données salariés</a>.
   </p>
 </section>
 
@@ -444,8 +451,7 @@
   <h2 class="section-title">Ce que l’analyse produit,<br><em>et ce qu’elle ne prouve pas</em></h2>
 
   <p>
-    L’analyse s’appuie sur un socle de données préparé en amont (base consolidée, dictionnaire de données) : voir comment
-    <a href="https://competencesrh.fr/data-rh.html" class="link-white-underline">constituer un socle data RH</a>. Elle produit ensuite :
+    Une analyse conduite selon cette méthode produit deux livrables :
   </p>
 
   <div class="cards">
@@ -475,6 +481,16 @@
       <li>La pseudonymisation n’est pas l’anonymisation : des données pseudonymisées restent des données personnelles.</li>
     </ul>
   </div>
+</section>
+
+<!-- POUR ALLER PLUS LOIN -->
+<section class="section fade-in" id="suite">
+  <div class="section-label">// Pour aller plus loin</div>
+  <p>
+    L’analyse terminée, ses résultats doivent rester visibles et suivis dans le temps :
+    voir comment construire un <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-rh.html" class="link-white-underline">tableau de bord RH</a>
+    utile à la direction et aux managers.
+  </p>
 </section>
 
 <!-- 09 · ACCOMPAGNEMENT -->
