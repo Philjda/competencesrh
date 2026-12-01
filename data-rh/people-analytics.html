@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- CompetencesRH : people-analytics VERSION FINALE du 2026-12-01 -->
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
@@ -16,6 +17,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="canonical" href="https://competencesrh.fr/data-rh/people-analytics.html"/>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    .breadcrumb { font-size: .85rem; opacity: .8; margin-bottom: 1rem; }
+    .breadcrumb a { color: inherit; text-underline-offset: .2em; }
+  </style>
 
   <script type="application/ld+json">
   {
@@ -33,54 +38,24 @@
         "inLanguage": "fr",
         "mainEntityOfPage": "https://competencesrh.fr/data-rh/people-analytics.html",
         "datePublished": "2026-09-10",
-        "dateModified": "2026-09-10",
+        "dateModified": "2026-12-01",
         "author": {
           "@type": "Organization",
-          "name": "DataRH",
+          "name": "CompétencesRH",
           "url": "https://competencesrh.fr"
         },
         "publisher": {
           "@type": "Organization",
-          "name": "DataRH",
+          "name": "CompétencesRH",
           "url": "https://competencesrh.fr"
         }
       },
       {
-        "@type": "FAQPage",
-        "@id": "https://competencesrh.fr/data-rh/people-analytics.html#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Quelle est la différence entre data RH, HR analytics et people analytics ?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "La data RH désigne l'ensemble des données relatives aux collaborateurs et aux processus RH. Les HR analytics se concentrent sur l'analyse de ces données pour optimiser les processus RH. Le people analytics va plus loin : il croise les données RH avec d'autres sources (finance, clients, opérations) pour éclairer des décisions business stratégiques (rétention, productivité, organisation, compétences)."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Quels sont les cas d'usage les plus rentables du people analytics ?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Les cas d'usage à fort ROI incluent : la prédiction et la réduction du turnover, l'optimisation du recrutement et de la qualité de l'embauche, l'analyse des compétences et des gaps de skills, la détection des facteurs d'engagement et d'absentéisme, l'équité salariale, et la planification des effectifs (workforce planning)."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Par où commencer un projet people analytics en PME ou ETI ?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Il est recommandé de démarrer par un audit des données disponibles (SIRH, paie, recrutement, formation), de choisir un ou deux cas d'usage prioritaires liés à un enjeu business clair (ex. turnover des jeunes talents, pénurie de compétences critiques), puis de construire un premier tableau de bord simple avant d'envisager des modèles prédictifs ou de l'IA."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Quels sont les risques et limites du people analytics ?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Les principaux risques concernent la qualité et les biais des données, la sur-interprétation des corrélations, les effets de prophétie autoréalisatrice, et les enjeux de conformité (RGPD, AI Act). Le people analytics doit rester un outil d'aide à la décision, et non un système de décision automatique opaque."
-            }
-          }
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://competencesrh.fr/"},
+          {"@type": "ListItem", "position": 2, "name": "Data RH", "item": "https://competencesrh.fr/data-rh.html"},
+          {"@type": "ListItem", "position": 3, "name": "People analytics", "item": "https://competencesrh.fr/data-rh/people-analytics.html"}
         ]
       }
     ]
@@ -105,15 +80,14 @@
   </nav>
  
   <header class="page-hero">
+    <nav class="breadcrumb" aria-label="Fil d’Ariane">
+      <a href="https://competencesrh.fr/">Accueil</a> › <a href="https://competencesrh.fr/data-rh.html">Data RH</a> › <span aria-current="page">People analytics</span>
+    </nav>
     <div class="section-label">// People Analytics &amp; Décision RH</div>
     <h1 class="page-title">People Analytics :<br/>définition, cas d'usage et mise en œuvre</h1>
     <p class="page-sub">
-      Le people analytics ne se résume pas à des tableaux de bord RH. Il s'agit d'utiliser les données sur les collaborateurs et l'organisation pour comprendre ce qui se joue, anticiper les risques et orienter les choix stratégiques en matière de talents, de compétences et de performance.
+      <strong>Le people analytics (ou HR analytics) consiste à analyser les données sur les collaborateurs et l'organisation pour comprendre un phénomène RH, en identifier les causes et éclairer une décision</strong> : réduire le turnover, combler un manque de compétences, corriger un écart de rémunération.
     </p>
-    <div class="hero-actions">
-      <a href="https://competencesrh.fr/data-rh.html" class="btn-primary">Data RH en PME</a>
-      <a href="https://competencesrh.fr/analyse-donnees-rh.html" class="btn-primary">Analyse de Données</a>
-    </div>
   </header>
  
   <main>
@@ -121,7 +95,7 @@
       <div class="blog-article" style="max-width: 800px; margin: 0 auto;">
         
         <p class="article-text">
-          Dans la plupart des organisations, les données RH existent déjà : SIRH, paie, recrutement, formation, entretiens, enquêtes de climat. La question n'est plus d'en produire davantage, mais de les faire parler pour répondre à des enjeux business concrets : rétention des talents, pénuries de compétences, productivité, équité, transformation organisationnelle.
+          Dans la plupart des organisations, les données RH existent déjà : SIRH, paie, recrutement, formation, entretiens, enquêtes de climat. C'est la <a href="https://competencesrh.fr/data-rh.html" class="link-underline">data RH</a>, la matière première. La question n'est plus d'en produire davantage, mais de les faire parler pour répondre à des enjeux business concrets : rétention des talents, pénuries de compétences, productivité, équité, transformation organisationnelle.
         </p>
 
         <h2>1. Qu'est-ce que le people analytics ?</h2>
@@ -181,7 +155,7 @@
           <li>Identifier les biais potentiels dans les processus de sélection (genre, âge, origine, etc.).</li>
         </ul>
         <p class="article-text">
-          Voir : <a href="https://competencesrh.fr/automatisation/processus-rh-recrutement.html" class="link-underline">Automatisation du recrutement</a>, <a href="https://competencesrh.fr/ia/recrutement-predictif.html" class="link-underline">Recrutement prédictif en PME</a>.
+          Voir : <a href="https://competencesrh.fr/automatisation/processus-rh-recrutement.html" class="link-underline">Processus de recrutement en PME</a>, <a href="https://competencesrh.fr/ia/recrutement-predictif.html" class="link-underline">Recrutement prédictif en PME</a>.
         </p>
 
         <h3>Compétences, mobilité et workforce planning</h3>
@@ -194,7 +168,7 @@
           <li>Orienter les politiques de formation, de mobilité interne et de recrutement en fonction des besoins stratégiques.</li>
         </ul>
         <p class="article-text">
-          Voir : <a href="https://competencesrh.fr/competences.html" class="link-underline">Compétences RH</a>, <a href="https://competencesrh.fr/modelisation-donnees-rh.html" class="link-underline">Modélisation des données RH</a>.
+          Voir : <a href="https://competencesrh.fr/data-rh/workforce-planning.html" class="link-underline">Workforce planning : anticiper les effectifs et les compétences</a>, <a href="https://competencesrh.fr/competences.html" class="link-underline">Compétences RH</a>.
         </p>
 
         <h3>Engagement, absentéisme et santé au travail</h3>
@@ -261,7 +235,7 @@
           <li>Créer une dynamique d'usage et d'amélioration continue.</li>
         </ul>
         <p class="article-text">
-          Voir : <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-rh.html" class="link-underline">Tableau de bord RH</a>, <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-excel-powerquery.html" class="link-underline">Tableau de bord Excel & Power Query</a>, <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-power-bi.html" class="link-underline">Power BI</a>.
+          Voir : <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-rh.html" class="link-underline">Tableau de bord RH</a>.
         </p>
 
         <h3>Étape 4 – Monter en compétences et structurer la gouvernance</h3>
@@ -274,7 +248,7 @@
           <li>Un lien fort avec la direction pour aligner les priorités people analytics sur la stratégie business.</li>
         </ul>
         <p class="article-text">
-          Voir : <a href="https://competencesrh.fr/data-rh/culture-data-convaincre-direction.html" class="link-underline">Culture data et convaincre la direction</a>, <a href="https://competencesrh.fr/conformite/conformite-ethique-rh.html" class="link-underline">Conformité et éthique RH</a>.
+          Voir : <a href="https://competencesrh.fr/data-rh/culture-data-convaincre-direction.html" class="link-underline">Culture data et convaincre la direction</a>.
         </p>
 
         <h3>Outils et plateformes : faut-il un logiciel de people analytics ?</h3>
@@ -304,12 +278,12 @@
           Ces usages doivent rester encadrés : explicabilité des modèles, conformité RGPD et AI Act, vigilance sur les biais et les effets de prophétie autoréalisatrice.
         </p>
         <p class="article-text">
-          Voir : <a href="https://competencesrh.fr/ia/ia-predictive-rh.html" class="link-underline">IA prédictive RH</a>, <a href="https://competencesrh.fr/ia/limites-ia-rh.html" class="link-underline">Limites de l'IA en RH</a>, <a href="https://competencesrh.fr/conformite/audit-algorithmique-biais.html" class="link-underline">Audit algorithmique et biais</a>.
+          Voir : <a href="https://competencesrh.fr/ia/limites-ia-rh.html" class="link-underline">Limites de l'IA en RH</a>, <a href="https://competencesrh.fr/conformite/audit-algorithmique-biais.html" class="link-underline">Audit algorithmique et biais</a>.
         </p>
 
         <h2>5. Limites et vigilances : ce que le people analytics ne fait pas</h2>
         <p class="article-text">
-          Le people analytics n'est pas une baguette magique : qualité des données, corrélation confondue avec causalité, effets de prophétie autoréalisatrice, enjeux RGPD et AI Act sont autant de pièges classiques. Nous détaillons chacun de ces risques, avec des exemples concrets, dans notre <a href="https://competencesrh.fr/data-rh/people-analytics-limites.html" class="link-underline">guide dédié aux limites du people analytics</a>.
+          Le people analytics n'est pas une baguette magique : qualité des données, corrélation confondue avec causalité, effets de prophétie autoréalisatrice, enjeux RGPD et AI Act sont autant de pièges classiques, détaillés avec des exemples dans le guide signalé ci-dessous.
         </p>
         <p class="article-text">
           Le people analytics doit rester un outil d'<strong>aide à la décision</strong>, et non un système de décision automatique opaque. La légitimité finale revient aux humains : RH, managers, directions.
@@ -317,7 +291,13 @@
 
         <h2>Ce qu'il faut retenir</h2>
         <p class="article-text" style="margin-bottom: 2rem;">
-          Le people analytics ne se résume pas à des tableaux de bord RH. Il s'agit d'utiliser les données sur les collaborateurs et l'organisation pour comprendre, anticiper et orienter les décisions en matière de talents, de compétences et de performance. En 2026, il est devenu un levier stratégique pour les directions RH qui souhaitent passer d'une logique de reporting à une logique d'impact business.
+          Le people analytics part d'une question RH précise, s'appuie sur des données fiables et aboutit à une décision dont on mesure l'effet. En PME, il commence par un ou deux cas d'usage et un tableau de bord simple ; les modèles prédictifs et l'IA viennent ensuite, s'ils sont justifiés.
+        </p>
+
+        <div class="section-label">// Pour aller plus loin</div>
+        <p class="article-text">
+          Ce que les données permettent de conclure, et ce qu'elles ne permettent pas : voir les
+          <a href="https://competencesrh.fr/data-rh/people-analytics-limites.html" class="link-underline">limites du people analytics</a>.
         </p>
       </div>
     </section>
@@ -327,6 +307,7 @@
     <div class="cta-band-inner">
       <p class="cta-band-text">Vous souhaitez structurer une démarche people analytics ou prioriser des cas d'usage à fort impact (turnover, compétences, équité, workforce planning) ?</p>
       <a href="https://competencesrh.fr/contact.html" class="btn-primary">Contacter un consultant expert Data RH →</a>
+      <a href="https://competencesrh.fr/services.html" class="btn-ghost">Voir les prestations</a>
     </div>
   </section>
  
