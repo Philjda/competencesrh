@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Data RH en PME : données, usages et pilotage | CompétencesRH</title>
+  <title>Data RH en PME : sources, qualité et socle de données | CompétencesRH</title>
 
   <meta
     name="description"
-    content="Data RH en PME : recensez vos données de paie, DSN, SIRH et absences, constituez un socle fiable et passez au people analytics. Sources, gouvernance et accompagnement."
+    content="Paie, DSN, SIRH, absences : recensez les données RH de votre PME, rapprochez-les et fiabilisez-les pour disposer d’un socle de chiffres partagés."
   />
 
   <link
@@ -173,6 +173,9 @@
     section[id] {
       scroll-margin-top: 6rem;
     }
+
+    .breadcrumb { font-size: .85rem; opacity: .8; margin-bottom: 1rem; }
+    .breadcrumb a { color: inherit; text-underline-offset: .2em; }
   </style>
 
   <script type="application/ld+json">
@@ -183,10 +186,10 @@
         "@type": "WebPage",
         "@id": "https://competencesrh.fr/data-rh.html",
         "url": "https://competencesrh.fr/data-rh.html",
-        "name": "Data RH en PME : données, usages et pilotage",
-        "description": "Comprendre la data RH, recenser les sources disponibles (paie, DSN, SIRH, absences), constituer un socle fiable et aller vers le people analytics en PME.",
+        "name": "Data RH en PME : sources, qualité et socle de données",
+        "description": "Comprendre la data RH, recenser les sources disponibles (paie, DSN, SIRH, absences), les rapprocher et constituer un socle de données fiable en PME.",
         "inLanguage": "fr",
-        "dateModified": "2026-11-30",
+        "dateModified": "2026-12-01",
         "isPartOf": {
           "@type": "WebSite",
           "@id": "https://competencesrh.fr/#website",
@@ -200,7 +203,7 @@
           },
           {
             "@type": "Thing",
-            "name": "Pilotage social"
+            "name": "Sources de données RH"
           },
           {
             "@type": "Thing",
@@ -270,21 +273,25 @@
   </nav>
 
   <header class="page-hero">
+    <nav class="breadcrumb" aria-label="Fil d’Ariane">
+      <a href="https://competencesrh.fr/">Accueil</a> › <span aria-current="page">Data RH</span>
+    </nav>
     <div class="section-label">
       // Data RH · PME et ETI · Mis à jour :
-      <time datetime="2026-11-30">30 novembre 2026</time>
+      <time datetime="2026-12-01">1er décembre 2026</time>
     </div>
 
     <h1 class="page-title">
-      Data RH en PME : exploitez vos données
-      pour mieux décider.
+      Data RH en PME : recensez et fiabilisez
+      vos données avant de les analyser.
     </h1>
 
     <p class="page-sub">
-      Paie, SIRH, fichiers Excel : vos données existent déjà.
-      Je vous aide à les recenser, à les fiabiliser et à les relier
-      aux questions qui comptent pour votre entreprise : départs, absences,
-      effectifs et masse salariale, jusqu'au <a href="https://competencesrh.fr/data-rh/workforce-planning.html" class="link-white-underline">workforce planning</a>.
+      Paie, SIRH, fichiers Excel : vos données existent déjà,
+      mais elles sont souvent dispersées et calculées selon des règles différentes.
+      Je vous aide à les recenser, à les rapprocher et à les fiabiliser
+      pour constituer un socle commun et documenté, sur lequel vous pourrez ensuite
+      <a href="https://competencesrh.fr/analyse-donnees-rh.html" class="link-white-underline">analyser vos données RH</a>.
     </p>
 
     <p class="page-sub">
@@ -345,7 +352,7 @@
             <strong>L’analyse des données RH :</strong>
             les méthodes utilisées pour répondre à une question,
             comparer des situations et examiner des hypothèses.
-            Voir la <a href="https://competencesrh.fr/analyse-donnees-rh.html" class="link-white-underline">méthode d’analyse des données RH</a>.
+            C’est l’étape suivante, présentée en fin de page.
           </li>
           <li>
             <strong>Le people analytics :</strong>
@@ -358,10 +365,10 @@
 
         <nav class="data-summary" aria-label="Sommaire de la page">
           <a href="#sources" class="link-white-underline">Les sources</a>
-          <a href="#questions" class="link-white-underline">Les questions</a>
-          <a href="#aller-plus-loin" class="link-white-underline">Aller plus loin</a>
+          <a href="#people-analytics" class="link-white-underline">Vers le people analytics</a>
           <a href="#exemple" class="link-white-underline">Un exemple</a>
           <a href="#qualite" class="link-white-underline">Qualité et confidentialité</a>
+          <a href="#suite" class="link-white-underline">Pour aller plus loin</a>
           <a href="#accompagnement" class="link-white-underline">Les offres</a>
         </nav>
 
@@ -389,7 +396,7 @@
         <div class="table-wrap">
           <table class="data-table">
             <caption>
-              Sources de données RH et questions qu’elles peuvent éclairer
+              Sources de données RH, questions et pièges fréquents
             </caption>
 
             <thead>
@@ -397,6 +404,7 @@
                 <th scope="col">Source</th>
                 <th scope="col">Données à examiner</th>
                 <th scope="col">Questions possibles</th>
+                <th scope="col">Pièges fréquents</th>
               </tr>
             </thead>
 
@@ -412,6 +420,11 @@
                   Quels éléments contribuent à la variation
                   de la masse salariale ?
                 </td>
+                <td>
+                  Date de sortie différente de la date de fin de contrat ;
+                  éléments variables rattachés au mois de paiement
+                  plutôt qu’au mois travaillé ; salariés à plusieurs contrats
+                </td>
               </tr>
 
               <tr>
@@ -423,6 +436,11 @@
                 <td>
                   Où se concentrent les départs ?
                   Quels métiers ou établissements faut-il examiner ?
+                </td>
+                <td>
+                  Historique des postes et des rattachements écrasé
+                  à chaque mise à jour ; libellés de postes non harmonisés ;
+                  établissements renommés
                 </td>
               </tr>
 
@@ -436,6 +454,11 @@
                   Comment les absences évoluent-elles ?
                   Quels écarts nécessitent une investigation ?
                 </td>
+                <td>
+                  Temps théorique absent pour les temps partiels ;
+                  catégories d’absence modifiées en cours d’année ;
+                  arrêts à cheval sur deux périodes
+                </td>
               </tr>
 
               <tr>
@@ -446,6 +469,10 @@
                 <td>
                   À quelle étape le recrutement ralentit-il ?
                   Combien de temps faut-il pour pourvoir un poste ?
+                </td>
+                <td>
+                  Candidatures jamais clôturées ; étapes renommées
+                  d’une campagne à l’autre ; candidats en double
                 </td>
               </tr>
 
@@ -458,6 +485,10 @@
                   Comment se répartit l’effort de formation ?
                   Quelles populations sont peu couvertes ?
                 </td>
+                <td>
+                  Heures prévues confondues avec heures réalisées ;
+                  formations internes jamais saisies
+                </td>
               </tr>
 
               <tr>
@@ -469,6 +500,10 @@
                 <td>
                   Quels besoins récurrents apparaissent ?
                   Quelles pistes faut-il approfondir avec les équipes ?
+                </td>
+                <td>
+                  Peu de réponses dans les petits groupes ;
+                  finalité de collecte qui limite la réutilisation
                 </td>
               </tr>
             </tbody>
@@ -485,88 +520,11 @@
       </div>
     </section>
 
-    <!-- QUESTIONS -->
-    <section class="section expertise" id="questions">
-
-      <div class="section-label">// Ce que vos données peuvent éclairer</div>
-
-      <h2 class="section-title">
-        Commencez par une question RH,
-        pas par un outil.
-      </h2>
-
-      <div class="cards">
-
-        <div class="card fade-in">
-          <div class="card-icon">01</div>
-          <h3>Comprendre les départs</h3>
-          <p>
-            Qui part, après combien de temps, dans quels métiers ?
-            Les dates d’entrée et de sortie de la paie suffisent
-            souvent pour commencer.
-          </p>
-          <a href="https://competencesrh.fr/turnover.html" class="link-white-underline">
-            Analyser le turnover →
-          </a>
-        </div>
-
-        <div class="card fade-in">
-          <div class="card-icon">02</div>
-          <h3>Examiner l’absentéisme</h3>
-          <p>
-            La gestion des temps fournit les données ;
-            la règle de calcul fait la comparabilité.
-          </p>
-          <a href="https://competencesrh.fr/blog/absenteeisme-2026-chiffres-enjeux-rh.html" class="link-white-underline">
-            Consulter les repères sur l’absentéisme →
-          </a>
-        </div>
-
-        <div class="card fade-in">
-          <div class="card-icon">03</div>
-          <h3>Relier paie et effectifs</h3>
-          <p>
-            Paie et effectifs reliés permettent d’expliquer
-            une hausse et de construire des scénarios.
-          </p>
-          <a href="https://competencesrh.fr/analyse-donnees-rh/pilotage-masse-salariale.html" class="link-white-underline">
-            Piloter la masse salariale →
-          </a>
-        </div>
-
-        <div class="card fade-in">
-          <div class="card-icon">04</div>
-          <h3>Anticiper les effectifs</h3>
-          <p>
-            Départs prévisibles, recrutements, compétences à renouveler :
-            l’historique des effectifs sert de base aux projections.
-          </p>
-          <a href="https://competencesrh.fr/data-rh/workforce-planning.html" class="link-white-underline">
-            Découvrir le workforce planning →
-          </a>
-        </div>
-
-        <div class="card fade-in">
-          <div class="card-icon">05</div>
-          <h3>Fiabiliser le reporting</h3>
-          <p>
-            Des sources identifiées et des règles partagées
-            mettent fin aux chiffres contestés en comité.
-          </p>
-          <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-rh.html" class="link-white-underline">
-            Construire un tableau de bord RH →
-          </a>
-        </div>
-
-      </div>
-
-    </section>
-
     <!-- PEOPLE ANALYTICS -->
-    <section class="section" id="aller-plus-loin">
+    <section class="section" id="people-analytics">
       <div class="blog-article">
 
-        <div class="section-label">// Aller plus loin</div>
+        <div class="section-label">// Des données aux personnes</div>
 
         <h2 class="section-title">
           Des données aux questions
@@ -574,19 +532,10 @@
         </h2>
 
         <p class="article-text">
-          Une fois le socle fiabilisé, les mêmes données RH permettent d’examiner
-          des questions sur les personnes et l’organisation du travail :
-          départs, absences, mobilité, compétences ou charge de travail.
-          C’est le champ du people analytics, qui peut mobiliser
-          des statistiques descriptives, des comparaisons entre groupes
-          ou des modèles prédictifs.
-        </p>
-
-        <p class="article-text">
-          En PME, sa valeur dépend moins de la sophistication des modèles
-          que de la solidité du socle de données et de la précision des questions.
-          Des effectifs réduits imposent aussi des précautions :
-          les petits groupes se comparent mal et exposent davantage les personnes.
+          Un socle fiable ouvre aussi la voie au people analytics, qui porte sur
+          les personnes et l’organisation du travail. En PME, sa valeur dépend
+          d’abord de la qualité des données, et les petits effectifs imposent
+          des précautions : ils se comparent mal et exposent davantage les personnes.
         </p>
 
         <ul class="data-content-list">
@@ -597,6 +546,10 @@
           <li>
             <a href="https://competencesrh.fr/data-rh/people-analytics-limites.html" class="link-white-underline">Limites du people analytics</a>
             : ce que les données ne permettent pas de conclure.
+          </li>
+          <li>
+            <a href="https://competencesrh.fr/data-rh/workforce-planning.html" class="link-white-underline">Workforce planning</a>
+            : projeter départs et recrutements à partir de l’historique des effectifs.
           </li>
           <li>
             <a href="https://competencesrh.fr/data-rh/culture-data-convaincre-direction.html" class="link-white-underline">Convaincre la direction d’investir dans la data RH</a>
@@ -678,9 +631,8 @@
 
           <p class="article-text">
             Des effectifs et des ETP fiables, un turnover et un absentéisme
-            calculés selon une règle unique, puis des analyses ciblées.
-            Pour la suite, voir comment
-            <a href="https://competencesrh.fr/analyse-donnees-rh.html" class="link-white-underline">analyser les données RH en quatre étapes</a>.
+            calculés selon une règle unique, et une base que chacun
+            peut recalculer à l’identique.
           </p>
 
         </div>
@@ -745,10 +697,23 @@
           ou des recommandations concernant les salariés demandent
           un cadrage spécifique. Ils ne doivent pas être assimilés
           à un simple tableau de bord agrégé.
-          Ces sujets sont approfondis dans les guides sur le
-          <a href="https://competencesrh.fr/conformite/rgpd-donnees-salaries.html" class="link-white-underline">RGPD appliqué aux données salariés</a>
-          et les
-          <a href="https://competencesrh.fr/conformite/ai-act-conformite-pme.html" class="link-white-underline">IA RH à haut risque</a>.
+          Ces sujets sont approfondis dans le guide sur le
+          <a href="https://competencesrh.fr/conformite/rgpd-donnees-salaries.html" class="link-white-underline">RGPD appliqué aux données salariés</a>.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- POUR ALLER PLUS LOIN -->
+    <section class="section" id="suite">
+      <div class="blog-article">
+
+        <div class="section-label">// Pour aller plus loin</div>
+
+        <p class="article-text">
+          Une fois vos sources rapprochées, contrôlées et décrites
+          dans un dictionnaire de données, l’étape suivante consiste
+          à les exploiter : voir l’<a href="https://competencesrh.fr/analyse-donnees-rh.html" class="link-white-underline">analyse des données RH en PME</a>.
         </p>
 
       </div>
@@ -980,9 +945,10 @@
 
           <p class="article-text">
             Non. Je ne prévois pas d’IA par défaut.
-            Selon votre question, un travail de préparation,
-            des indicateurs documentés et une restitution claire
-            peuvent constituer le bon premier livrable.
+            Sans sources rapprochées ni définitions stables, un modèle
+            ne ferait que reproduire les incohérences des données.
+            Le bon premier livrable est souvent un socle documenté :
+            base consolidée, dictionnaire de données et liste d’anomalies.
             Les usages plus avancés sont examinés séparément.
           </p>
         </div>
@@ -1012,6 +978,10 @@
 
         <a href="https://competencesrh.fr/contact.html" class="btn-primary">
           Décrire mon besoin →
+        </a>
+
+        <a href="https://competencesrh.fr/services.html" class="btn-ghost">
+          Voir les prestations
         </a>
       </div>
     </section>
