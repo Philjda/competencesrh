@@ -1,69 +1,21 @@
 <!DOCTYPE html>
-<!-- CompetencesRH : VERSION FINALE du 2026-12-01 -->
+<!-- CompetencesRH : version du 2026-12-07 (stratégie data et pilotage) -->
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Data RH en PME : sources, qualité et socle de données | CompétencesRH</title>
+  <title>Data RH en PME : stratégie data et pilotage RH par la donnée | CompétencesRH</title>
 
   <meta
     name="description"
-    content="Paie, DSN, SIRH, absences : recensez les données RH de votre PME, rapprochez-les et fiabilisez-les pour disposer d’un socle de chiffres partagés."
+    content="Data RH en PME : enjeux, niveaux de maturité et stratégie data RH en 5 étapes pour piloter les RH par la donnée, sans big data ni nouvel outil."
   />
 
   <link
     rel="canonical"
     href="https://competencesrh.fr/data-rh.html"
   />
-
-  <!--
-    Chargement conditionnel des outils de mesure.
-
-    À relier à votre dispositif de gestion du consentement :
-    appeler window.crhActiverMesure() après acceptation.
-
-    Ce script ne remplace pas une CMP :
-    le recueil, la durée de validité et le retrait du consentement
-    doivent être gérés par le dispositif du site.
-  -->
-  <script>
-    (function () {
-      var charge = false;
-
-      window.crhActiverMesure = function () {
-        if (charge) return;
-        charge = true;
-
-        (function (c, l, a, r, i, t, y) {
-          c[a] = c[a] || function () {
-            (c[a].q = c[a].q || []).push(arguments);
-          };
-
-          t = l.createElement(r);
-          t.async = 1;
-          t.src = "https://www.clarity.ms/tag/" + i;
-
-          y = l.getElementsByTagName(r)[0];
-          y.parentNode.insertBefore(t, y);
-        })(window, document, "clarity", "script", "ymacclcqrb");
-
-        window.dataLayer = window.dataLayer || [];
-
-        window.gtag = function () {
-          window.dataLayer.push(arguments);
-        };
-
-        window.gtag("js", new Date());
-        window.gtag("config", "G-3ZT1R1H6RV");
-
-        var g = document.createElement("script");
-        g.async = true;
-        g.src = "https://www.googletagmanager.com/gtag/js?id=G-3ZT1R1H6RV";
-        document.head.appendChild(g);
-      };
-    })();
-  </script>
 
   <link rel="stylesheet" href="style.css" />
 
@@ -177,6 +129,43 @@
 
     .breadcrumb { font-size: .85rem; opacity: .8; margin-bottom: 1rem; }
     .breadcrumb a { color: inherit; text-underline-offset: .2em; }
+
+    .data-steps {
+      counter-reset: etape;
+      list-style: none;
+      padding-left: 0;
+      margin: 2rem 0;
+    }
+
+    .data-steps > li {
+      counter-increment: etape;
+      position: relative;
+      padding: 1.25rem 0 1.25rem 3.5rem;
+      border-bottom: 1px solid rgba(128, 128, 128, .25);
+      line-height: 1.75;
+    }
+
+    .data-steps > li::before {
+      content: counter(etape, decimal-leading-zero);
+      position: absolute;
+      left: 0;
+      top: 1.25rem;
+      font-family: var(--font-head, 'Syne', sans-serif);
+      font-weight: 800;
+      opacity: .6;
+    }
+
+    .data-steps h3 {
+      margin-bottom: .5rem;
+    }
+
+    /* Bandeau de consentement : identique à la page d’accueil */
+    #consent-banner { position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999; background: #000; color: #fff;
+      padding: 1rem 1.5rem; display: none; gap: 1rem; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; font-family: 'DM Mono', monospace; font-size: 0.8rem; }
+    #consent-banner a { color: #ff6b35; }
+    #consent-banner button { font-family: inherit; padding: 8px 16px; cursor: pointer; border: 1px solid #fff; background: transparent; color: #fff; }
+    #consent-banner button#consent-accept { background: #ff6b35; border-color: #ff6b35; }
   </style>
 
   <script type="application/ld+json">
@@ -187,10 +176,10 @@
         "@type": "WebPage",
         "@id": "https://competencesrh.fr/data-rh.html",
         "url": "https://competencesrh.fr/data-rh.html",
-        "name": "Data RH en PME : sources, qualité et socle de données",
-        "description": "Comprendre la data RH, recenser les sources disponibles (paie, DSN, SIRH, absences), les rapprocher et constituer un socle de données fiable en PME.",
+        "name": "Data RH en PME : stratégie data et pilotage RH par la donnée",
+        "description": "Data RH en PME : définition, enjeux, niveaux de maturité et stratégie data RH en 5 étapes pour piloter les ressources humaines par la donnée.",
         "inLanguage": "fr",
-        "dateModified": "2026-12-01",
+        "dateModified": "2026-12-07",
         "isPartOf": {
           "@type": "WebSite",
           "@id": "https://competencesrh.fr/#website",
@@ -204,11 +193,15 @@
           },
           {
             "@type": "Thing",
-            "name": "Sources de données RH"
+            "name": "Stratégie data RH"
           },
           {
             "@type": "Thing",
-            "name": "Qualité des données RH"
+            "name": "Pilotage RH par la donnée"
+          },
+          {
+            "@type": "Thing",
+            "name": "Sources de données RH"
           },
           {
             "@type": "Thing",
@@ -279,20 +272,21 @@
     </nav>
     <div class="section-label">
       // Data RH · PME et ETI · Mis à jour :
-      <time datetime="2026-12-01">1er décembre 2026</time>
+      <time datetime="2026-12-07">7 décembre 2026</time>
     </div>
 
     <h1 class="page-title">
-      Data RH en PME : recensez et fiabilisez
-      vos données avant de les analyser.
+      Data RH : piloter les RH
+      par la donnée en PME.
     </h1>
 
     <p class="page-sub">
-      Paie, SIRH, fichiers Excel : vos données existent déjà,
-      mais elles sont souvent dispersées et calculées selon des règles différentes.
-      Je vous aide à les recenser, à les rapprocher et à les fiabiliser
-      pour constituer un socle commun et documenté, sur lequel vous pourrez ensuite
-      <a href="https://competencesrh.fr/analyse-donnees-rh.html" class="link-white-underline">analyser vos données RH</a>.
+      Effectifs, masse salariale, départs, absences, compétences :
+      vos données RH existent déjà dans la paie, le SIRH et vos fichiers Excel.
+      Une stratégie data RH consiste à choisir les décisions qu’elles doivent éclairer,
+      puis à organiser les sources, les indicateurs et les rôles pour y parvenir.
+      Je vous aide à construire cette démarche à l’échelle d’une PME,
+      jusqu’à l’<a href="https://competencesrh.fr/analyse-donnees-rh.html" class="link-white-underline">analyse de vos données RH</a>.
     </p>
 
     <p class="page-sub">
@@ -309,8 +303,8 @@
         Faire le point sur mes données RH →
       </a>
 
-      <a href="#exemple" class="btn-ghost">
-        Voir un exemple de socle data RH
+      <a href="#strategie" class="btn-ghost">
+        Voir la démarche en 5 étapes
       </a>
     </div>
   </header>
@@ -344,16 +338,22 @@
 
         <ul class="data-content-list">
           <li>
-            <strong>Les données RH :</strong>
-            les informations disponibles et les règles qui encadrent
-            leur qualité, leur utilisation et leurs accès.
+            <strong>La stratégie data RH :</strong>
+            les décisions à éclairer, les sources retenues, les indicateurs,
+            les rôles et l’ordre dans lequel avancer.
             C’est l’objet de cette page.
+          </li>
+          <li>
+            <strong>La qualité des données RH :</strong>
+            rapprocher les sources, supprimer les doublons, documenter
+            les règles de calcul. Elle est détaillée dans la page
+            <a href="https://competencesrh.fr/data-rh/qualite-et-gouvernance-donnees-rh.html" class="link-white-underline">qualité et gouvernance des données RH</a>.
           </li>
           <li>
             <strong>L’analyse des données RH :</strong>
             les méthodes utilisées pour répondre à une question,
             comparer des situations et examiner des hypothèses.
-            C’est l’étape suivante, présentée en fin de page.
+            Voir l’<a href="https://competencesrh.fr/analyse-donnees-rh.html" class="link-white-underline">analyse des données RH en PME</a>.
           </li>
           <li>
             <strong>Le people analytics :</strong>
@@ -365,13 +365,209 @@
         </ul>
 
         <nav class="data-summary" aria-label="Sommaire de la page">
-          <a href="#sources" class="link-white-underline">Les sources</a>
-          <a href="#people-analytics" class="link-white-underline">Vers le people analytics</a>
+          <a href="#enjeux" class="link-white-underline">Les enjeux</a>
+          <a href="#maturite" class="link-white-underline">Les niveaux de maturité</a>
+          <a href="#strategie" class="link-white-underline">La stratégie en 5 étapes</a>
+          <a href="#data-driven" class="link-white-underline">Être data-driven en PME</a>
           <a href="#exemple" class="link-white-underline">Un exemple</a>
-          <a href="#qualite" class="link-white-underline">Qualité et confidentialité</a>
-          <a href="#suite" class="link-white-underline">Pour aller plus loin</a>
           <a href="#accompagnement" class="link-white-underline">Les offres</a>
         </nav>
+
+      </div>
+    </section>
+
+    <!-- ENJEUX -->
+    <section class="section" id="enjeux">
+      <div class="blog-article">
+
+        <div class="section-label">// Les enjeux</div>
+
+        <h2 class="section-title">
+          Pourquoi piloter les RH par la donnée ?
+        </h2>
+
+        <p class="article-text">
+          Piloter par la donnée ne veut pas dire décider à la place
+          des managers. Cela veut dire disposer, au moment de décider,
+          de chiffres que tout le monde comprend et peut vérifier.
+          En PME, cinq types de décisions en bénéficient directement.
+        </p>
+
+        <ul class="data-content-list">
+          <li>
+            <strong>Les effectifs :</strong>
+            combien de personnes, d’ETP et de contrats, par service
+            et par établissement, et comment ils évoluent.
+          </li>
+          <li>
+            <strong>La masse salariale :</strong>
+            ce qui explique sa variation (effectifs, augmentations,
+            variables, absences) et ce qui est prévisible pour l’année.
+            Voir le <a href="https://competencesrh.fr/analyse-donnees-rh/pilotage-masse-salariale.html" class="link-white-underline">pilotage de la masse salariale</a>.
+          </li>
+          <li>
+            <strong>Les départs :</strong>
+            où ils se concentrent, à quel moment du parcours,
+            et ce qu’ils coûtent en recrutement et en intégration.
+          </li>
+          <li>
+            <strong>Les absences :</strong>
+            leur évolution, les équipes concernées
+            et les écarts qui méritent une investigation.
+          </li>
+          <li>
+            <strong>Les compétences :</strong>
+            les compétences rares, les départs à anticiper
+            et les besoins de formation ou de recrutement.
+          </li>
+        </ul>
+
+        <p class="article-text">
+          L’enjeu n’est pas d’avoir plus de chiffres, mais d’arrêter
+          de débattre de leur exactitude pour discuter enfin
+          de ce qu’ils signifient.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- MATURITÉ -->
+    <section class="section" id="maturite">
+      <div class="blog-article">
+
+        <div class="section-label">// Où en êtes-vous ?</div>
+
+        <h2 class="section-title">
+          Les niveaux de maturité data RH.
+        </h2>
+
+        <p class="article-text">
+          Une démarche data RH progresse par paliers. Chaque niveau
+          repose sur le précédent : sauter une étape revient
+          à construire des analyses sur des chiffres que personne n’a vérifiés.
+        </p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>
+              Du reporting au prédictif : quatre niveaux de maturité
+            </caption>
+
+            <thead>
+              <tr>
+                <th scope="col">Niveau</th>
+                <th scope="col">Question traitée</th>
+                <th scope="col">Ce qu’il faut</th>
+                <th scope="col">Situation fréquente en PME</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>1. Reporting</td>
+                <td>Que s’est-il passé ?</td>
+                <td>Des sources recensées et des définitions communes</td>
+                <td>Souvent en place, mais chaque service a ses propres chiffres</td>
+              </tr>
+              <tr>
+                <td>2. Tableau de bord</td>
+                <td>Où en sommes-nous par rapport à nos objectifs ?</td>
+                <td>Des indicateurs choisis, documentés et actualisés à date fixe</td>
+                <td>L’objectif réaliste à 6 mois pour la plupart des PME</td>
+              </tr>
+              <tr>
+                <td>3. Analyse</td>
+                <td>Pourquoi est-ce arrivé ?</td>
+                <td>Un historique fiable et une méthode d’analyse</td>
+                <td>Possible sur quelques sujets ciblés (départs, absences)</td>
+              </tr>
+              <tr>
+                <td>4. Prédictif</td>
+                <td>Que risque-t-il de se passer ?</td>
+                <td>Plusieurs années d’historique et un volume suffisant</td>
+                <td>Rarement prioritaire ; souvent limité par la taille des effectifs</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="data-note">
+          Pour la différence entre les deux premiers niveaux et les suivants, voir
+          <a href="https://competencesrh.fr/analyse-donnees-rh/reporting-vs-analyse-avancee.html" class="link-white-underline">reporting et analyse avancée</a>.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- STRATÉGIE EN 5 ÉTAPES -->
+    <section class="section" id="strategie">
+      <div class="blog-article">
+
+        <div class="section-label">// La démarche</div>
+
+        <h2 class="section-title">
+          Construire sa stratégie data RH en 5 étapes.
+        </h2>
+
+        <p class="article-text">
+          Une stratégie data RH en PME n’a pas besoin d’un grand plan
+          sur trois ans. Elle a besoin d’un ordre : partir des décisions,
+          puis remonter vers les données nécessaires, et non l’inverse.
+        </p>
+
+        <ol class="data-steps">
+          <li>
+            <h3>Choisir les questions prioritaires</h3>
+            <p class="article-text">
+              Deux ou trois questions que la direction se pose réellement :
+              pourquoi la masse salariale dépasse le budget, où se concentrent
+              les départs, quels postes seront difficiles à remplacer.
+              Une question précise permet de savoir quelles données chercher.
+            </p>
+          </li>
+          <li>
+            <h3>Recenser les sources</h3>
+            <p class="article-text">
+              Paie et DSN, SIRH, gestion des temps, recrutement, formation :
+              quelles données existent, sur quelle période, pour quelle population.
+              Le <a href="#sources" class="link-white-underline">tableau des sources ci-dessous</a>
+              recense les pièges les plus fréquents.
+            </p>
+          </li>
+          <li>
+            <h3>Fiabiliser les données</h3>
+            <p class="article-text">
+              Rapprocher les sources, corriger les doublons et documenter
+              les règles de calcul dans un dictionnaire de données.
+              Cette étape est détaillée dans la page
+              <a href="https://competencesrh.fr/data-rh/qualite-et-gouvernance-donnees-rh.html" class="link-white-underline">qualité et gouvernance des données RH</a>.
+            </p>
+          </li>
+          <li>
+            <h3>Définir les indicateurs et le tableau de bord</h3>
+            <p class="article-text">
+              Une poignée d’indicateurs reliés aux questions de l’étape 1,
+              chacun avec sa définition, sa source et sa fréquence.
+              Voir quels <a href="https://competencesrh.fr/analyse-donnees-rh/indicateurs-rh.html" class="link-white-underline">indicateurs RH suivre</a>
+              et comment construire un <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-rh.html" class="link-white-underline">tableau de bord RH</a>.
+            </p>
+          </li>
+          <li>
+            <h3>Organiser la gouvernance et l’acculturation</h3>
+            <p class="article-text">
+              Qui met à jour les données, qui valide les chiffres,
+              qui y a accès, et comment les managers apprennent à s’en servir.
+              Pour embarquer la direction, voir
+              <a href="https://competencesrh.fr/data-rh/culture-data-convaincre-direction.html" class="link-white-underline">comment convaincre la direction d’investir dans la data RH</a>.
+            </p>
+          </li>
+        </ol>
+
+        <p class="article-text">
+          Ces cinq étapes ne se déroulent pas une seule fois.
+          Chaque nouvelle question relance le cycle,
+          avec un socle de données un peu plus solide.
+        </p>
 
       </div>
     </section>
@@ -380,7 +576,7 @@
     <section class="section" id="sources">
       <div class="blog-article">
 
-        <div class="section-label">// Partir de l’existant</div>
+        <div class="section-label">// Étape 2 en détail : partir de l’existant</div>
 
         <h2 class="section-title">
           Quelles données RH pouvez-vous exploiter ?
@@ -521,6 +717,54 @@
       </div>
     </section>
 
+    <!-- DATA-DRIVEN EN PME -->
+    <section class="section" id="data-driven">
+      <div class="blog-article">
+
+        <div class="section-label">// RH data-driven</div>
+
+        <h2 class="section-title">
+          Être data-driven en PME :
+          de petites données bien tenues.
+        </h2>
+
+        <p class="article-text">
+          Le discours sur le big data RH vient des grands groupes,
+          qui disposent de dizaines de milliers de salariés et d’équipes dédiées.
+          Une PME de 50 à 500 salariés n’a ni ce volume ni ce besoin.
+          Pour elle, une RH data-driven repose sur de petites données
+          bien tenues : quelques sources fiables, des définitions stables
+          et des chiffres qu’on sait expliquer.
+        </p>
+
+        <ul class="data-content-list">
+          <li>
+            <strong>Peu d’indicateurs, mais utilisés :</strong>
+            cinq indicateurs regardés chaque mois valent mieux
+            que trente affichés et ignorés.
+          </li>
+          <li>
+            <strong>Des comparaisons prudentes :</strong>
+            sur de petits effectifs, un départ peut faire varier
+            un taux de plusieurs points. Il faut raisonner sur plusieurs
+            périodes et regarder les nombres, pas seulement les pourcentages.
+          </li>
+          <li>
+            <strong>Des outils existants :</strong>
+            un fichier Excel structuré ou un tableau de bord simple
+            suffisent souvent à un premier pilotage, sans changer de SIRH.
+          </li>
+          <li>
+            <strong>Des équipes qui savent lire les chiffres :</strong>
+            l’acculturation se fait par la pratique, sur les questions
+            réelles de l’entreprise. Voir comment
+            <a href="https://competencesrh.fr/data-rh/culture-data-convaincre-direction.html" class="link-white-underline">installer une culture data RH</a>.
+          </li>
+        </ul>
+
+      </div>
+    </section>
+
     <!-- PEOPLE ANALYTICS -->
     <section class="section" id="people-analytics">
       <div class="blog-article">
@@ -650,30 +894,17 @@
     <section class="section" id="qualite">
       <div class="blog-article">
 
-        <div class="section-label">// Fiabilité et confidentialité</div>
+        <div class="section-label">// Confidentialité et RGPD</div>
 
         <h2 class="section-title">
-          Un chiffre utile doit pouvoir être expliqué.
+          Piloter par la donnée sans exposer les salariés.
         </h2>
 
         <p class="article-text">
-          Que compte-t-on comme départ ? Quel effectif sert
-          de dénominateur ? Quelle période compare-t-on ?
-          Un dictionnaire de données et des règles de calcul
-          documentées permettent de réduire les écarts
-          et d’en expliquer l’origine.
-        </p>
-
-        <p class="article-text">
-          Le travail porte aussi sur les identifiants, les doublons,
-          les valeurs manquantes et l’historique des rattachements.
-          Automatiser un calcul avant d’avoir clarifié ces éléments
-          ne fait qu’accélérer la production d’un résultat contestable.
-        </p>
-
-        <p class="article-text">
-          Voir comment organiser la
-          <a href="https://competencesrh.fr/data-rh/qualite-et-gouvernance-donnees-rh.html" class="link-white-underline">qualité et la gouvernance des données RH</a>.
+          Une stratégie data RH porte sur des données personnelles.
+          La confidentialité se règle dès le départ, pas une fois
+          le tableau de bord construit. Pour la fiabilité des chiffres,
+          voir la page <a href="https://competencesrh.fr/data-rh/qualite-et-gouvernance-donnees-rh.html" class="link-white-underline">qualité et gouvernance des données RH</a>.
         </p>
 
         <h3>Une attention particulière aux données des salariés</h3>
@@ -712,9 +943,11 @@
         <div class="section-label">// Pour aller plus loin</div>
 
         <p class="article-text">
-          Une fois vos sources rapprochées, contrôlées et décrites
-          dans un dictionnaire de données, l’étape suivante consiste
-          à les exploiter : voir l’<a href="https://competencesrh.fr/analyse-donnees-rh.html" class="link-white-underline">analyse des données RH en PME</a>.
+          Une fois la stratégie posée, chaque question se traite
+          avec une méthode d’analyse : voir l’<a href="https://competencesrh.fr/analyse-donnees-rh.html" class="link-white-underline">analyse des données RH en PME</a>.
+          Pour aller vers des usages plus avancés, voir le
+          <a href="https://competencesrh.fr/data-rh/workforce-planning.html" class="link-white-underline">workforce planning</a>
+          et la place de l’<a href="https://competencesrh.fr/ia-rh.html" class="link-white-underline">IA dans les RH</a>.
         </p>
 
       </div>
@@ -905,6 +1138,18 @@
         </h2>
 
         <div class="data-faq-item">
+          <h3>Par où commencer une stratégie data RH ?</h3>
+
+          <p class="article-text">
+            Par deux ou trois questions que la direction se pose réellement,
+            par exemple l’évolution de la masse salariale ou la concentration
+            des départs. Ces questions déterminent les sources à recenser
+            et les indicateurs à construire. Commencer par l’outil ou par
+            une collecte exhaustive mène rarement à une décision.
+          </p>
+        </div>
+
+        <div class="data-faq-item">
           <h3>Faut-il changer de SIRH pour commencer ?</h3>
 
           <p class="article-text">
@@ -1006,6 +1251,46 @@
       © 2026 CompétencesRH. Tous droits réservés.
     </div>
   </footer>
+
+  <div id="consent-banner" role="dialog" aria-label="Consentement aux cookies">
+    <span>Ce site utilise des cookies de mesure d'audience (Google Analytics, Microsoft Clarity), déposés uniquement avec votre accord.</span>
+    <span>
+      <button id="consent-refuse" type="button">Refuser</button>
+      <button id="consent-accept" type="button">Accepter</button>
+    </span>
+  </div>
+
+  <script>
+  (function () {
+    var KEY = 'consent_mesure';
+    function loadTrackers() {
+      (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "ymacclcqrb");
+      var g = document.createElement('script');
+      g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=G-3ZT1R1H6RV';
+      document.head.appendChild(g);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function(){ dataLayer.push(arguments); };
+      gtag('js', new Date());
+      gtag('config', 'G-3ZT1R1H6RV');
+    }
+    var banner = document.getElementById('consent-banner');
+    var choice = null;
+    try { choice = localStorage.getItem(KEY); } catch (e) {}
+    if (choice === 'oui') { loadTrackers(); }
+    else if (choice !== 'non') { banner.style.display = 'flex'; }
+    document.getElementById('consent-accept').onclick = function () {
+      try { localStorage.setItem(KEY, 'oui'); } catch (e) {}
+      banner.style.display = 'none'; loadTrackers();
+    };
+    document.getElementById('consent-refuse').onclick = function () {
+      try { localStorage.setItem(KEY, 'non'); } catch (e) {}
+      banner.style.display = 'none';
+    };
+  })();
+  </script>
 
   <script src="https://competencesrh.fr/main.js"></script>
 
