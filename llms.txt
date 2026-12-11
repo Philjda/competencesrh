@@ -1,0 +1,45 @@
+# CompetencesRH
+
+> Consultant indépendant en People Analytics, Data RH et Intelligence Artificielle appliquée aux ressources humaines. J'accompagne les DRH et dirigeants de PME/ETI en France : tableaux de bord RH, automatisation des processus, modèles prédictifs, IA générative et conformité AI Act / RGPD. 15 ans d'expérience RH + data, plus de 120 projets livrés, réponse sous 48 h ouvrées.
+
+Méthode d'accompagnement en 4 étapes :
+1. Écoute : appel de cadrage gratuit de 45 minutes.
+2. Diagnostic : audit de maturité data et quick wins, devis sous 5 jours.
+3. Construction : livraison itérative avec points hebdomadaires.
+4. Autonomie : documentation, 2 à 4 h de formation des équipes, un mois de support inclus.
+
+## Services
+
+- [Services Data RH et IA](https://competencesrh.fr/services.html) : vue d'ensemble de l'offre de consultant data RH.
+- [Conseil et implémentation IA RH](https://competencesrh.fr/conseil-implementation-ia-rh.html) : accompagnement au déploiement de l'IA dans la fonction RH.
+- [Data RH et People Analytics](https://competencesrh.fr/data-rh.html) : turnover, absentéisme, masse salariale, indicateurs RH.
+- [Automatisation des processus RH](https://competencesrh.fr/automatisation.html) : recrutement, onboarding, GEPP, demandes des salariés.
+- [Modélisation des données RH](https://competencesrh.fr/modelisation-donnees-rh.html) : feature engineering et qualité des jeux de données RH.
+- [Conformité IA et RGPD](https://competencesrh.fr/conformite.html) : accompagnement AI Act et audit des biais algorithmiques.
+- [Recherche sémantique et RAG](https://competencesrh.fr/semantic-search.html) : assistants RH fiables basés sur la recherche sémantique.
+- [Outils IA RH](https://competencesrh.fr/ia-rh.html) : outils IA à tester en ligne.
+- [Méthodologie](https://competencesrh.fr/methodologie.html) : détail de la méthode en 4 étapes.
+- [Réalisations](https://competencesrh.fr/realisations.html) : exemples de projets livrés.
+
+## Guides pratiques
+
+- [Analyser le turnover](https://competencesrh.fr/turnover.html) : mesurer et comprendre le turnover.
+- [Tableau de bord RH Excel + Power Query](https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-excel-powerquery.html) : construire un tableau de bord RH sous Excel.
+- [Tableau de bord RH Power BI](https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-power-bi.html) : construire un tableau de bord RH sous Power BI.
+- [Tableau de bord RH Python](https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-python.html) : construire un tableau de bord RH en Python.
+- [IA appliquée aux RH](https://competencesrh.fr/ia.html) : panorama des usages de l'IA en RH.
+- [Machine Learning RH](https://competencesrh.fr/ia/machine-learning-rh.html) : modèles prédictifs appliqués aux données RH.
+- [Recrutement prédictif](https://competencesrh.fr/ia/recrutement-predictif.html) : apports et limites de l'IA dans le recrutement.
+- [IA générative en RH](https://competencesrh.fr/ia/ia-generative-rh.html) : cas d'usage de l'IA générative pour les équipes RH.
+- [Organisation du travail et IA](https://competencesrh.fr/organisation-ia.html) : impact de l'IA sur l'organisation du travail.
+- [Guide AI Act pour les PME](https://competencesrh.fr/conformite/ai-act-pme-guide.html) : obligations de l'AI Act pour les PME qui utilisent l'IA en RH.
+- [Audit algorithmique des biais](https://competencesrh.fr/conformite/audit-algorithmique-biais.html) : détecter et corriger les biais des algorithmes RH.
+
+## Contact
+
+- [Réserver un appel](https://competencesrh.fr/contact.html) : prise de rendez-vous pour l'appel de cadrage gratuit ; demande du guide PDF offert « L'IA en RH : les 10 cas d'usage ».
+
+## Optional
+
+- [Blog](https://competencesrh.fr/blog.html) : articles sur la data RH et l'IA.
+- [Politique de confidentialité](https://competencesrh.fr/confidentialite.html)
