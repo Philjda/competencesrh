@@ -1,502 +1,3115 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Maîtrisez les statistiques descriptives RH : moyenne vs médiane, écart-type, percentiles. Guide pratique avec cas concrets pour construire des tableaux de bord RH fiables."/>
-  <title>Statistiques descriptives RH : 7 KPI pour piloter vos données (2026) | DataRH</title>
-  <link rel="stylesheet" href="../style.css"/>
-  <link rel="canonical" href="https://competencesrh.fr/analyse-donnees-rh/statistiques-descriptives-rh.html" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Statistiques descriptives RH : formules, calculs et exemples | CompétencesRH</title>
+
+  <meta name="description" content="Maîtrisez les statistiques descriptives RH : moyenne, médiane, variance, écart-type, quartiles et percentiles. Formules, exemples chiffrés, Excel, Python et simulateur interactif.">
+
+  <link rel="canonical" href="https://competencesrh.fr/analyse-donnees-rh/statistiques-descriptives-rh.html">
+  <link rel="stylesheet" href="../style.css">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
 
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="CompétencesRH">
+  <meta property="og:title" content="Statistiques descriptives RH : formules, calculs et exemples">
+  <meta property="og:description" content="Comprendre les distributions, calculer les statistiques RH et interpréter les résultats avec des exemples reproductibles.">
+  <meta property="og:url" content="https://competencesrh.fr/analyse-donnees-rh/statistiques-descriptives-rh.html">
+
   <script type="application/ld+json">
-  [
-    {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "serviceType": "Analyse de Données et Statistiques RH",
-      "provider": {
-        "@type": "LocalBusiness",
-        "name": "DataRH",
-        "image": "https://competencesrh.fr/assets/logo.png",
-        "url": "https://competencesrh.fr"
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://competencesrh.fr/analyse-donnees-rh/statistiques-descriptives-rh.html#article",
+        "headline": "Statistiques descriptives RH : comprendre et résumer les données des ressources humaines",
+        "description": "Guide pratique des statistiques descriptives appliquées aux données RH : formules, distributions, dispersion, exemples et simulateur.",
+        "inLanguage": "fr-FR",
+        "author": {
+          "@id": "https://competencesrh.fr/#organisation"
+        },
+        "publisher": {
+          "@id": "https://competencesrh.fr/#organisation"
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://competencesrh.fr/analyse-donnees-rh/statistiques-descriptives-rh.html"
+        },
+        "about": [
+          {"@type": "Thing", "name": "Statistiques descriptives RH"},
+          {"@type": "Thing", "name": "Statistiques descriptives"},
+          {"@type": "Thing", "name": "People analytics"},
+          {"@type": "Thing", "name": "Analyse des données RH"}
+        ]
       },
-      "areaServed": {
-        "@type": "Country",
-        "name": "France"
+      {
+        "@type": "Organization",
+        "@id": "https://competencesrh.fr/#organisation",
+        "name": "CompétencesRH",
+        "url": "https://competencesrh.fr/"
       },
-      "description": "Comprendre, organiser et interpréter les informations issues des ressources humaines grâce aux statistiques descriptives et au People Analytics.",
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://competencesrh.fr/analyse-donnees-rh/statistiques-descriptives-rh.html"
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Accueil",
+            "item": "https://competencesrh.fr/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Analyse des données RH",
+            "item": "https://competencesrh.fr/analyse-donnees-rh.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Statistiques descriptives RH",
+            "item": "https://competencesrh.fr/analyse-donnees-rh/statistiques-descriptives-rh.html"
+          }
+        ]
       }
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Quelle est la différence entre statistiques descriptives et analyse descriptive ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Les statistiques descriptives regroupent les méthodes statistiques permettant de résumer les données, tandis que l'analyse descriptive englobe leur interprétation et leur visualisation pour faciliter la prise de décision."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Quels logiciels permettent de réaliser des statistiques descriptives RH ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Les analyses peuvent être réalisées avec Excel, Power BI RH, des outils de Business Intelligence ou directement dans un SIRH."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Pourquoi calculer une médiane plutôt qu'une moyenne ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "La médiane est moins sensible aux valeurs extrêmes et représente souvent mieux la réalité des rémunérations ou de l'ancienneté."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Les statistiques descriptives permettent-elles de faire des prédictions ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Non. Elles décrivent les données existantes mais ne prédisent pas les événements futurs."
-          }
-        }
-      ]
-    }
-  ]
+    ]
+  }
   </script>
+
+  <style>
+    .sd-breadcrumb {
+      max-width: var(--max-w, 1200px);
+      margin: 0 auto;
+      padding: 1rem 2.5rem;
+      font-family: var(--font-mono, monospace);
+      font-size: .75rem;
+      color: var(--text-muted, #aaa);
+      line-height: 1.8;
+    }
+
+    .sd-link,
+    .sd-breadcrumb a,
+    .sd-toc a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .sd-note,
+    .sd-toc {
+      padding: 1.5rem;
+      margin: 2rem 0;
+      border: 1px solid rgba(255,255,255,.15);
+      background: rgba(255,255,255,.035);
+      line-height: 1.8;
+    }
+
+    .sd-list,
+    .sd-toc ol {
+      padding-left: 1.5rem;
+      line-height: 1.9;
+    }
+
+    .sd-toc li {
+      margin: .4rem 0;
+    }
+
+    .sd-table-wrap {
+      overflow-x: auto;
+      margin: 2rem 0;
+    }
+
+    .sd-table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-family: var(--font-mono, monospace);
+      font-size: .8rem;
+      line-height: 1.7;
+    }
+
+    .sd-table th,
+    .sd-table td {
+      text-align: left;
+      vertical-align: top;
+      padding: .9rem .75rem;
+      border-bottom: 1px solid rgba(255,255,255,.15);
+    }
+
+    .sd-table th,
+    .sd-table td:first-child {
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .sd-table td {
+      color: var(--text-muted, #bbb);
+    }
+
+    .sd-formula {
+      padding: 1.2rem;
+      margin: 1.5rem 0;
+      background: #101821;
+      color: #e7edf5;
+      border-left: 3px solid #e6bf55;
+      font-family: var(--font-mono, monospace);
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+
+    .sd-demo {
+      padding: clamp(1rem, 3vw, 2rem);
+      margin: 2rem 0;
+      background: #101821;
+      border: 1px solid #354454;
+      border-radius: 8px;
+      color: #eef2f6;
+    }
+
+    .sd-demo h3,
+    .sd-demo h4 {
+      color: #eef2f6;
+    }
+
+    .sd-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .8rem;
+      margin: 1.5rem 0;
+    }
+
+    .sd-kpi {
+      padding: 1rem;
+      background: #192531;
+      border: 1px solid #354454;
+      border-radius: 5px;
+      min-width: 0;
+    }
+
+    .sd-kpi strong {
+      display: block;
+      font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+      margin: .5rem 0;
+      color: #fff;
+      overflow-wrap: anywhere;
+    }
+
+    .sd-small {
+      color: #b6c4d2;
+      font-size: .8rem;
+      line-height: 1.7;
+    }
+
+    .sd-slider {
+      width: 100%;
+      accent-color: #e6bf55;
+      margin: 1rem 0;
+      cursor: pointer;
+    }
+
+    .sd-chart {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 1.5rem 0;
+    }
+
+    .sd-legend {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      font-size: .8rem;
+      line-height: 1.6;
+    }
+
+    .sd-legend-item {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    .sd-swatch {
+      width: 12px;
+      height: 12px;
+      display: inline-block;
+    }
+
+    .sd-code {
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      overflow-x: auto;
+      background: #101821;
+      color: #e7edf5;
+      border: 1px solid #354454;
+      font-family: var(--font-mono, monospace);
+      font-size: .8rem;
+      line-height: 1.8;
+      white-space: pre;
+    }
+
+    .sd-button {
+      padding: .7rem 1rem;
+      background: transparent;
+      color: #eef2f6;
+      border: 1px solid #506173;
+      border-radius: 4px;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .sd-button:hover {
+      background: #253444;
+    }
+
+    .sd-faq details {
+      padding: 1.2rem 0;
+      border-bottom: 1px solid rgba(255,255,255,.15);
+    }
+
+    .sd-faq summary {
+      cursor: pointer;
+      font-weight: 700;
+      line-height: 1.7;
+    }
+
+    .sd-faq details p {
+      margin-top: 1rem;
+      line-height: 1.8;
+    }
+
+    .sd-slider:focus-visible,
+    .sd-button:focus-visible,
+    .sd-faq summary:focus-visible {
+      outline: 2px solid #e6bf55;
+      outline-offset: 4px;
+    }
+
+    .fade-in {
+      opacity: 1 !important;
+      transform: none !important;
+      visibility: visible !important;
+    }
+
+    @media (max-width: 650px) {
+      .sd-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .sd-breadcrumb {
+        padding: 1rem;
+      }
+
+      .sd-kpi {
+        padding: .75rem;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .sd-kpis {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<nav class="nav">
-  <a class="nav-logo" href="https://competencesrh.fr">DATA<span>RH</span></a>
+<nav class="nav" aria-label="Navigation principale">
+
+  <a class="nav-logo" href="https://competencesrh.fr/">
+    DATA<span>RH</span>
+  </a>
+
   <ul class="nav-links">
     <li><a href="https://competencesrh.fr/">Accueil</a></li>
     <li><a href="https://competencesrh.fr/services.html">Consultant data RH</a></li>
     <li><a href="https://competencesrh.fr/conseil-implementation-ia-rh.html">Conseil IA RH</a></li>
-    <li><a href="https://competencesrh.fr/data-rh.html" class="active" aria-current="page">Data RH</a></li>
+    <li><a href="https://competencesrh.fr/data-rh.html" class="active">Data RH</a></li>
     <li><a href="https://competencesrh.fr/automatisation.html">Automatisation</a></li>
     <li><a href="https://competencesrh.fr/ia-rh.html">IA RH</a></li>
     <li><a href="https://competencesrh.fr/realisations.html">Réalisations</a></li>
     <li><a href="https://competencesrh.fr/blog.html">Blog</a></li>
   </ul>
-  <a href="https://competencesrh.fr/contact.html" class="nav-cta">Réserver un appel →</a>
+
+  <a href="https://competencesrh.fr/contact.html" class="nav-cta">
+    Réserver un appel →
+  </a>
+
 </nav>
 
-<header class="page-hero fade-in">
-  <div class="section-label">// Business Intelligence</div>
-  <div class="section-label"><span class="dot"></span> People Analytics · Synthétiser l'information</div>
+<main>
+
+<nav class="sd-breadcrumb" aria-label="Fil d'Ariane">
+  <a href="https://competencesrh.fr/">Accueil</a>
+  ›
+  <a href="https://competencesrh.fr/analyse-donnees-rh.html">Analyse des données RH</a>
+  ›
+  <span aria-current="page">Statistiques descriptives RH</span>
+</nav>
+
+<header class="page-hero">
+
+  <div class="section-label">
+    // Statistiques appliquées aux RH
+  </div>
+
+  <div class="section-label">
+    <span class="dot"></span>
+    People analytics · Méthodes quantitatives
+  </div>
+
   <h1 class="page-title">
     Statistiques descriptives RH :<br>
     comprendre et résumer les données<br>
-    des ressources humaines
+    des <em>ressources humaines</em>
   </h1>
+
+  <p class="page-sub">
+    Une rémunération moyenne de 40 000 euros ne signifie
+    pas que la majorité des salariés gagne environ
+    40 000 euros. Deux services peuvent présenter
+    la même moyenne d'ancienneté tout en ayant
+    des structures d'effectifs très différentes.
+  </p>
+
+  <p class="page-sub">
+    Les statistiques descriptives RH permettent
+    de caractériser ces situations en étudiant
+    les tendances centrales, la dispersion,
+    les fréquences et la distribution des données.
+  </p>
+
+  <p class="page-sub">
+    Découvrez les principales formules statistiques,
+    leurs applications aux ressources humaines,
+    des exemples reproductibles avec Excel et Python
+    et un simulateur interactif de rémunérations.
+  </p>
+
+  <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem;">
+    <a href="#simulateur" class="btn-primary">
+      Tester le simulateur →
+    </a>
+
+    <a href="#formules" class="btn-ghost">
+      Consulter les formules
+    </a>
+  </div>
+
+  <div class="hero-stats">
+
+    <div class="stat">
+      <span class="stat-num">12</span>
+      <span class="stat-label">
+        Mesures statistiques<br>et formules
+      </span>
+    </div>
+
+    <div class="stat-divider"></div>
+
+    <div class="stat">
+      <span class="stat-num">2</span>
+      <span class="stat-label">
+        Cas pratiques<br>chiffrés
+      </span>
+    </div>
+
+    <div class="stat-divider"></div>
+
+    <div class="stat">
+      <span class="stat-num">1</span>
+      <span class="stat-label">
+        Simulateur statistique<br>interactif
+      </span>
+    </div>
+
+  </div>
+
 </header>
 
-<div class="marquee-wrap">
+<div class="marquee-wrap" aria-hidden="true">
   <div class="marquee-track">
-    <span>Statistiques Descriptives</span><span class="sep">·</span>
-    <span>Moyenne & Médiane</span><span class="sep">·</span>
-    <span>Data RH</span><span class="sep">·</span>
-    <span>People Analytics</span><span class="sep">·</span>
-    <span>Indicateurs de Dispersion</span><span class="sep">·</span>
-    <span>Visualisation de Données</span><span class="sep">·</span>
-    <span>KPI Sociaux</span><span class="sep">·</span>
-    <span>Statistiques Descriptives</span><span class="sep">·</span>
+    <span>Statistiques descriptives RH</span><span class="sep">·</span>
+    <span>Moyenne et médiane</span><span class="sep">·</span>
+    <span>Variance</span><span class="sep">·</span>
+    <span>Écart-type</span><span class="sep">·</span>
+    <span>Quartiles</span><span class="sep">·</span>
+    <span>People analytics</span><span class="sep">·</span>
+    <span>Statistiques descriptives RH</span><span class="sep">·</span>
+    <span>Moyenne et médiane</span><span class="sep">·</span>
+    <span>Variance</span><span class="sep">·</span>
+    <span>Écart-type</span><span class="sep">·</span>
+    <span>Quartiles</span><span class="sep">·</span>
+    <span>People analytics</span><span class="sep">·</span>
   </div>
 </div>
 
-<section class="section fade-in">
-  <div class="section-label">// 01 · Introduction</div>
-  <div class="services-list">
-    <div class="service-item" style="display: block; padding-bottom: 0;">
-      <div class="service-body" style="max-width: 100%;">
-        <p>Les services RH produisent chaque jour une quantité importante de données : effectifs, recrutements, absentéisme, turnover, rémunération ou encore formation. Avant de rechercher les causes d'un phénomène ou de construire un modèle prédictif, il est indispensable de comprendre ce que révèlent ces données.</p>
-        <p>Les statistiques descriptives RH permettent justement de résumer, organiser et interpréter les informations issues des ressources humaines. Elles constituent le socle de l'<strong><a href="https://competencesrh.fr/analyse-donnees-rh/analyse-descriptive-rh.html">analyse descriptive RH</a></strong> et, plus largement, de toute démarche d'<strong><a href="https://competencesrh.fr/analyse-donnees-rh.html">analyse de données RH</a></strong>. Elles facilitent la création de <strong><a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-rh.html">tableaux de bord RH</a></strong>, le suivi des <strong><a href="https://competencesrh.fr/analyse-donnees-rh/indicateurs-rh.html">indicateurs RH</a></strong> et la prise de décision.</p>
-        <p>Dans cet article, découvrez ce que sont les statistiques descriptives RH, les principaux indicateurs utilisés, leurs applications concrètes et les bonnes pratiques pour exploiter efficacement les données RH.</p>
-      </div>
-    </div>
-  </div>
-</section>
+<!-- DEFINITION -->
 
-<section class="section fade-in">
-  <div class="section-label">// 02 · Définition et Enjeux</div>
-  <h2 class="section-title">Qu'est-ce que les statistiques descriptives RH ?</h2>
-  
-  <div class="services-list">
-    <div class="service-item">
-      <div class="service-num">02.01</div>
-      <div class="service-body">
-        <h2>Définition</h2>
-        <p>Les statistiques descriptives RH regroupent l'ensemble des méthodes permettant de résumer, organiser et présenter les données relatives aux ressources humaines sans chercher à expliquer leurs causes ou à prédire leur évolution.</p>
-        <p>Elles répondent notamment aux questions fondamentales suivantes :</p>
-        <ul style="margin: 1rem 0; padding-left: 1.2rem; color: var(--text-muted); line-height: 1.7;">
-          <li>Combien de salariés compte l'entreprise ?</li>
-          <li>Quel est l'âge moyen des collaborateurs ?</li>
-          <li>Quel est le taux d'absentéisme ?</li>
-          <li>Quelle est la répartition des effectifs par service ?</li>
-          <li>Comment évolue le <strong><a href="https://competencesrh.fr/turnover.html">turnover</a></strong> depuis un an ?</li>
-        </ul>
-        
-        <div style="margin: 2rem 0 1rem; padding: 1.5rem; border-left: 3px solid #fff; background: rgba(255,255,255,0.02); font-family: var(--font-mono); font-size: 0.85rem;">
-          <strong>À retenir :</strong> Les statistiques descriptives RH constituent la première étape de toute démarche de <strong><a href="https://competencesrh.fr/data-rh.html">Data RH</a></strong>. Elles permettent de résumer et de comprendre les données avant d'expliquer leurs causes ou d'anticiper leur évolution.
-        </div>
-      </div>
-      <div class="service-accent">◈</div>
-    </div>
+<section class="section" id="definition">
 
-    <div class="service-item">
-      <div class="service-num">02.02</div>
-      <div class="service-body">
-        <h2>Pourquoi utiliser des statistiques descriptives en RH ?</h2>
-        <p>L'intégration de ces méthodes offre une base factuelle saine pour l'ensemble des chantiers de la fonction RH :</p>
-        <ul class="service-tags" style="margin-top: 1rem;">
-          <li>Vision synthétique</li><li>Suivi des indicateurs</li><li>Détection de tendances</li><li>Identification d'anomalies</li><li>Alimentation des dashboards</li><li>Préparation au prédictif</li>
-        </ul>
-      </div>
-      <div class="service-accent">✓</div>
-    </div>
-  </div>
-</section>
+  <div class="section-label">// 01 · Définition</div>
 
-<section class="section fade-in">
-  <div class="section-label">// 03 · Avantages Méthodologiques</div>
-  <h2 class="section-title">Quels sont les avantages des statistiques descriptives RH ?</h2>
+  <h2 class="section-title">
+    Qu'est-ce que les<br>
+    <em>statistiques descriptives RH ?</em>
+  </h2>
+
+  <p>
+    Les statistiques descriptives RH regroupent
+    les méthodes mathématiques permettant
+    d'organiser, résumer et caractériser
+    les données relatives aux ressources humaines.
+  </p>
+
+  <p>
+    Elles permettent de décrire une population,
+    d'étudier la distribution de ses caractéristiques,
+    de comparer des groupes et de repérer
+    des observations inhabituelles.
+  </p>
+
+  <p>
+    Elles constituent le socle quantitatif
+    de l'<a class="sd-link" href="https://competencesrh.fr/analyse-donnees-rh/analyse-descriptive-rh.html">analyse descriptive RH</a>
+    et contribuent plus largement à
+    l'<a class="sd-link" href="https://competencesrh.fr/analyse-donnees-rh.html">analyse des données RH</a>.
+  </p>
+
   <div class="cards">
+
     <div class="card">
-      <div class="card-icon">👁</div>
-      <h3>Vision synthétique</h3>
-      <p>Offrent une lecture claire de la structure de l'organisation (taille de l'entreprise, répartition par service ou métier, évolutions macro).</p>
+      <div class="card-icon">01</div>
+      <h3>Position</h3>
+      <p>
+        Identifier les valeurs centrales
+        d'une distribution à l'aide de la moyenne,
+        de la médiane ou du mode.
+      </p>
     </div>
+
     <div class="card">
-      <div class="card-icon">📊</div>
-      <h3>Suivi structuré</h3>
-      <p>Les indicateurs (KPI) deviennent plus lisibles et s'appuient sur des calculs standardisés, comparables et fiables.</p>
+      <div class="card-icon">02</div>
+      <h3>Dispersion</h3>
+      <p>
+        Mesurer l'hétérogénéité des observations
+        grâce à la variance, à l'écart-type
+        et à l'écart interquartile.
+      </p>
     </div>
+
     <div class="card">
-      <div class="card-icon">📈</div>
-      <h3>Détection des tendances</h3>
-      <p>Permettent d'identifier des dynamiques durables, comme une hausse progressive des départs ou une baisse d'accès à la formation.</p>
+      <div class="card-icon">03</div>
+      <h3>Distribution</h3>
+      <p>
+        Étudier la répartition des observations,
+        les concentrations, les asymétries
+        et les valeurs atypiques.
+      </p>
     </div>
+
     <div class="card">
-      <div class="card-icon">⚡</div>
-      <h3>Ciblage des anomalies</h3>
-      <p>Mettent en lumière les valeurs inhabituelles ou extrêmes, utiles pour détecter des dysfonctionnements ou des écarts de rémunération.</p>
+      <div class="card-icon">04</div>
+      <h3>Fréquence</h3>
+      <p>
+        Mesurer les effectifs et proportions
+        associés aux catégories de salariés,
+        aux métiers ou aux types de contrats.
+      </p>
     </div>
+
   </div>
-  <div style="max-width: var(--max-w); margin: 2rem auto 0; font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted);">
-    > <strong>Note :</strong> Ces analyses constituent le socle nécessaire avant de recourir à l'<strong><a href="https://competencesrh.fr/analyse-donnees-rh/analyse-diagnostique-rh.html">analyse diagnostique RH</a></strong>, à l'<strong><a href="https://competencesrh.fr/analyse-donnees-rh/analyse-predictive-rh.html">analyse prédictive RH</a></strong> ou à l'<strong><a href="https://competencesrh.fr/analyse-donnees-rh/analyse-inferentielle-rh.html">analyse inférentielle RH</a></strong>.
+
+  <div class="sd-note">
+
+    <strong>Statistiques descriptives et analyse descriptive :
+    deux notions complémentaires.</strong>
+
+    <p>
+      Les statistiques descriptives fournissent
+      les outils de calcul. L'analyse descriptive
+      mobilise ces outils pour répondre
+      à une question de gestion RH.
+    </p>
+
+    <p>
+      Calculer une médiane est une opération
+      statistique. Déterminer ce que cette médiane
+      révèle de la structure des rémunérations
+      relève de l'analyse descriptive.
+    </p>
+
   </div>
+
+  <div class="sd-toc">
+
+    <strong>Dans ce guide</strong>
+
+    <ol>
+      <li><a href="#variables">Les types de variables RH</a></li>
+      <li><a href="#position">Moyenne, médiane et mode</a></li>
+      <li><a href="#ponderation">Moyenne pondérée et agrégation</a></li>
+      <li><a href="#dispersion">Variance et écart-type</a></li>
+      <li><a href="#quantiles">Quartiles et percentiles</a></li>
+      <li><a href="#simulateur">Simulateur de rémunérations</a></li>
+      <li><a href="#turnover">Cas pratique sur les départs</a></li>
+      <li><a href="#formules">Tableau des formules statistiques</a></li>
+      <li><a href="#visualisation">Visualiser les distributions</a></li>
+      <li><a href="#excel-python">Calculs avec Excel et Python</a></li>
+      <li><a href="#limites">Limites et précautions</a></li>
+    </ol>
+
+  </div>
+
 </section>
 
-<section class="section fade-in">
-  <div class="section-label">// 04 · Typologie des Données</div>
-  <h2 class="section-title">Quels types de données analyser en RH ?</h2>
-  <div class="compare-grid">
-    <div class="compare-col">
-      <div class="compare-head">Données quantitatives (Mesurables)</div>
-      <div class="compare-item"><strong>Âge et Ancienneté :</strong> Variables continues idéales pour les pyramides des âges.</div>
-      <div class="compare-item"><strong>Salaire :</strong> Données financières nécessitant l'analyse de dispersion.</div>
-      <div class="compare-item"><strong>Temps & Volumes :</strong> Heures de formation, jours d'absence, volumes de recrutement.</div>
-    </div>
-    <div class="compare-col after">
-      <div class="compare-head">Données qualitatives (Catégorielles)</div>
-      <div class="compare-item"><strong>Structure :</strong> Service d'appartenance, métier, site géographique.</div>
-      <div class="compare-item"><strong>Statut juridique :</strong> Type de contrat (CDI, CDD), statut (cadre, non-cadre).</div>
-      <div class="compare-item"><strong>Démographie :</strong> Sexe, niveau de qualification, typologie de poste.</div>
-    </div>
-  </div>
-</section>
+<!-- VARIABLES -->
 
-<section class="section fade-in">
-  <div class="section-label">// 05 · Les Outils Mathématiques</div>
-  <h2 class="section-title">Quels sont les principaux indicateurs statistiques en RH ?</h2>
-  
-  <div class="services-list">
-    <div class="service-item">
-      <div class="service-num">05.01</div>
-      <div class="service-body">
-        <h2>Les mesures de tendance centrale</h2>
-        <p>Ces indicateurs représentent une valeur "typique" de la distribution pour comprendre la situation générale d'une population.</p>
-        <p><strong>Moyenne :</strong> Représente la valeur centrale théorique (somme des valeurs divisée par l'effectif). Exemple : salaire moyen, âge moyen, ancienneté moyenne.</p>
-        <p><strong>Médiane :</strong> Point central qui sépare la population en deux groupes égaux (50% au-dessus, 50% en dessous). Elle est indispensable pour la rémunération car elle n'est pas faussée par quelques très hauts salaires extrêmes.</p>
-        <p><strong>Mode :</strong> La valeur la plus fréquente dans la distribution (ex: le niveau de classification ou le métier le plus représenté).</p>
-      </div>
-    </div>
+<section class="section" id="variables">
 
-    <div class="service-item">
-      <div class="service-num">05.02</div>
-      <div class="service-body">
-        <h2>Les mesures de dispersion et de structure</h2>
-        <p><strong>Dispersion :</strong> Mesure la variabilité des données (Minimum, Maximum, Étendue, Variance et Écart-type). Un écart-type élevé indique que les situations individuelles sont très hétérogènes.</p>
-        <p><strong>Répartitions et Fréquences :</strong> Étude des proportions par groupes (ex: 40% des salariés travaillent dans la production, 28% des recrutements concernent des cadres).</p>
-        <p><strong>Percentiles :</strong> Permettent de situer un collaborateur par rapport au reste du groupe (ex: le 90e percentile des salaires indique le seuil au-dessus duquel se situent les 10% de rémunérations les plus élevées).</p>
-      </div>
-    </div>
-  </div>
+  <div class="section-label">// 02 · Variables statistiques</div>
 
-  <div style="margin: 3rem 0; padding: 2rem; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.1);">
-    <h3 style="font-family: var(--font-syne); color: #fff; margin-bottom: 1.5rem; font-size: 1.3rem;">Tableau récapitulatif des formules statistiques RH</h3>
-    <table style="width:100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 0.85rem;">
+  <h2 class="section-title">
+    Quels types de variables<br>
+    <em>rencontre-t-on dans les données RH ?</em>
+  </h2>
+
+  <p>
+    Le choix d'une méthode statistique dépend
+    de la nature de la variable étudiée.
+    Toutes les données ne peuvent pas être
+    traitées de la même manière.
+  </p>
+
+  <div class="sd-table-wrap" tabindex="0" role="region"
+       aria-label="Types de variables statistiques RH">
+
+    <table class="sd-table">
+
       <thead>
-        <tr style="border-bottom: 2px solid rgba(255,255,255,.15);">
-          <th style="text-align:left; padding: .75rem; color: #fff;">Indicateur</th>
-          <th style="text-align:left; padding: .75rem; color: #fff;">Formule simplifiée</th>
-          <th style="text-align:left; padding: .75rem; color: #fff;">Usage RH typique</th>
+        <tr>
+          <th scope="col">Type de variable</th>
+          <th scope="col">Exemples RH</th>
+          <th scope="col">Mesures adaptées</th>
         </tr>
       </thead>
+
       <tbody>
-        <tr style="border-bottom: 1px solid rgba(255,255,255,.08);">
-          <td style="padding: .75rem; font-weight: bold; color: #fff;">Moyenne</td>
-          <td style="padding: .75rem; color: var(--text-muted);">Σ valeurs / n</td>
-          <td style="padding: .75rem; color: var(--text-muted);">Âge moyen, salaire moyen</td>
+
+        <tr>
+          <td>Qualitative nominale</td>
+          <td>Service, métier, type de contrat</td>
+          <td>Effectifs, fréquences, mode</td>
         </tr>
-        <tr style="border-bottom: 1px solid rgba(255,255,255,.08);">
-          <td style="padding: .75rem; font-weight: bold; color: #fff;">Médiane</td>
-          <td style="padding: .75rem; color: var(--text-muted);">Valeur centrale (50%)</td>
-          <td style="padding: .75rem; color: var(--text-muted);">Salaire médian (plus fiable)</td>
+
+        <tr>
+          <td>Qualitative ordinale</td>
+          <td>Niveau de qualification, niveau de satisfaction</td>
+          <td>Fréquences, mode, médiane ordinale</td>
         </tr>
-        <tr style="border-bottom: 1px solid rgba(255,255,255,.08);">
-          <td style="padding: .75rem; font-weight: bold; color: #fff;">Écart-type</td>
-          <td style="padding: .75rem; color: var(--text-muted);">√variance</td>
-          <td style="padding: .75rem; color: var(--text-muted);">Dispersion des salaires</td>
+
+        <tr>
+          <td>Quantitative discrète</td>
+          <td>Nombre de départs, nombre de formations</td>
+          <td>Moyenne, médiane, dispersion</td>
         </tr>
-        <tr style="border-bottom: 1px solid rgba(255,255,255,.08);">
-          <td style="padding: .75rem; font-weight: bold; color: #fff;">Percentile (P90)</td>
-          <td style="padding: .75rem; color: var(--text-muted);">Valeur sous 90%</td>
-          <td style="padding: .75rem; color: var(--text-muted);">Top 10% des rémunérations</td>
+
+        <tr>
+          <td>Quantitative continue</td>
+          <td>Durée, ancienneté, temps de travail</td>
+          <td>Moyenne, quantiles, variance, écart-type</td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <h3>Pourquoi cette distinction est-elle importante ?</h3>
+
+  <p>
+    Attribuer le code 1 aux CDI et le code 2 aux CDD
+    ne transforme pas le type de contrat
+    en variable quantitative.
+  </p>
+
+  <p>
+    Une moyenne de 1,4 obtenue à partir de ces codes
+    n'est pas une moyenne de contrats interprétable
+    comme une grandeur numérique. Il est préférable
+    de calculer la proportion de chaque catégorie.
+  </p>
+
+  <p>
+    De même, les réponses à une échelle de satisfaction
+    allant de « très insatisfait » à « très satisfait »
+    sont ordonnées, mais les écarts entre modalités
+    ne sont pas nécessairement équivalents.
+  </p>
+
+  <p>
+    Pour approfondir la représentation des variables
+    dans les systèmes analytiques, consultez notre guide
+    des <a class="sd-link" href="https://competencesrh.fr/modelisation-donnees-rh/variables-rh-machine-learning.html">variables RH utilisées en machine learning</a>.
+  </p>
+
+</section>
+
+<!-- POSITION -->
+
+<section class="section" id="position">
+
+  <div class="section-label">// 03 · Tendance centrale</div>
+
+  <h2 class="section-title">
+    Moyenne, médiane et mode :<br>
+    <em>comment les calculer en RH ?</em>
+  </h2>
+
+  <p>
+    Les mesures de tendance centrale permettent
+    de résumer une distribution à l'aide
+    d'une valeur représentative de certains
+    de ses aspects.
+  </p>
+
+  <p>
+    Considérons dix rémunérations annuelles brutes
+    fictives, exprimées en milliers d'euros :
+  </p>
+
+  <div class="sd-formula">
+    28 ; 30 ; 30 ; 32 ; 34 ; 36 ; 38 ; 40 ; 42 ; 50
+  </div>
+
+  <h3>1. La moyenne arithmétique</h3>
+
+  <p>
+    La moyenne correspond à la somme des observations
+    divisée par leur nombre.
+  </p>
+
+  <div class="sd-formula">
+    Moyenne = Σxᵢ / n
+    <br><br>
+    Moyenne = 360 / 10 = 36 k€
+  </div>
+
+  <p>
+    La rémunération moyenne est donc de 36 000 euros.
+    Elle tient compte de toutes les observations,
+    ce qui la rend sensible aux valeurs extrêmes.
+  </p>
+
+  <h3>2. La médiane</h3>
+
+  <p>
+    La médiane est une valeur centrale
+    de la distribution ordonnée.
+    Au moins la moitié des observations lui sont
+    inférieures ou égales et au moins la moitié
+    lui sont supérieures ou égales.
+  </p>
+
+  <p>
+    Avec un nombre pair d'observations,
+    la convention usuelle consiste à calculer
+    la moyenne des deux valeurs centrales.
+  </p>
+
+  <div class="sd-formula">
+    Médiane = (34 + 36) / 2
+    <br><br>
+    Médiane = 35 k€
+  </div>
+
+  <p>
+    La rémunération médiane est de 35 000 euros.
+    Elle est généralement moins sensible
+    aux valeurs extrêmes que la moyenne.
+  </p>
+
+  <h3>3. Le mode</h3>
+
+  <p>
+    Le mode correspond à la valeur
+    ou à la catégorie la plus fréquente.
+    Une distribution peut posséder plusieurs modes.
+  </p>
+
+  <div class="sd-formula">
+    Mode = 30 k€
+    <br><br>
+    Cette rémunération apparaît deux fois.
+  </div>
+
+  <p>
+    Le mode est particulièrement utile pour
+    les variables qualitatives : métier le plus
+    représenté, type de contrat le plus fréquent
+    ou niveau de classification dominant.
+  </p>
+
+  <div class="sd-note">
+
+    <strong>Quelle mesure choisir ?</strong>
+
+    <p>
+      La moyenne renseigne sur le niveau moyen
+      des observations. La médiane renseigne
+      sur leur position centrale. Le mode
+      identifie la valeur la plus fréquente.
+    </p>
+
+    <p>
+      Aucune de ces mesures ne décrit à elle seule
+      l'ensemble de la distribution.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- PONDERATION -->
+
+<section class="section" id="ponderation">
+
+  <div class="section-label">// 04 · Pondération</div>
+
+  <h2 class="section-title">
+    Moyenne pondérée :<br>
+    <em>éviter les erreurs d'agrégation</em>
+  </h2>
+
+  <p>
+    Une moyenne pondérée attribue à chaque valeur
+    un poids correspondant à son importance
+    dans le calcul.
+  </p>
+
+  <div class="sd-formula">
+    Moyenne pondérée = Σ(wᵢ × xᵢ) / Σwᵢ
+    <br><br>
+    xᵢ : valeur observée
+    <br>
+    wᵢ : poids associé
+  </div>
+
+  <h3>Exemple : rémunérations moyennes par service</h3>
+
+  <div class="sd-table-wrap" tabindex="0" role="region"
+       aria-label="Exemple de moyenne pondérée des rémunérations">
+
+    <table class="sd-table">
+
+      <thead>
+        <tr>
+          <th scope="col">Service</th>
+          <th scope="col">Effectif</th>
+          <th scope="col">Salaire annuel moyen</th>
+          <th scope="col">Total des rémunérations</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Production</td>
+          <td>80</td>
+          <td>30 000 €</td>
+          <td>2 400 000 €</td>
         </tr>
         <tr>
-          <td style="padding: .75rem; font-weight: bold; color: #fff;">Coefficient de variation</td>
-          <td style="padding: .75rem; color: var(--text-muted);">(σ / μ) × 100</td>
-          <td style="padding: .75rem; color: var(--text-muted);">Comparer dispersion entre services</td>
+          <td>Direction</td>
+          <td>20</td>
+          <td>60 000 €</td>
+          <td>1 200 000 €</td>
+        </tr>
+        <tr>
+          <td>Total</td>
+          <td>100</td>
+          <td>36 000 €</td>
+          <td>3 600 000 €</td>
         </tr>
       </tbody>
+
     </table>
-  </div>
-</section>
 
-<section class="section fade-in">
-  <div class="section-label">// 06 · Cas Pratique</div>
-  <h2 class="section-title">Cas concret : analyser le turnover dans une entreprise de 350 salariés</h2>
-  
-  <div class="process-steps">
-    <div class="process-step">
-      <span class="step-num">01</span>
-      <h3>Effectif global</h3>
-      <p>350 salariés répartis au sein de 5 services distincts.</p>
-    </div>
-    <div class="process-arrow">→</div>
-    <div class="process-step">
-      <span class="step-num">02</span>
-      <h3>Volume de départs</h3>
-      <p>42 collaborateurs ont quitté l'organisation sur l'année.</p>
-    </div>
-    <div class="process-arrow">→</div>
-    <div class="process-step">
-      <span class="step-num">03</span>
-      <h3>Calcul du KPI</h3>
-      <p>Taux de turnover global = (42 / 350) × 100 = <strong>12%</strong>.</p>
-    </div>
-    <div class="process-arrow">→</div>
-    <div class="process-step">
-      <span class="step-num">04</span>
-      <h3>Segmentation</h3>
-      <p>Commercial : 43% (18)<br>Production : 29% (12)<br>Admin : 14% (6)<br>IT : 10% (4)<br>Marketing : 5% (2)</p>
-    </div>
   </div>
 
-  <div style="max-width: var(--max-w); margin: 3rem auto 0; padding: 2rem; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05);">
-    <h3 style="font-family: var(--font-syne); color: #fff; margin-bottom: 1rem;">Interprétation et décision RH</h3>
-    <p style="color: var(--text-muted); line-height: 1.6; font-size: 0.9rem;">
-      L'analyse descriptive montre que bien que le turnover global soit modéré (12%), le <strong>service commercial présente un taux propre de 21%</strong>, largement supérieur à la moyenne de l'entreprise. 
-    </p>
-    <p style="color: var(--text-muted); line-height: 1.6; font-size: 0.9rem; margin-top: 1rem;">
-      <strong>Action immédiate :</strong> La direction RH cible ses efforts en lançant une enquête sur le climat social spécifique au pôle commercial et déploie un plan d'action adapté (ajustement de la part variable, révision des objectifs, formation des managers).
-    </p>
+  <div class="sd-formula">
+    Moyenne simple des deux services :
+    <br>
+    (30 000 + 60 000) / 2 = 45 000 €
+    <br><br>
+    Moyenne pondérée par les effectifs :
+    <br>
+    (80 × 30 000 + 20 × 60 000) / 100
+    <br>
+    = 36 000 €
   </div>
-</section>
 
-<section class="section fade-in">
-  <div class="section-label">// 07 · Domaines d'application</div>
-  <h2 class="section-title">Exemples d'utilisation des statistiques descriptives RH</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>Analyse des effectifs</h3>
-      <p>Suivi du nombre total de salariés, répartition par métier, site géographique et évolution mensuelle des effectifs inscrits.</p>
-    </div>
-    <div class="card">
-      <h3>Suivi de l'absentéisme</h3>
-      <p>Calcul du taux global, de la durée moyenne des arrêts, répartition par motifs légaux et observation des variations saisonnières.</p>
-    </div>
-    <div class="card">
-      <h3>Suivi de la formation</h3>
-      <p>Comptabilisation des heures réalisées, suivi du budget consommé, calcul du taux de participation et de l'accès par CSP.</p>
-    </div>
-    <div class="card">
-      <h3>Audit de rémunération</h3>
-      <p>Calcul des moyennes et médianes de salaires, cartographie des rémunérations et mise en évidence des écarts femmes-hommes.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section fade-in">
-  <div class="section-label">// 08 · Restitution visuelle</div>
-  <h2 class="section-title">Comment présenter les statistiques descriptives RH ?</h2>
-  <p style="color: var(--text-muted); max-width: 700px; margin-bottom: 2rem;">
-    La data visualisation RH donne du sens aux chiffres bruts. Chaque format de restitution graphique répond à un besoin précis de communication.
+  <p>
+    La moyenne simple des services donne
+    le même poids à deux populations
+    de tailles différentes.
   </p>
-  
-  <div class="compare-grid" style="margin-bottom: 3rem;">
-    <div class="compare-col">
-      <div class="compare-head">Format de rendu</div>
-      <div class="compare-item"><strong>Tableaux :</strong> Utiles pour afficher les données brutes détaillées.</div>
-      <div class="compare-item"><strong>Histogrammes :</strong> Parfaits pour observer les distributions (âges, salaires).</div>
-      <div class="compare-item"><strong>Diagrammes circulaires :</strong> Adaptés pour imager des proportions à faible nombre de catégories.</div>
-      <div class="compare-item"><strong>Courbes de tendances :</strong> Idéales pour le suivi des évolutions chronologiques.</div>
-    </div>
-    <div class="compare-col after">
-      <div class="compare-head">Application concrète</div>
-      <div class="compare-item">Consultation précise lors des audits de paie ou de conformité.</div>
-      <div class="compare-item">Analyse des structures de la pyramide des âges.</div>
-      <div class="compare-item">Visualisation de la répartition hommes-femmes ou CDI-CDD.</div>
-      <div class="compare-item">Pilotage du taux d'absentéisme mois par mois sur trois ans.</div>
-    </div>
+
+  <p>
+    Si l'objectif est de calculer la rémunération
+    moyenne des salariés, il faut pondérer
+    les moyennes par les effectifs correspondants.
+  </p>
+
+  <p>
+    Ce principe s'applique également à l'agrégation
+    de nombreux taux RH. Le poids doit alors
+    correspondre au dénominateur de chaque taux :
+    effectif moyen, heures théoriques ou autre
+    grandeur pertinente.
+  </p>
+
+  <p>
+    Pour les conventions de calcul opérationnelles,
+    consultez le guide des
+    <a class="sd-link" href="https://competencesrh.fr/analyse-donnees-rh/indicateurs-rh.html">indicateurs et KPI RH</a>.
+  </p>
+
+</section>
+
+<!-- DISPERSION -->
+
+<section class="section" id="dispersion">
+
+  <div class="section-label">// 05 · Dispersion</div>
+
+  <h2 class="section-title">
+    Variance, écart-type et<br>
+    <em>coefficient de variation</em>
+  </h2>
+
+  <p>
+    Deux populations peuvent avoir exactement
+    la même moyenne et présenter des situations
+    individuelles très différentes.
+  </p>
+
+  <p>
+    Les mesures de dispersion permettent
+    de caractériser cette hétérogénéité.
+  </p>
+
+  <h3>1. L'étendue</h3>
+
+  <p>
+    L'étendue mesure la différence entre
+    la valeur maximale et la valeur minimale.
+  </p>
+
+  <div class="sd-formula">
+    Étendue = Maximum − Minimum
+    <br><br>
+    50 − 28 = 22 k€
   </div>
 
-  <div style="display: flex; justify-content: center; align-items: center; padding: 2rem 0; background: rgba(255,255,255,0.01); border: 1px dashed rgba(255,255,255,0.1);">
-    <svg viewBox="0 0 800 100" xmlns="http://www.w3.org/2000/svg" style="width: 100%; max-width: 700px; height: auto;">
-      <style>
-        .st-text { font-family: 'DM Mono', monospace; font-size: 11px; fill: #888; text-anchor: middle; }
-        .st-bold { font-weight: bold; fill: #fff; }
-        .st-line { stroke: rgba(255,255,255,0.15); stroke-width: 1.5; stroke-dasharray: 4; }
-      </style>
-      <text x="80" y="40" class="st-text st-bold">Données Brutes</text>
-      <text x="80" y="60" class="st-text">(SIRH / Paie)</text>
-      <line x1="150" y1="50" x2="210" y2="50" class="st-line" />
-      
-      <text x="270" y="40" class="st-text st-bold">Nettoyage</text>
-      <text x="270" y="60" class="st-text">(Gouvernance Data)</text>
-      <line x1="330" y1="50" x2="390" y2="50" class="st-line" />
-      
-      <text x="460" y="40" class="st-text st-bold">Stats Descriptives</text>
-      <text x="460" y="60" class="st-text">(Calcul des KPI)</text>
-      <line x1="530" y1="50" x2="590" y2="50" class="st-line" />
-      
-      <text x="660" y="40" class="st-text st-bold">Dashboard</text>
-      <text x="660" y="60" class="st-text">(Prise de décision)</text>
+  <p>
+    Cette mesure est simple à calculer,
+    mais dépend uniquement des deux valeurs extrêmes.
+  </p>
+
+  <h3>2. La variance</h3>
+
+  <p>
+    La variance mesure la moyenne des carrés
+    des écarts à la moyenne.
+  </p>
+
+  <div class="sd-formula">
+    Variance de population :
+    <br>
+    σ² = Σ(xᵢ − μ)² / N
+    <br><br>
+    Variance corrigée d'échantillon :
+    <br>
+    s² = Σ(xᵢ − x̄)² / (n − 1)
+  </div>
+
+  <p>
+    Lorsque l'objectif est de décrire l'ensemble
+    des salariés du périmètre observé,
+    la variance de population peut être utilisée.
+  </p>
+
+  <p>
+    Lorsque les observations constituent un échantillon
+    destiné à estimer la variance d'une population
+    plus large, la correction par n − 1 est couramment
+    utilisée sous les hypothèses statistiques adaptées.
+  </p>
+
+  <h3>3. L'écart-type</h3>
+
+  <p>
+    L'écart-type est la racine carrée de la variance.
+    Il s'exprime dans la même unité que les observations,
+    contrairement à la variance.
+  </p>
+
+  <div class="sd-formula">
+    Écart-type de population = √σ²
+    <br><br>
+    Écart-type corrigé d'échantillon = √s²
+  </div>
+
+  <h3>Exemple : deux équipes ayant la même moyenne</h3>
+
+  <div class="sd-table-wrap" tabindex="0" role="region"
+       aria-label="Comparaison de deux distributions salariales">
+
+    <table class="sd-table">
+
+      <thead>
+        <tr>
+          <th scope="col">Mesure</th>
+          <th scope="col">Équipe A</th>
+          <th scope="col">Équipe B</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td>Rémunérations en k€</td>
+          <td>34 ; 36 ; 38 ; 40 ; 42</td>
+          <td>20 ; 29 ; 38 ; 47 ; 56</td>
+        </tr>
+
+        <tr>
+          <td>Moyenne</td>
+          <td>38 k€</td>
+          <td>38 k€</td>
+        </tr>
+
+        <tr>
+          <td>Médiane</td>
+          <td>38 k€</td>
+          <td>38 k€</td>
+        </tr>
+
+        <tr>
+          <td>Variance de population</td>
+          <td>8 (k€)²</td>
+          <td>162 (k€)²</td>
+        </tr>
+
+        <tr>
+          <td>Écart-type de population</td>
+          <td>2,83 k€</td>
+          <td>12,73 k€</td>
+        </tr>
+
+        <tr>
+          <td>Étendue</td>
+          <td>8 k€</td>
+          <td>36 k€</td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <figure class="sd-demo">
+
+    <h3>Même moyenne, distributions différentes</h3>
+
+    <svg viewBox="0 0 640 220" class="sd-chart"
+         role="img"
+         aria-label="L'équipe A présente des rémunérations concentrées entre 34 et 42 milliers d'euros. L'équipe B présente des rémunérations dispersées entre 20 et 56 milliers d'euros. Les deux moyennes sont de 38 milliers d'euros.">
+
+      <line x1="60" y1="170" x2="600" y2="170"
+            stroke="#8393a4"/>
+
+      <line x1="303" y1="25" x2="303" y2="170"
+            stroke="#e6bf55" stroke-dasharray="5 5"/>
+
+      <text x="303" y="17" text-anchor="middle"
+            fill="#e6bf55" font-size="12">
+        Moyenne : 38 k€
+      </text>
+
+      <text x="60" y="47" fill="#eef2f6" font-size="13">
+        Équipe A
+      </text>
+
+      <text x="60" y="112" fill="#eef2f6" font-size="13">
+        Équipe B
+      </text>
+
+      <g fill="#8da7c0">
+        <circle cx="249" cy="70" r="7"/>
+        <circle cx="276" cy="70" r="7"/>
+        <circle cx="303" cy="70" r="7"/>
+        <circle cx="330" cy="70" r="7"/>
+        <circle cx="357" cy="70" r="7"/>
+      </g>
+
+      <g fill="#e6bf55">
+        <circle cx="60" cy="135" r="7"/>
+        <circle cx="181.5" cy="135" r="7"/>
+        <circle cx="303" cy="135" r="7"/>
+        <circle cx="424.5" cy="135" r="7"/>
+        <circle cx="546" cy="135" r="7"/>
+      </g>
+
+      <g fill="#b6c4d2" font-size="12" text-anchor="middle">
+        <text x="60" y="192">20</text>
+        <text x="195" y="192">30</text>
+        <text x="330" y="192">40</text>
+        <text x="465" y="192">50</text>
+        <text x="600" y="192">60</text>
+      </g>
+
+      <text x="330" y="215" fill="#b6c4d2"
+            font-size="11" text-anchor="middle">
+        Rémunération annuelle brute en k€
+      </text>
+
     </svg>
+
+    <figcaption class="sd-small">
+      Données fictives. Les deux équipes présentent
+      une moyenne identique, mais une dispersion
+      très différente.
+    </figcaption>
+
+  </figure>
+
+  <p>
+    L'écart-type de l'équipe B est plus élevé.
+    Les rémunérations y sont donc davantage dispersées
+    autour de leur moyenne.
+  </p>
+
+  <p>
+    Cette observation ne démontre pas à elle seule
+    une injustice salariale. Il faut notamment
+    examiner les emplois, responsabilités,
+    classifications et temps de travail.
+  </p>
+
+  <h3>4. Le coefficient de variation</h3>
+
+  <p>
+    Le coefficient de variation rapporte
+    l'écart-type à la moyenne.
+  </p>
+
+  <div class="sd-formula">
+    CV = (σ / μ) × 100
+    <br><br>
+    Équipe A : 2,8284 / 38 × 100 ≈ 7,44 %
+    <br>
+    Équipe B : 12,7279 / 38 × 100 ≈ 33,49 %
   </div>
+
+  <p>
+    Cette mesure permet de comparer
+    la dispersion relative de distributions
+    lorsque les variables possèdent un zéro
+    significatif et une moyenne positive
+    suffisamment éloignée de zéro.
+  </p>
+
+  <p>
+    Il n'existe pas de seuil universel
+    de coefficient de variation permettant
+    de conclure automatiquement à une anomalie RH.
+  </p>
+
+  <a class="sd-link" href="https://competencesrh.fr/analyse-donnees-rh/equite-salariale.html">
+    Application à l'analyse de l'équité salariale →
+  </a>
+
 </section>
 
-<section class="section fade-in">
-  <div class="section-label">// 09 · Bonnes Pratiques & Limites</div>
-  <h2 class="section-title">Méthodologie : bonnes pratiques et limites</h2>
-  <div class="services-list">
-    <div class="service-item">
-      <div class="service-num">09.01</div>
-      <div class="service-body">
-        <h2>Les règles d'or de la Data RH</h2>
-        <p><strong>Garantir la fiabilité :</strong> La qualité des données sources conditionne l'exactitude des calculs. Sans gouvernance stricte, les analyses induisent des erreurs stratégiques.</p>
-        <p><strong>Sélectionner les KPI utiles :</strong> Multiplier les métriques complexifie la lecture. Mieux vaut isoler 15 indicateurs clés alignés avec vos enjeux opérationnels.</p>
-        <p><strong>Automatiser les flux :</strong> Des données obsolètes perdent leur valeur d'usage. Utilisez des outils connectés comme <strong>Power BI RH</strong> pour actualiser vos rapports en continu.</p>
-      </div>
-      <div class="service-accent">◈</div>
-    </div>
-    <div class="service-item">
-      <div class="service-num">09.02</div>
-      <div class="service-body">
-        <h2>Les limites des statistiques descriptives</h2>
-        <p><strong>Elles décrivent, elles n'expliquent pas :</strong> constater qu'un service a un turnover de 21 % ne dit pas pourquoi. Pour identifier les causes, il faut passer à l'<strong><a href="https://competencesrh.fr/analyse-donnees-rh/analyse-diagnostique-rh.html">analyse diagnostique RH</a></strong>.</p>
-        <p><strong>La moyenne peut tromper :</strong> quelques valeurs extrêmes suffisent à la déformer. Comparez toujours moyenne et médiane, et regardez la dispersion avant de conclure.</p>
-        <p><strong>Attention aux petits effectifs :</strong> un taux calculé sur 8 personnes varie fortement d'une année sur l'autre et peut permettre d'identifier un salarié. Regroupez les catégories trop petites et respectez les règles de la <strong><a href="https://competencesrh.fr/conformite/rgpd-donnees-salaries.html">protection des données salariés</a></strong>.</p>
-        <p><strong>Corrélation n'est pas causalité :</strong> deux indicateurs qui évoluent ensemble ne sont pas forcément liés. Évitez les <strong><a href="https://competencesrh.fr/analyse-donnees-rh/erreurs-analyse-rh.html">erreurs d'analyse RH</a></strong> les plus fréquentes avant de présenter vos résultats.</p>
-      </div>
-      <div class="service-accent">!</div>
-    </div>
+<!-- QUANTILES -->
+
+<section class="section" id="quantiles">
+
+  <div class="section-label">// 06 · Quantiles</div>
+
+  <h2 class="section-title">
+    Quartiles, percentiles<br>
+    <em>et valeurs atypiques</em>
+  </h2>
+
+  <p>
+    Les quantiles permettent de caractériser
+    la position des observations dans une
+    distribution ordonnée.
+  </p>
+
+  <p>
+    Ils sont particulièrement utiles pour
+    analyser les rémunérations, les anciennetés
+    ou les délais de recrutement.
+  </p>
+
+  <div class="sd-table-wrap" tabindex="0" role="region"
+       aria-label="Définition des quantiles statistiques">
+
+    <table class="sd-table">
+
+      <thead>
+        <tr>
+          <th scope="col">Mesure</th>
+          <th scope="col">Signification</th>
+          <th scope="col">Application RH</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td>Q1 / P25</td>
+          <td>Premier quartile</td>
+          <td>Bas de la distribution salariale</td>
+        </tr>
+
+        <tr>
+          <td>Q2 / P50</td>
+          <td>Médiane</td>
+          <td>Position centrale des rémunérations</td>
+        </tr>
+
+        <tr>
+          <td>Q3 / P75</td>
+          <td>Troisième quartile</td>
+          <td>Haut de la distribution salariale</td>
+        </tr>
+
+        <tr>
+          <td>P90</td>
+          <td>90e percentile</td>
+          <td>Seuil de la partie supérieure de la distribution</td>
+        </tr>
+
+        <tr>
+          <td>P10</td>
+          <td>10e percentile</td>
+          <td>Seuil de la partie inférieure de la distribution</td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
   </div>
+
+  <p>
+    Plusieurs conventions de calcul des quantiles
+    existent. Les résultats peuvent donc différer
+    légèrement selon le logiciel et la méthode
+    retenue, particulièrement sur de petits effectifs.
+  </p>
+
+  <h3>Exemple de calcul avec interpolation linéaire</h3>
+
+  <p>
+    Nous reprenons les dix rémunérations fictives
+    utilisées précédemment.
+  </p>
+
+  <div class="sd-formula">
+    28 ; 30 ; 30 ; 32 ; 34 ; 36 ; 38 ; 40 ; 42 ; 50
+    <br><br>
+    Q1 = 30,5 k€
+    <br>
+    Médiane = 35 k€
+    <br>
+    Q3 = 39,5 k€
+    <br>
+    P90 = 42,8 k€
+  </div>
+
+  <p>
+    Ces résultats utilisent la convention
+    d'interpolation linéaire inclusive,
+    compatible avec QUARTILE.INCLURE dans Excel
+    et la méthode linear de NumPy.
+  </p>
+
+  <h3>L'écart interquartile</h3>
+
+  <p>
+    L'écart interquartile, également appelé IQR,
+    mesure la largeur de la partie centrale
+    de la distribution comprise entre Q1 et Q3.
+  </p>
+
+  <div class="sd-formula">
+    IQR = Q3 − Q1
+    <br><br>
+    IQR = 39,5 − 30,5 = 9 k€
+  </div>
+
+  <h3>Repérer des valeurs atypiques</h3>
+
+  <p>
+    Une convention exploratoire fréquemment utilisée
+    dans les boîtes à moustaches consiste à définir
+    les bornes suivantes :
+  </p>
+
+  <div class="sd-formula">
+    Borne basse = Q1 − 1,5 × IQR
+    <br>
+    Borne haute = Q3 + 1,5 × IQR
+    <br><br>
+    Borne basse = 17 k€
+    <br>
+    Borne haute = 53 k€
+  </div>
+
+  <p>
+    Une observation située au-delà de ces bornes
+    peut être signalée comme potentiellement atypique.
+    Cela ne signifie pas qu'elle est erronée,
+    illégitime ou qu'elle doit être supprimée.
+  </p>
+
+  <p>
+    Dans les données RH, une rémunération élevée
+    peut correspondre à un poste de direction,
+    à une prime exceptionnelle ou à une erreur de saisie.
+    Seule une investigation complémentaire
+    permet de préciser sa nature.
+  </p>
+
+  <div class="sd-note">
+
+    <strong>Attention à l'interprétation individuelle.</strong>
+
+    <p>
+      Les quantiles décrivent une position
+      dans une distribution. Ils ne constituent pas
+      une mesure de la valeur professionnelle
+      ou de la performance d'un salarié.
+    </p>
+
+  </div>
+
 </section>
 
-<section class="section fade-in">
-  <div class="section-label">// 10 · FAQ</div>
-  <h2 class="section-title">Questions fréquentes sur les statistiques descriptives RH</h2>
-  <div class="services-list">
-    <div class="service-item">
-      <div class="service-num">Q1</div>
-      <div class="service-body">
-        <h3>Quelle est la différence entre statistiques descriptives et analyse descriptive ?</h3>
-        <p>Les statistiques descriptives regroupent les méthodes statistiques permettant de résumer les données, tandis que l'<a href="https://competencesrh.fr/analyse-donnees-rh/analyse-descriptive-rh.html">analyse descriptive</a> englobe leur interprétation et leur visualisation pour faciliter la prise de décision.</p>
-      </div>
+<!-- SIMULATEUR -->
+
+<section class="section" id="simulateur">
+
+  <div class="section-label">// 07 · Démonstrateur</div>
+
+  <h2 class="section-title">
+    Simulateur de statistiques descriptives<br>
+    <em>appliquées aux rémunérations</em>
+  </h2>
+
+  <p>
+    Que se passe-t-il lorsqu'une seule rémunération
+    augmente fortement dans une population ?
+  </p>
+
+  <p>
+    Modifiez la dixième rémunération du jeu de données.
+    Les autres observations restent identiques.
+    Le simulateur recalcule automatiquement
+    les principales statistiques descriptives.
+  </p>
+
+  <div class="sd-demo">
+
+    <h3>Distribution de dix rémunérations fictives</h3>
+
+    <p class="sd-small">
+      Les neuf premières rémunérations sont fixes :
+      28, 30, 30, 32, 34, 36, 38, 40 et 42 k€.
+    </p>
+
+    <label for="sd-salary">
+      Dixième rémunération :
+      <strong id="sd-salary-value">50 000 €</strong>
+    </label>
+
+    <input type="range"
+           id="sd-salary"
+           class="sd-slider"
+           min="42"
+           max="150"
+           step="1"
+           value="50">
+
+    <div style="display:flex;justify-content:space-between;"
+         class="sd-small">
+      <span>42 000 €</span>
+      <span>150 000 €</span>
     </div>
-    <div class="service-item">
-      <div class="service-num">Q2</div>
-      <div class="service-body">
-        <h3>Quels logiciels permettent de réaliser des statistiques descriptives RH ?</h3>
-        <p>Les analyses peuvent être réalisées avec <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-excel-powerquery.html">Excel</a>, <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-power-bi.html">Power BI RH</a>, des outils de Business Intelligence ou directement dans un SIRH.</p>
+
+    <button type="button" class="sd-button" id="sd-reset">
+      Réinitialiser les données
+    </button>
+
+    <div class="sd-kpis" aria-live="polite">
+
+      <div class="sd-kpi">
+        <div class="sd-small">Moyenne</div>
+        <strong id="sd-mean">36 000 €</strong>
       </div>
-    </div>
-    <div class="service-item">
-      <div class="service-num">Q3</div>
-      <div class="service-body">
-        <h3>Pourquoi calculer une médiane plutôt qu'une moyenne ?</h3>
-        <p>La médiane est moins sensible aux valeurs extrêmes et représente souvent mieux la réalité des rémunérations ou de l'ancienneté.</p>
+
+      <div class="sd-kpi">
+        <div class="sd-small">Médiane</div>
+        <strong id="sd-median">35 000 €</strong>
       </div>
-    </div>
-    <div class="service-item">
-      <div class="service-num">Q4</div>
-      <div class="service-body">
-        <h3>Les statistiques descriptives permettent-elles de faire des prédictions ?</h3>
-        <p>Non. Elles décrivent les données existantes mais ne prédisent pas les événements futurs. C'est le rôle de l'<a href="https://competencesrh.fr/analyse-donnees-rh/analyse-predictive-rh.html">analyse prédictive RH</a>.</p>
+
+      <div class="sd-kpi">
+        <div class="sd-small">Écart-type de population</div>
+        <strong id="sd-std">6 387 €</strong>
       </div>
+
+      <div class="sd-kpi">
+        <div class="sd-small">Coefficient de variation</div>
+        <strong id="sd-cv">17,74 %</strong>
+      </div>
+
+      <div class="sd-kpi">
+        <div class="sd-small">Écart interquartile</div>
+        <strong id="sd-iqr">9 000 €</strong>
+      </div>
+
+      <div class="sd-kpi">
+        <div class="sd-small">Valeurs atypiques signalées</div>
+        <strong id="sd-outliers">0</strong>
+      </div>
+
     </div>
+
+    <svg id="sd-chart"
+         class="sd-chart"
+         viewBox="0 0 640 310"
+         role="img"
+         aria-label="Graphique des dix rémunérations fictives, avec moyenne et médiane">
+
+      <g stroke="#354454" stroke-width="1">
+        <line x1="55" y1="250" x2="620" y2="250"/>
+        <line x1="55" y1="176.67" x2="620" y2="176.67"/>
+        <line x1="55" y1="103.33" x2="620" y2="103.33"/>
+        <line x1="55" y1="30" x2="620" y2="30"/>
+      </g>
+
+      <g fill="#b6c4d2" font-size="12" text-anchor="end">
+        <text x="45" y="254">0</text>
+        <text x="45" y="180.67">50</text>
+        <text x="45" y="107.33">100</text>
+        <text x="45" y="34">150</text>
+      </g>
+
+      <text x="55" y="16" fill="#b6c4d2" font-size="11">
+        Rémunération annuelle en k€
+      </text>
+
+      <g id="sd-bars" fill="#8da7c0">
+        <rect x="70" y="208.93" width="36" height="41.07" rx="3"/>
+        <rect x="125" y="206" width="36" height="44" rx="3"/>
+        <rect x="180" y="206" width="36" height="44" rx="3"/>
+        <rect x="235" y="203.07" width="36" height="46.93" rx="3"/>
+        <rect x="290" y="200.13" width="36" height="49.87" rx="3"/>
+        <rect x="345" y="197.2" width="36" height="52.8" rx="3"/>
+        <rect x="400" y="194.27" width="36" height="55.73" rx="3"/>
+        <rect x="455" y="191.33" width="36" height="58.67" rx="3"/>
+        <rect x="510" y="188.4" width="36" height="61.6" rx="3"/>
+        <rect x="565" y="176.67" width="36" height="73.33" rx="3" fill="#e6bf55"/>
+      </g>
+
+      <line id="sd-mean-line"
+            x1="55" y1="197.2"
+            x2="620" y2="197.2"
+            stroke="#e6bf55"
+            stroke-width="2"
+            stroke-dasharray="6 4"/>
+
+      <line id="sd-median-line"
+            x1="55" y1="198.67"
+            x2="620" y2="198.67"
+            stroke="#68c7b5"
+            stroke-width="2"
+            stroke-dasharray="3 4"/>
+
+      <g fill="#b6c4d2" font-size="11" text-anchor="middle">
+        <text x="88" y="270">1</text>
+        <text x="143" y="270">2</text>
+        <text x="198" y="270">3</text>
+        <text x="253" y="270">4</text>
+        <text x="308" y="270">5</text>
+        <text x="363" y="270">6</text>
+        <text x="418" y="270">7</text>
+        <text x="473" y="270">8</text>
+        <text x="528" y="270">9</text>
+        <text x="583" y="270">10</text>
+      </g>
+
+      <text x="337" y="298" text-anchor="middle"
+            fill="#b6c4d2" font-size="12">
+        Observations fictives
+      </text>
+
+    </svg>
+
+    <div class="sd-legend">
+
+      <div class="sd-legend-item">
+        <span class="sd-swatch" style="background:#8da7c0;"></span>
+        Rémunérations fixes
+      </div>
+
+      <div class="sd-legend-item">
+        <span class="sd-swatch" style="background:#e6bf55;"></span>
+        Valeur modifiable et moyenne
+      </div>
+
+      <div class="sd-legend-item">
+        <span class="sd-swatch" style="background:#68c7b5;"></span>
+        Médiane
+      </div>
+
+    </div>
+
+    <p id="sd-comment" aria-live="polite"
+       style="margin-top:1.5rem;">
+      La moyenne est légèrement supérieure à la médiane.
+      Aucune observation ne dépasse les bornes
+      exploratoires de Tukey.
+    </p>
+
+    <p class="sd-small">
+      Données entièrement fictives.
+      Les calculs utilisent l'écart-type de population
+      et les quantiles avec interpolation linéaire.
+      Toutes les opérations sont réalisées localement
+      dans le navigateur, sans transmission de données.
+    </p>
+
+    <noscript>
+      <p>
+        Activez JavaScript pour utiliser le simulateur.
+        Les valeurs initiales restent consultables.
+      </p>
+    </noscript>
+
   </div>
+
+  <h3>Que montre cette simulation ?</h3>
+
+  <p>
+    Lorsque la dixième rémunération augmente,
+    la moyenne et l'écart-type augmentent également.
+  </p>
+
+  <p>
+    La médiane reste stable à 35 000 euros,
+    car les deux observations centrales
+    ne sont pas modifiées.
+  </p>
+
+  <p>
+    L'écart interquartile reste également stable
+    dans cette simulation : la valeur modifiée
+    demeure au-dessus des observations utilisées
+    pour calculer Q1 et Q3.
+  </p>
+
+  <p>
+    Cet exemple illustre la complémentarité
+    des mesures de position et de dispersion.
+    Il montre pourquoi une analyse salariale
+    ne devrait pas reposer uniquement sur la moyenne.
+  </p>
+
+  <p>
+    Pour approfondir les applications métier,
+    consultez notre guide des
+    <a class="sd-link" href="https://competencesrh.fr/analyse-donnees-rh/ecart-remuneration-categorie.html">écarts de rémunération par catégorie</a>.
+  </p>
+
 </section>
 
-<section class="section fade-in">
-  <div class="section-label">// 11 · Pour aller plus loin</div>
-  <h2 class="section-title">Analyse de données RH : les autres guides</h2>
+<!-- CAS TURNOVER -->
+
+<section class="section" id="turnover">
+
+  <div class="section-label">// 08 · Cas pratique</div>
+
+  <h2 class="section-title">
+    Statistiques descriptives appliquées<br>
+    <em>aux départs des salariés</em>
+  </h2>
+
+  <p>
+    Reprenons le cas d'une entreprise fictive
+    présentant un effectif annuel moyen de
+    350 salariés et 42 départs enregistrés
+    au cours de l'année.
+  </p>
+
+  <p>
+    L'objectif est de distinguer la répartition
+    des départs entre les services
+    et le taux de départs propre à chaque service.
+  </p>
+
+  <div class="sd-table-wrap" tabindex="0" role="region"
+       aria-label="Effectifs moyens et départs par service">
+
+    <table class="sd-table">
+
+      <thead>
+        <tr>
+          <th scope="col">Service</th>
+          <th scope="col">Effectif moyen</th>
+          <th scope="col">Départs</th>
+          <th scope="col">Part des départs</th>
+          <th scope="col">Taux de départs</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td>Commercial</td>
+          <td>85</td>
+          <td>18</td>
+          <td>42,86 %</td>
+          <td>21,18 %</td>
+        </tr>
+
+        <tr>
+          <td>Production</td>
+          <td>150</td>
+          <td>12</td>
+          <td>28,57 %</td>
+          <td>8,00 %</td>
+        </tr>
+
+        <tr>
+          <td>Administration</td>
+          <td>60</td>
+          <td>6</td>
+          <td>14,29 %</td>
+          <td>10,00 %</td>
+        </tr>
+
+        <tr>
+          <td>Informatique</td>
+          <td>35</td>
+          <td>4</td>
+          <td>9,52 %</td>
+          <td>11,43 %</td>
+        </tr>
+
+        <tr>
+          <td>Marketing</td>
+          <td>20</td>
+          <td>2</td>
+          <td>4,76 %</td>
+          <td>10,00 %</td>
+        </tr>
+
+        <tr>
+          <td>Total</td>
+          <td>350</td>
+          <td>42</td>
+          <td>100 %</td>
+          <td>12,00 %</td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <h3>Calcul de la fréquence relative</h3>
+
+  <div class="sd-formula">
+    Part du commercial dans les départs :
+    <br><br>
+    18 / 42 × 100 = 42,86 %
+  </div>
+
+  <p>
+    Ce résultat signifie que le service commercial
+    représente environ 43 % des départs enregistrés
+    dans l'entreprise.
+  </p>
+
+  <h3>Calcul du taux de départs par service</h3>
+
+  <div class="sd-formula">
+    Taux de départs du commercial :
+    <br><br>
+    18 / 85 × 100 = 21,18 %
+  </div>
+
+  <p>
+    Le taux de départs du service commercial
+    rapporte les départs à son propre effectif moyen.
+    Il répond à une question différente
+    de la part des départs.
+  </p>
+
+  <div class="sd-note">
+
+    <strong>Deux dénominateurs, deux interprétations.</strong>
+
+    <p>
+      Le service commercial représente 42,86 %
+      des départs de l'entreprise, mais son taux
+      de départs est de 21,18 %.
+    </p>
+
+    <p>
+      Confondre ces deux mesures conduirait
+      à une interprétation erronée
+      de la situation sociale.
+    </p>
+
+  </div>
+
+  <h3>Calcul du taux global</h3>
+
+  <div class="sd-formula">
+    Taux global = Total des départs / Effectif moyen
+    <br><br>
+    42 / 350 × 100 = 12 %
+  </div>
+
+  <p>
+    La convention retenue ici est le taux de départs.
+    D'autres conventions de calcul du turnover
+    intègrent également les entrées.
+  </p>
+
+  <p>
+    Le service commercial présente le taux de départs
+    le plus élevé parmi les cinq services observés.
+    Ce constat permet d'orienter une investigation,
+    mais ne démontre pas que la rémunération,
+    le management ou les objectifs commerciaux
+    sont responsables des départs.
+  </p>
+
+  <p>
+    Une analyse complémentaire pourrait étudier
+    les motifs de départ, les anciennetés,
+    les types de contrats et les évolutions
+    organisationnelles.
+  </p>
+
+  <p>
+    Retrouvez les méthodes d'analyse du
+    <a class="sd-link" href="https://competencesrh.fr/turnover.html">turnover</a>
+    et les principes de
+    l'<a class="sd-link" href="https://competencesrh.fr/analyse-donnees-rh/analyse-diagnostique-rh.html">analyse diagnostique RH</a>.
+  </p>
+
+</section>
+
+<!-- FORMULES -->
+
+<section class="section" id="formules">
+
+  <div class="section-label">// 09 · Référentiel statistique</div>
+
+  <h2 class="section-title">
+    Tableau des 12 principales<br>
+    <em>formules statistiques RH</em>
+  </h2>
+
+  <div class="sd-table-wrap" tabindex="0" role="region"
+       aria-label="Tableau récapitulatif des formules statistiques RH">
+
+    <table class="sd-table">
+
+      <thead>
+        <tr>
+          <th scope="col">Mesure</th>
+          <th scope="col">Formule ou principe</th>
+          <th scope="col">Application RH</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td>Moyenne</td>
+          <td>Σxᵢ / n</td>
+          <td>Ancienneté moyenne</td>
+        </tr>
+
+        <tr>
+          <td>Médiane</td>
+          <td>Quantile d'ordre 0,5</td>
+          <td>Salaire médian</td>
+        </tr>
+
+        <tr>
+          <td>Mode</td>
+          <td>Valeur la plus fréquente</td>
+          <td>Métier dominant</td>
+        </tr>
+
+        <tr>
+          <td>Moyenne pondérée</td>
+          <td>Σ(wᵢ × xᵢ) / Σwᵢ</td>
+          <td>Agrégation des salaires moyens</td>
+        </tr>
+
+        <tr>
+          <td>Fréquence absolue</td>
+          <td>Nombre d'observations d'une catégorie</td>
+          <td>Nombre de CDI</td>
+        </tr>
+
+        <tr>
+          <td>Fréquence relative</td>
+          <td>Effectif de la catégorie / Effectif total</td>
+          <td>Proportion de salariés formés</td>
+        </tr>
+
+        <tr>
+          <td>Étendue</td>
+          <td>Maximum − Minimum</td>
+          <td>Amplitude des rémunérations</td>
+        </tr>
+
+        <tr>
+          <td>Variance de population</td>
+          <td>Σ(xᵢ − μ)² / N</td>
+          <td>Dispersion des anciennetés</td>
+        </tr>
+
+        <tr>
+          <td>Écart-type</td>
+          <td>Racine carrée de la variance</td>
+          <td>Dispersion des délais de recrutement</td>
+        </tr>
+
+        <tr>
+          <td>Coefficient de variation</td>
+          <td>σ / μ × 100</td>
+          <td>Dispersion relative des rémunérations</td>
+        </tr>
+
+        <tr>
+          <td>Quantile</td>
+          <td>Valeur déterminée selon un rang et une convention</td>
+          <td>Quartiles et percentiles salariaux</td>
+        </tr>
+
+        <tr>
+          <td>Écart interquartile</td>
+          <td>Q3 − Q1</td>
+          <td>Dispersion centrale des salaires</td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <p>
+    Ces mesures constituent une boîte à outils
+    statistique. Elles ne doivent pas être confondues
+    avec les KPI de gestion sélectionnés
+    en fonction des objectifs de l'organisation.
+  </p>
+
+</section>
+
+<!-- VISUALISATION -->
+
+<section class="section" id="visualisation">
+
+  <div class="section-label">// 10 · Visualisation</div>
+
+  <h2 class="section-title">
+    Comment représenter<br>
+    <em>les distributions statistiques RH ?</em>
+  </h2>
+
+  <p>
+    Les graphiques complètent les statistiques
+    numériques en permettant d'observer
+    la forme des distributions.
+  </p>
+
   <div class="cards">
+
     <div class="card">
-      <h3><a href="https://competencesrh.fr/analyse-donnees-rh.html">Analyse de données RH</a></h3>
-      <p>Le guide complet : des statistiques descriptives à l'analyse prédictive.</p>
+      <h3>Histogramme</h3>
+      <p>
+        Représente la distribution d'une variable
+        quantitative par intervalles.
+        Utile pour étudier les rémunérations,
+        les âges et les anciennetés.
+      </p>
     </div>
+
     <div class="card">
-      <h3><a href="https://competencesrh.fr/analyse-donnees-rh/analyse-descriptive-rh.html">Analyse descriptive RH</a></h3>
-      <p>Interpréter et visualiser les données pour éclairer les décisions.</p>
+      <h3>Boîte à moustaches</h3>
+      <p>
+        Synthétise la médiane, les quartiles,
+        la dispersion et les observations atypiques
+        selon une convention définie.
+      </p>
     </div>
+
     <div class="card">
-      <h3><a href="https://competencesrh.fr/analyse-donnees-rh/dataviz.html">Data visualisation RH</a></h3>
-      <p>Choisir le bon graphique pour chaque indicateur.</p>
+      <h3>Diagramme en barres</h3>
+      <p>
+        Compare les effectifs ou fréquences
+        de catégories telles que les métiers,
+        les services et les types de contrats.
+      </p>
     </div>
+
     <div class="card">
-      <h3><a href="https://competencesrh.fr/analyse-donnees-rh/equite-salariale.html">Équité salariale</a></h3>
-      <p>Médianes, percentiles et écarts de rémunération femmes-hommes.</p>
+      <h3>Courbe temporelle</h3>
+      <p>
+        Présente l'évolution d'une mesure
+        au fil du temps : effectifs,
+        absentéisme ou masse salariale.
+      </p>
     </div>
+
   </div>
+
+  <h3 style="margin-top:2rem;">
+    Comprendre une distribution asymétrique
+  </h3>
+
+  <p>
+    Une distribution salariale peut présenter
+    une concentration de rémunérations
+    autour de valeurs relativement basses
+    et quelques rémunérations beaucoup plus élevées.
+  </p>
+
+  <p>
+    Cette configuration peut produire une asymétrie
+    à droite. Dans ce cas, la moyenne est souvent
+    supérieure à la médiane.
+  </p>
+
+  <p>
+    Toutefois, la seule différence entre moyenne
+    et médiane ne suffit pas à caractériser
+    précisément la forme d'une distribution.
+    L'examen graphique reste important.
+  </p>
+
+  <figure class="sd-demo">
+
+    <h3>Exemple schématique de distribution asymétrique</h3>
+
+    <svg viewBox="0 0 640 245"
+         class="sd-chart"
+         role="img"
+         aria-label="Histogramme schématique présentant une concentration des observations dans les classes basses et une longue queue vers les classes élevées">
+
+      <line x1="55" y1="190" x2="615" y2="190"
+            stroke="#8393a4"/>
+
+      <line x1="55" y1="25" x2="55" y2="190"
+            stroke="#8393a4"/>
+
+      <g fill="#8da7c0">
+        <rect x="65" y="110" width="65" height="80"/>
+        <rect x="130" y="45" width="65" height="145"/>
+        <rect x="195" y="80" width="65" height="110"/>
+        <rect x="260" y="125" width="65" height="65"/>
+        <rect x="325" y="155" width="65" height="35"/>
+        <rect x="390" y="170" width="65" height="20"/>
+        <rect x="455" y="180" width="65" height="10"/>
+        <rect x="520" y="185" width="65" height="5"/>
+      </g>
+
+      <g stroke="#101821" stroke-width="1">
+        <line x1="130" y1="45" x2="130" y2="190"/>
+        <line x1="195" y1="80" x2="195" y2="190"/>
+        <line x1="260" y1="125" x2="260" y2="190"/>
+        <line x1="325" y1="155" x2="325" y2="190"/>
+        <line x1="390" y1="170" x2="390" y2="190"/>
+        <line x1="455" y1="180" x2="455" y2="190"/>
+        <line x1="520" y1="185" x2="520" y2="190"/>
+      </g>
+
+      <text x="60" y="15" fill="#b6c4d2" font-size="12">
+        Fréquence
+      </text>
+
+      <text x="335" y="225" text-anchor="middle"
+            fill="#b6c4d2" font-size="12">
+        Classes de rémunération croissantes
+      </text>
+
+    </svg>
+
+    <figcaption class="sd-small">
+      Illustration pédagogique d'une asymétrie à droite.
+      Ce graphique schématique ne représente pas
+      une population réelle.
+    </figcaption>
+
+  </figure>
+
+  <p>
+    Pour approfondir le choix des représentations,
+    consultez notre guide de la
+    <a class="sd-link" href="https://competencesrh.fr/analyse-donnees-rh/dataviz.html">data visualisation RH</a>.
+  </p>
+
+  <p>
+    Ces visualisations peuvent ensuite être intégrées
+    dans un <a class="sd-link" href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-rh.html">tableau de bord RH</a>
+    adapté aux besoins des responsables
+    et aux règles de confidentialité.
+  </p>
+
 </section>
 
-<!--
-  ⚠ À COMPLÉTER : copiez ici la fin d'une autre page du site qui s'affiche bien
-  (par ex. analyse-donnees-rh/indicateurs-rh.html), depuis <footer ...> jusqu'à </html>.
-  C'est elle qui contient le script qui rend visibles les blocs « fade-in ».
--->
+<!-- EXCEL PYTHON -->
 
-<!-- Sécurité : affiche le contenu même si le script d'animation est absent -->
-<style>
-  .fade-in { opacity: 1 !important; transform: none !important; visibility: visible !important; }
-</style>
+<section class="section" id="excel-python">
+
+  <div class="section-label">// 11 · Mise en pratique</div>
+
+  <h2 class="section-title">
+    Calculer les statistiques descriptives<br>
+    <em>avec Excel, Power BI et Python</em>
+  </h2>
+
+  <h3>Les statistiques descriptives RH avec Excel</h3>
+
+  <p>
+    Saisissez les dix rémunérations fictives
+    en euros dans les cellules A2 à A11.
+  </p>
+
+  <div class="sd-table-wrap" tabindex="0" role="region"
+       aria-label="Fonctions statistiques Excel en français">
+
+    <table class="sd-table">
+
+      <thead>
+        <tr>
+          <th scope="col">Statistique</th>
+          <th scope="col">Fonction Excel</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td>Moyenne</td>
+          <td>=MOYENNE(A2:A11)</td>
+        </tr>
+
+        <tr>
+          <td>Médiane</td>
+          <td>=MEDIANE(A2:A11)</td>
+        </tr>
+
+        <tr>
+          <td>Mode</td>
+          <td>=MODE.SIMPLE(A2:A11)</td>
+        </tr>
+
+        <tr>
+          <td>Variance de population</td>
+          <td>=VAR.P.N(A2:A11)</td>
+        </tr>
+
+        <tr>
+          <td>Écart-type de population</td>
+          <td>=ECARTYPE.PEARSON(A2:A11)</td>
+        </tr>
+
+        <tr>
+          <td>Écart-type corrigé d'échantillon</td>
+          <td>=ECARTYPE.STANDARD(A2:A11)</td>
+        </tr>
+
+        <tr>
+          <td>Premier quartile</td>
+          <td>=QUARTILE.INCLURE(A2:A11;1)</td>
+        </tr>
+
+        <tr>
+          <td>Troisième quartile</td>
+          <td>=QUARTILE.INCLURE(A2:A11;3)</td>
+        </tr>
+
+        <tr>
+          <td>90e percentile</td>
+          <td>=CENTILE.INCLURE(A2:A11;0,9)</td>
+        </tr>
+
+        <tr>
+          <td>Étendue</td>
+          <td>=MAX(A2:A11)-MIN(A2:A11)</td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <p>
+    Les noms de fonctions et les séparateurs
+    peuvent varier selon la langue et la version
+    d'Excel utilisée.
+  </p>
+
+  <p>
+    Power Query permet de préparer les données
+    avant les calculs : consolidation des exports,
+    normalisation des formats et contrôle
+    des valeurs manquantes.
+  </p>
+
+  <a class="sd-link" href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-excel-powerquery.html">
+    Construire un tableau de bord RH avec Excel et Power Query →
+  </a>
+
+  <h3 style="margin-top:2rem;">
+    Les statistiques descriptives RH avec Python
+  </h3>
+
+  <p>
+    Python permet de documenter et reproduire
+    les calculs statistiques à partir
+    de données structurées.
+  </p>
+
+  <p>
+    L'exemple suivant utilise NumPy et Pandas.
+    Il ne nécessite aucune donnée personnelle réelle.
+  </p>
+
+  <pre class="sd-code"><code>import numpy as np
+import pandas as pd
+
+# Rémunérations fictives en euros
+salaires = pd.Series(
+    [28000, 30000, 30000, 32000, 34000,
+     36000, 38000, 40000, 42000, 50000],
+    dtype=float
+)
+
+# Mesures de position
+moyenne = salaires.mean()
+mediane = salaires.median()
+modes = salaires.mode().tolist()
+
+# Dispersion de population
+variance = salaires.var(ddof=0)
+ecart_type = salaires.std(ddof=0)
+
+# Coefficient de variation
+cv = (
+    ecart_type / moyenne * 100
+    if moyenne > 0 else np.nan
+)
+
+# Quantiles avec interpolation linéaire
+q1 = salaires.quantile(
+    0.25, interpolation="linear"
+)
+q3 = salaires.quantile(
+    0.75, interpolation="linear"
+)
+p90 = salaires.quantile(
+    0.90, interpolation="linear"
+)
+
+iqr = q3 - q1
+
+# Bornes exploratoires de Tukey
+borne_basse = q1 - 1.5 * iqr
+borne_haute = q3 + 1.5 * iqr
+
+atypiques = salaires[
+    (salaires &lt; borne_basse)
+    | (salaires > borne_haute)
+]
+
+resultats = {
+    "Moyenne": moyenne,
+    "Médiane": mediane,
+    "Variance": variance,
+    "Écart-type": ecart_type,
+    "Coefficient de variation (%)": cv,
+    "Q1": q1,
+    "Q3": q3,
+    "P90": p90,
+    "IQR": iqr,
+    "Nombre de valeurs atypiques": len(atypiques)
+}
+
+print(pd.Series(resultats).round(2))
+print("Modes :", modes)</code></pre>
+
+  <p>
+    Le paramètre ddof=0 correspond ici
+    au calcul de la variance et de l'écart-type
+    de population. Pandas utilise par défaut
+    ddof=1 pour ces deux fonctions.
+  </p>
+
+  <p>
+    Cette distinction doit être documentée
+    pour garantir la cohérence des résultats
+    entre Excel, Python et les outils
+    de Business Intelligence.
+  </p>
+
+  <a class="sd-link" href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-python.html">
+    Développer un tableau de bord RH avec Python →
+  </a>
+
+  <h3 style="margin-top:2rem;">
+    Les statistiques descriptives RH avec Power BI
+  </h3>
+
+  <p>
+    Power BI permet d'intégrer les statistiques
+    descriptives dans des rapports interactifs
+    et de recalculer les mesures en fonction
+    du contexte de filtrage.
+  </p>
+
+  <pre class="sd-code"><code>Salaire moyen =
+AVERAGE(Salaries[SalaireAnnuel])
+
+Salaire médian =
+MEDIAN(Salaries[SalaireAnnuel])
+
+Écart-type population =
+STDEV.P(Salaries[SalaireAnnuel])
+
+Premier quartile =
+PERCENTILE.INC(
+    Salaries[SalaireAnnuel],
+    0.25
+)
+
+Troisième quartile =
+PERCENTILE.INC(
+    Salaries[SalaireAnnuel],
+    0.75
+)</code></pre>
+
+  <p>
+    Ces mesures supposent une table Salaries
+    contenant une observation de rémunération
+    comparable par salarié dans le périmètre analysé.
+  </p>
+
+  <p>
+    Si la table contient plusieurs lignes par salarié,
+    par exemple une ligne de paie par mois,
+    il faut adapter le modèle et les agrégations
+    avant de calculer les statistiques.
+  </p>
+
+  <p>
+    Les mesures de dispersion nécessitent également
+    de gérer les groupes comportant trop peu
+    d'observations et les valeurs manquantes.
+  </p>
+
+  <a class="sd-link" href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-power-bi.html">
+    Industrialiser les tableaux de bord RH avec Power BI →
+  </a>
+
+</section>
+
+<!-- LIMITES -->
+
+<section class="section" id="limites">
+
+  <div class="section-label">// 12 · Rigueur statistique</div>
+
+  <h2 class="section-title">
+    Les limites des statistiques<br>
+    <em>descriptives appliquées aux RH</em>
+  </h2>
+
+  <div class="services-list">
+
+    <div class="service-item">
+
+      <div class="service-num">12.01</div>
+
+      <div class="service-body">
+
+        <h3>La qualité des données conditionne les résultats</h3>
+
+        <p>
+          Un calcul mathématiquement correct
+          peut produire un résultat trompeur
+          si les données sources sont incomplètes,
+          dupliquées ou non comparables.
+        </p>
+
+        <p>
+          Les valeurs manquantes ne doivent pas
+          être automatiquement remplacées par zéro.
+          Il faut documenter leur traitement
+          et le nombre d'observations utilisées.
+        </p>
+
+        <a class="sd-link" href="https://competencesrh.fr/data-rh/qualite-et-gouvernance-donnees-rh.html">
+          Qualité et gouvernance des données RH →
+        </a>
+
+        <br>
+
+        <a class="sd-link" href="https://competencesrh.fr/ia/nettoyage-donnees-rh.html">
+          Nettoyage des données RH →
+        </a>
+
+      </div>
+
+      <div class="service-accent">◈</div>
+
+    </div>
+
+    <div class="service-item">
+
+      <div class="service-num">12.02</div>
+
+      <div class="service-body">
+
+        <h3>La comparabilité des observations</h3>
+
+        <p>
+          Comparer des rémunérations nécessite
+          de définir le périmètre : rémunération fixe
+          ou totale, période de référence,
+          temps de travail et population concernée.
+        </p>
+
+        <p>
+          Selon la question étudiée, une rémunération
+          annualisée en équivalent temps plein
+          peut être plus pertinente que le montant
+          effectivement versé.
+        </p>
+
+      </div>
+
+      <div class="service-accent">◉</div>
+
+    </div>
+
+    <div class="service-item">
+
+      <div class="service-num">12.03</div>
+
+      <div class="service-body">
+
+        <h3>Les petits effectifs</h3>
+
+        <p>
+          Une statistique calculée sur quelques
+          observations peut être très sensible
+          à un événement individuel.
+        </p>
+
+        <p>
+          Les résultats agrégés peuvent également
+          permettre une réidentification indirecte
+          lorsque les groupes sont trop petits.
+        </p>
+
+        <p>
+          Les règles de diffusion doivent être adaptées
+          à la sensibilité des données et aux risques
+          de réidentification, y compris par recoupement
+          de plusieurs tableaux.
+        </p>
+
+        <a class="sd-link" href="https://competencesrh.fr/conformite/rgpd-donnees-salaries.html">
+          RGPD et protection des données des salariés →
+        </a>
+
+      </div>
+
+      <div class="service-accent">◫</div>
+
+    </div>
+
+    <div class="service-item">
+
+      <div class="service-num">12.04</div>
+
+      <div class="service-body">
+
+        <h3>La description ne démontre pas la causalité</h3>
+
+        <p>
+          Une différence de moyenne entre deux services
+          ne permet pas de conclure que l'appartenance
+          à un service est responsable de cette différence.
+        </p>
+
+        <p>
+          Des variables telles que les métiers,
+          les qualifications, les anciennetés
+          ou les responsabilités peuvent intervenir.
+        </p>
+
+        <a class="sd-link" href="https://competencesrh.fr/analyse-donnees-rh/erreurs-analyse-rh.html">
+          Les erreurs fréquentes dans l'analyse RH →
+        </a>
+
+      </div>
+
+      <div class="service-accent">⬡</div>
+
+    </div>
+
+    <div class="service-item">
+
+      <div class="service-num">12.05</div>
+
+      <div class="service-body">
+
+        <h3>Une différence observée n'est pas nécessairement généralisable</h3>
+
+        <p>
+          Les statistiques descriptives caractérisent
+          les observations disponibles.
+        </p>
+
+        <p>
+          Lorsque l'objectif est de généraliser
+          un résultat à une population plus large,
+          d'estimer une incertitude ou de tester
+          une hypothèse, il faut mobiliser
+          des méthodes inférentielles adaptées.
+        </p>
+
+        <a class="sd-link" href="https://competencesrh.fr/analyse-donnees-rh/analyse-inferentielle-rh.html">
+          Comprendre l'analyse inférentielle RH →
+        </a>
+
+      </div>
+
+      <div class="service-accent">◈</div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- APPLICATIONS -->
+
+<section class="section" id="applications">
+
+  <div class="section-label">// 13 · Applications métier</div>
+
+  <h2 class="section-title">
+    Où appliquer les statistiques<br>
+    <em>descriptives dans la fonction RH ?</em>
+  </h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>Rémunérations</h3>
+      <p>
+        Comparer les distributions salariales,
+        les médianes et les dispersions
+        entre populations comparables.
+      </p>
+      <a class="sd-link" href="https://competencesrh.fr/analyse-donnees-rh/equite-salariale.html">
+        Équité salariale →
+      </a>
+    </div>
+
+    <div class="card">
+      <h3>Effectifs et ancienneté</h3>
+      <p>
+        Caractériser la structure des effectifs,
+        les distributions d'âge et d'ancienneté
+        et les concentrations de compétences.
+      </p>
+      <a class="sd-link" href="https://competencesrh.fr/data-rh/workforce-planning.html">
+        Workforce planning →
+      </a>
+    </div>
+
+    <div class="card">
+      <h3>Absentéisme</h3>
+      <p>
+        Étudier les fréquences d'absence,
+        les durées, les évolutions temporelles
+        et la dispersion entre services.
+      </p>
+      <a class="sd-link" href="https://competencesrh.fr/analyse-donnees-rh/analyse-descriptive-rh.html#cas-pratique">
+        Exemple d'analyse de l'absentéisme →
+      </a>
+    </div>
+
+    <div class="card">
+      <h3>Masse salariale</h3>
+      <p>
+        Étudier les distributions de rémunération
+        et les évolutions de composition
+        des effectifs.
+      </p>
+      <a class="sd-link" href="https://competencesrh.fr/analyse-donnees-rh/pilotage-masse-salariale.html">
+        Pilotage de la masse salariale →
+      </a>
+    </div>
+
+    <div class="card">
+      <h3>Recrutement</h3>
+      <p>
+        Caractériser les délais de recrutement
+        avec la médiane, les quartiles
+        et les fréquences par métier.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Formation</h3>
+      <p>
+        Mesurer les heures de formation,
+        les taux de participation
+        et leur répartition entre populations.
+      </p>
+    </div>
+
+  </div>
+
+  <p style="margin-top:2rem;">
+    Ces applications s'inscrivent dans une démarche
+    plus large de <a class="sd-link" href="https://competencesrh.fr/data-rh.html">data RH</a>
+    et de <a class="sd-link" href="https://competencesrh.fr/data-rh/people-analytics.html">people analytics</a>,
+    visant à exploiter les données sociales
+    pour éclairer les décisions de gestion.
+  </p>
+
+</section>
+
+<!-- AUTRES METHODES -->
+
+<section class="section" id="approfondir">
+
+  <div class="section-label">// 14 · Approfondissement</div>
+
+  <h2 class="section-title">
+    Des statistiques descriptives<br>
+    <em>aux analyses RH avancées</em>
+  </h2>
+
+  <div class="cards">
+
+    <div class="card">
+
+      <h3>
+        <a href="https://competencesrh.fr/analyse-donnees-rh/analyse-descriptive-rh.html">
+          Analyse descriptive RH
+        </a>
+      </h3>
+
+      <p>
+        Mobiliser les statistiques pour caractériser
+        une situation et répondre à une question
+        opérationnelle.
+      </p>
+
+    </div>
+
+    <div class="card">
+
+      <h3>
+        <a href="https://competencesrh.fr/analyse-donnees-rh/analyse-diagnostique-rh.html">
+          Analyse diagnostique RH
+        </a>
+      </h3>
+
+      <p>
+        Explorer les facteurs susceptibles
+        d'expliquer les différences observées.
+      </p>
+
+    </div>
+
+    <div class="card">
+
+      <h3>
+        <a href="https://competencesrh.fr/analyse-donnees-rh/analyse-inferentielle-rh.html">
+          Analyse inférentielle RH
+        </a>
+      </h3>
+
+      <p>
+        Estimer l'incertitude et tester
+        des hypothèses sous des conditions
+        statistiques explicites.
+      </p>
+
+    </div>
+
+    <div class="card">
+
+      <h3>
+        <a href="https://competencesrh.fr/analyse-donnees-rh/analyse-predictive-rh.html">
+          Analyse prédictive RH
+        </a>
+      </h3>
+
+      <p>
+        Construire et évaluer des modèles
+        permettant d'estimer des situations
+        futures ou inconnues.
+      </p>
+
+    </div>
+
+  </div>
+
+  <p style="margin-top:2rem;">
+    Retrouvez l'ensemble de ces méthodes dans
+    notre guide de
+    l'<a class="sd-link" href="https://competencesrh.fr/analyse-donnees-rh.html">analyse des données RH</a>.
+  </p>
+
+</section>
+
+<!-- ACCOMPAGNEMENT -->
+
+<section class="section" id="accompagnement">
+
+  <div class="section-label">// 15 · Expertise et accompagnement</div>
+
+  <h2 class="section-title">
+    Des calculs statistiques fiables<br>
+    <em>pour éclairer vos décisions RH</em>
+  </h2>
+
+  <p>
+    Vos tableaux de bord présentent des moyennes
+    sans information sur leur dispersion ?
+    Les résultats diffèrent selon les outils utilisés ?
+    Vos données ne permettent pas de comparer
+    correctement les populations ?
+  </p>
+
+  <p>
+    CompétencesRH accompagne les PME et ETI
+    dans la structuration de leurs données,
+    la définition de leurs conventions de calcul
+    et la construction de traitements
+    statistiques reproductibles.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>Fiabiliser les données</h3>
+      <p>
+        Contrôler les sources, les périmètres,
+        les doublons et les valeurs manquantes.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Documenter les calculs</h3>
+      <p>
+        Définir les formules, les dénominateurs,
+        les méthodes statistiques et les règles
+        d'interprétation.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Industrialiser les traitements</h3>
+      <p>
+        Construire des analyses reproductibles
+        avec Excel, Power BI, Python ou SQL,
+        selon les besoins et compétences internes.
+      </p>
+    </div>
+
+  </div>
+
+  <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem;">
+
+    <a href="https://competencesrh.fr/contact.html" class="btn-primary">
+      Échanger sur vos données RH →
+    </a>
+
+    <a href="https://competencesrh.fr/services.html" class="btn-ghost">
+      Découvrir les prestations
+    </a>
+
+    <a href="https://competencesrh.fr/methodologie.html" class="btn-ghost">
+      Notre méthodologie
+    </a>
+
+    <a href="https://competencesrh.fr/realisations.html" class="btn-ghost">
+      Consulter les réalisations
+    </a>
+
+  </div>
+
+</section>
+
+<!-- FAQ -->
+
+<section class="section sd-faq" id="faq">
+
+  <div class="section-label">// 16 · FAQ</div>
+
+  <h2 class="section-title">
+    Questions fréquentes sur les<br>
+    <em>statistiques descriptives RH</em>
+  </h2>
+
+  <details>
+
+    <summary>
+      Qu'est-ce que les statistiques descriptives RH ?
+    </summary>
+
+    <p>
+      Elles regroupent les méthodes statistiques
+      permettant de résumer et caractériser
+      les données relatives aux ressources humaines,
+      notamment les mesures de position,
+      de dispersion et de fréquence.
+    </p>
+
+  </details>
+
+  <details>
+
+    <summary>
+      Quelle différence entre statistiques descriptives
+      et analyse descriptive RH ?
+    </summary>
+
+    <p>
+      Les statistiques descriptives fournissent
+      les méthodes de calcul.
+      L'analyse descriptive mobilise ces méthodes
+      pour caractériser une situation RH
+      et répondre à une question de gestion.
+    </p>
+
+  </details>
+
+  <details>
+
+    <summary>
+      Pourquoi utiliser la médiane des salaires ?
+    </summary>
+
+    <p>
+      La médiane est généralement moins sensible
+      aux valeurs extrêmes que la moyenne.
+      Elle permet de caractériser la position centrale
+      d'une distribution salariale, sans pour autant
+      renseigner sur toute sa dispersion.
+    </p>
+
+  </details>
+
+  <details>
+
+    <summary>
+      Quelle différence entre variance et écart-type ?
+    </summary>
+
+    <p>
+      La variance repose sur les carrés des écarts
+      à la moyenne. L'écart-type est sa racine carrée.
+      Il s'exprime dans la même unité
+      que les observations initiales.
+    </p>
+
+  </details>
+
+  <details>
+
+    <summary>
+      Comment interpréter un écart-type élevé en RH ?
+    </summary>
+
+    <p>
+      Un écart-type élevé traduit une dispersion
+      importante des observations autour
+      de leur moyenne. Son interprétation dépend
+      de l'unité, de l'échelle de mesure
+      et du contexte métier.
+    </p>
+
+  </details>
+
+  <details>
+
+    <summary>
+      À quoi servent les quartiles et percentiles ?
+    </summary>
+
+    <p>
+      Ils permettent de caractériser la position
+      des observations dans une distribution ordonnée
+      et d'étudier sa structure.
+      Les résultats dépendent de la convention
+      de calcul retenue.
+    </p>
+
+  </details>
+
+  <details>
+
+    <summary>
+      Faut-il supprimer les valeurs atypiques ?
+    </summary>
+
+    <p>
+      Non. Une valeur atypique doit d'abord
+      être examinée. Elle peut correspondre
+      à une erreur de données ou à une situation
+      réelle et légitime.
+      Toute exclusion doit être justifiée
+      et documentée.
+    </p>
+
+  </details>
+
+  <details>
+
+    <summary>
+      Quels logiciels utiliser pour les statistiques RH ?
+    </summary>
+
+    <p>
+      Excel, Power BI et Python permettent
+      de réaliser les principaux calculs statistiques.
+      Le choix dépend du volume de données,
+      de la complexité des traitements
+      et des besoins de diffusion.
+    </p>
+
+  </details>
+
+  <details>
+
+    <summary>
+      Les statistiques descriptives permettent-elles
+      de faire des prédictions ?
+    </summary>
+
+    <p>
+      Elles décrivent les observations disponibles.
+      Elles peuvent contribuer à la préparation
+      d'une analyse prédictive, mais ne permettent
+      pas à elles seules de valider des prévisions.
+    </p>
+
+  </details>
+
+  <details>
+
+    <summary>
+      Quelle différence entre statistiques descriptives
+      et inférentielles ?
+    </summary>
+
+    <p>
+      Les statistiques descriptives caractérisent
+      les données observées.
+      Les statistiques inférentielles permettent,
+      sous certaines hypothèses, d'estimer
+      des caractéristiques d'une population
+      ou de tester des hypothèses.
+    </p>
+
+  </details>
+
+</section>
+
+<div class="cta-band">
+
+  <div class="cta-band-inner">
+
+    <div class="cta-band-text">
+      Comprendre les distributions avant d'interpréter les résultats.<br>
+      <em>La rigueur statistique au service des ressources humaines.</em>
+    </div>
+
+    <a href="https://competencesrh.fr/contact.html" class="btn-primary">
+      Parlons de votre projet →
+    </a>
+
+  </div>
+
+</div>
+
+</main>
+
+<footer class="footer">
+
+  <div class="footer-left">
+
+    <a class="nav-logo" href="https://competencesrh.fr/">
+      DATA<span>RH</span>
+    </a>
+
+    <p>L'intelligence RH par la donnée.</p>
+
+  </div>
+
+  <div class="footer-links">
+    <a href="https://competencesrh.fr/">Accueil</a>
+    <a href="https://competencesrh.fr/services.html">Services</a>
+    <a href="https://competencesrh.fr/lexique.html">Lexique IA</a>
+    <a href="https://competencesrh.fr/contact.html">Contact</a>
+  </div>
+
+  <div class="footer-copy">
+    © 2026 CompétencesRH. Tous droits réservés.
+  </div>
+
+</footer>
+
 <script>
-  // rend visibles les blocs animés, quel que soit le nom de classe attendu par style.css
-  document.querySelectorAll('.fade-in').forEach(function (el) {
-    el.classList.add('visible', 'is-visible', 'in-view', 'show', 'active', 'appear');
+(function () {
+  "use strict";
+
+  const slider = document.getElementById("sd-salary");
+  const reset = document.getElementById("sd-reset");
+
+  if (!slider || !reset) return;
+
+  const fixedValues = [
+    28, 30, 30, 32, 34, 36, 38, 40, 42
+  ];
+
+  const euroFormat = new Intl.NumberFormat("fr-FR", {
+    style: "currency",
+    currency: "EUR",
+    maximumFractionDigits: 0
   });
+
+  const decimalFormat = new Intl.NumberFormat("fr-FR", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+
+  function formatEuro(valueInThousands) {
+    return euroFormat.format(valueInThousands * 1000);
+  }
+
+  function mean(values) {
+    return values.reduce((sum, value) => sum + value, 0)
+      / values.length;
+  }
+
+  function quantile(values, probability) {
+
+    const sorted = [...values].sort((a, b) => a - b);
+
+    const position = (sorted.length - 1) * probability;
+
+    const lower = Math.floor(position);
+    const upper = Math.ceil(position);
+    const fraction = position - lower;
+
+    return sorted[lower] +
+      fraction * (sorted[upper] - sorted[lower]);
+  }
+
+  function calculate(values) {
+
+    const average = mean(values);
+
+    const variance = mean(
+      values.map(value => Math.pow(value - average, 2))
+    );
+
+    const standardDeviation = Math.sqrt(variance);
+
+    const median = quantile(values, 0.5);
+
+    const q1 = quantile(values, 0.25);
+    const q3 = quantile(values, 0.75);
+
+    const iqr = q3 - q1;
+
+    const lowerFence = q1 - 1.5 * iqr;
+    const upperFence = q3 + 1.5 * iqr;
+
+    const outliers = values.filter(
+      value => value < lowerFence || value > upperFence
+    );
+
+    return {
+      average,
+      variance,
+      standardDeviation,
+      median,
+      q1,
+      q3,
+      iqr,
+      lowerFence,
+      upperFence,
+      cv: average > 0
+        ? standardDeviation / average * 100
+        : null,
+      outliers
+    };
+  }
+
+  function chartY(value) {
+    return 250 - value / 150 * 220;
+  }
+
+  function updateChart(values, stats) {
+
+    const bars = document.querySelectorAll(
+      "#sd-bars rect"
+    );
+
+    bars.forEach((bar, index) => {
+
+      const value = values[index];
+      const y = chartY(value);
+
+      bar.setAttribute("y", y);
+      bar.setAttribute("height", 250 - y);
+
+    });
+
+    const meanLine =
+      document.getElementById("sd-mean-line");
+
+    const medianLine =
+      document.getElementById("sd-median-line");
+
+    meanLine.setAttribute("y1", chartY(stats.average));
+    meanLine.setAttribute("y2", chartY(stats.average));
+
+    medianLine.setAttribute("y1", chartY(stats.median));
+    medianLine.setAttribute("y2", chartY(stats.median));
+
+    document.getElementById("sd-chart").setAttribute(
+      "aria-label",
+      "Dix rémunérations fictives : " +
+      values.map(value => formatEuro(value)).join(", ") +
+      ". Moyenne : " + formatEuro(stats.average) +
+      ". Médiane : " + formatEuro(stats.median) + "."
+    );
+  }
+
+  function update() {
+
+    const lastValue = Number(slider.value);
+
+    if (!Number.isFinite(lastValue)) return;
+
+    const values = [...fixedValues, lastValue];
+
+    const stats = calculate(values);
+
+    document.getElementById("sd-salary-value").textContent =
+      formatEuro(lastValue);
+
+    document.getElementById("sd-mean").textContent =
+      formatEuro(stats.average);
+
+    document.getElementById("sd-median").textContent =
+      formatEuro(stats.median);
+
+    document.getElementById("sd-std").textContent =
+      formatEuro(stats.standardDeviation);
+
+    document.getElementById("sd-cv").textContent =
+      stats.cv === null
+        ? "Non défini"
+        : decimalFormat.format(stats.cv) + " %";
+
+    document.getElementById("sd-iqr").textContent =
+      formatEuro(stats.iqr);
+
+    document.getElementById("sd-outliers").textContent =
+      String(stats.outliers.length);
+
+    const difference = stats.average - stats.median;
+
+    let comment =
+      "La moyenne dépasse la médiane de " +
+      formatEuro(difference) +
+      ". La médiane et l'écart interquartile " +
+      "restent stables dans cette simulation. ";
+
+    if (stats.outliers.length > 0) {
+
+      comment +=
+        "La rémunération modifiée dépasse la borne " +
+        "haute de " + formatEuro(stats.upperFence) +
+        ". Elle est signalée comme potentiellement " +
+        "atypique, sans que cela démontre une erreur.";
+
+    } else {
+
+      comment +=
+        "Aucune observation ne dépasse les bornes " +
+        "exploratoires de Tukey.";
+
+    }
+
+    document.getElementById("sd-comment").textContent =
+      comment;
+
+    updateChart(values, stats);
+  }
+
+  slider.addEventListener("input", update);
+
+  reset.addEventListener("click", function () {
+    slider.value = "50";
+    update();
+  });
+
+  update();
+
+})();
 </script>
 
 </body>
