@@ -1,335 +1,1435 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Les indicateurs RH ne pilotent pas à eux seuls. Découvrez pourquoi la qualité des données, les règles de gestion et l’analyse RH font la différence pour votre PME."/>
-  <title>Indicateurs RH et KPI RH : lesquels suivre et ce qu'ils révèlent</title>
-  <link rel="stylesheet" href="https://competencesrh.fr/style.css"/>
-  <link rel="canonical" href="https://competencesrh.fr/analyse-donnees-rh/indicateurs-rh.html" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
 
-<script type="application/ld+json">
-[
+  <title>Indicateurs RH et KPI RH : 20 exemples et formules de calcul</title>
+
+  <meta name="description" content="Découvrez 20 indicateurs RH, leurs formules de calcul, les KPI prioritaires en PME et les méthodes pour interpréter vos données sociales."/>
+
+  <link rel="canonical" href="https://competencesrh.fr/analyse-donnees-rh/indicateurs-rh.html"/>
+  <link rel="stylesheet" href="../style.css"/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+
+  <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "@id": "https://competencesrh.fr/#expert",
-    "name": "DataRH",
-    "jobTitle": "Consultant People Analytics & Data RH",
-    "url": "https://competencesrh.fr",
-    "image": "https://competencesrh.fr/assets/logo.png",
-    "sameAs": ["https://x.com/competencerh2"],
-    "knowsAbout": [
-      "People Analytics",
-      "Data RH",
-      "Analyse de données RH",
-      "Tableaux de bord RH",
-      "Turnover",
-      "Absentéisme",
-      "Power BI",
-      "Python",
-      "Machine Learning RH"
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://competencesrh.fr/analyse-donnees-rh/indicateurs-rh.html#article",
+        "headline": "Indicateurs RH : 20 KPI pour mesurer et piloter vos ressources humaines",
+        "description": "Guide pratique des indicateurs RH, de leurs formules de calcul et de leur interprétation dans le pilotage social des PME.",
+        "inLanguage": "fr",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://competencesrh.fr/analyse-donnees-rh/indicateurs-rh.html"
+        },
+        "author": {
+          "@type": "Organization",
+          "@id": "https://competencesrh.fr/#organisation",
+          "name": "CompétencesRH",
+          "url": "https://competencesrh.fr/"
+        },
+        "publisher": {
+          "@id": "https://competencesrh.fr/#organisation"
+        },
+        "about": [
+          {"@type": "Thing", "name": "Indicateurs RH"},
+          {"@type": "Thing", "name": "KPI RH"},
+          {"@type": "Thing", "name": "Pilotage RH"},
+          {"@type": "Thing", "name": "People Analytics"}
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Accueil",
+            "item": "https://competencesrh.fr/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Analyse des données RH",
+            "item": "https://competencesrh.fr/analyse-donnees-rh.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Indicateurs RH",
+            "item": "https://competencesrh.fr/analyse-donnees-rh/indicateurs-rh.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Quels sont les principaux indicateurs RH ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Les principaux indicateurs RH concernent les effectifs, le turnover, l'absentéisme, la masse salariale, le recrutement, la formation et la mobilité interne. Leur sélection dépend des objectifs et des enjeux de l'entreprise."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quelle différence entre un indicateur RH et un KPI RH ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Un indicateur RH mesure une situation ou une évolution. Un KPI RH est un indicateur clé associé à un objectif prioritaire, suivi pour évaluer les résultats et orienter les décisions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quels KPI RH suivre dans une PME ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Une PME peut commencer par suivre ses effectifs, ses équivalents temps plein, son turnover, son absentéisme, sa masse salariale et ses délais de recrutement. Ces indicateurs doivent être adaptés à ses priorités."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Comment automatiser le calcul des indicateurs RH ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "L'automatisation repose sur la consolidation des données de paie, du SIRH et des autres sources RH, la formalisation des règles de calcul et l'utilisation d'outils comme Excel Power Query, Power BI ou Python."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Comment savoir si un indicateur RH est bon ou mauvais ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Un indicateur RH doit être interprété en fonction de son historique, du secteur d'activité, de la population concernée et des objectifs de l'entreprise. Il n'existe pas de seuil universel pertinent pour tous les indicateurs et toutes les organisations."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Combien d'indicateurs RH faut-il suivre ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pour un premier tableau de bord de direction, cinq à huit indicateurs prioritaires peuvent constituer un point de départ. Le nombre doit ensuite évoluer selon les décisions à prendre et les besoins des utilisateurs."
+            }
+          }
+        ]
+      }
     ]
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "DataRH — Analyse de données RH",
-    "url": "https://competencesrh.fr/analyse-donnees-rh/indicateurs-rh.html",
-    "image": "https://competencesrh.fr/assets/logo.png",
-    "description": "Conseil et accompagnement en analyse de données RH pour PME. Déploiement de tableaux de bord RH, pilotage du turnover, de l'absentéisme et audits de performance sociale.",
-    "provider": {
-      "@type": "Person",
-      "@id": "https://competencesrh.fr/#expert"
-    },
-    "areaServed": {
-      "@type": "Country",
-      "name": "France"
-    },
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "Services Data RH",
-      "itemListElement": [
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Audit et nettoyage de données RH"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Construction de tableaux de bord RH (Power BI, Excel, Python)"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Analyse prédictive du turnover et de l'absentéisme"
-          }
-        }
-      ]
-    },
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": "https://competencesrh.fr/analyse-donnees-rh/indicateurs-rh.html"
-    }
   }
-]
-</script>
-  
+  </script>
+
+  <style>
+    .kpi-table-wrap {
+      overflow-x: auto;
+      margin: 2rem 0;
+    }
+
+    .kpi-table {
+      width: 100%;
+      min-width: 720px;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: .85rem;
+      line-height: 1.7;
+    }
+
+    .kpi-table th,
+    .kpi-table td {
+      padding: 1rem;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid rgba(128,128,128,.25);
+    }
+
+    .kpi-table th {
+      color: var(--text-color);
+      background: rgba(128,128,128,.08);
+    }
+
+    .kpi-table td {
+      color: var(--text-muted);
+    }
+
+    .kpi-table td:first-child {
+      font-weight: 700;
+      color: var(--text-color);
+    }
+
+    .kpi-note {
+      margin: 2rem 0;
+      padding: 1.5rem;
+      border-left: 3px solid currentColor;
+      background: rgba(128,128,128,.05);
+      font-family: var(--font-mono);
+      font-size: .85rem;
+      line-height: 1.8;
+    }
+
+    .kpi-summary {
+      font-family: var(--font-mono);
+      font-size: .9rem;
+      line-height: 1.9;
+      color: var(--text-muted);
+      max-width: 850px;
+      margin-bottom: 2rem;
+    }
+
+    .kpi-toc {
+      font-family: var(--font-mono);
+      font-size: .85rem;
+      line-height: 2;
+    }
+
+    .kpi-toc a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .kpi-example {
+      font-family: var(--font-mono);
+      font-size: .85rem;
+      line-height: 1.8;
+      padding: 1.5rem;
+      border: 1px solid rgba(128,128,128,.25);
+      margin: 1rem 0;
+    }
+  </style>
 </head>
+
 <body>
 
 <nav class="nav">
-  <a class="nav-logo" href="https://competencesrh.fr">DATA<span>RH</span></a>
+  <a class="nav-logo" href="https://competencesrh.fr/">DATA<span>RH</span></a>
+
   <ul class="nav-links">
-    <li><a href="https://competencesrh.fr/">Accueil</a></li>
-    <li><a href="https://competencesrh.fr/services.html">Consultant data RH</a></li>
-    <li><a href="https://competencesrh.fr/conseil-implementation-ia-rh.html">Conseil IA RH</a></li>
-    <li><a href="https://competencesrh.fr/data-rh.html" class="active" aria-current="page">Data RH</a></li>
-    <li><a href="https://competencesrh.fr/automatisation.html">Automatisation</a></li>
-    <li><a href="https://competencesrh.fr/ia-rh.html">IA RH</a></li>
-    <li><a href="https://competencesrh.fr/realisations.html">Réalisations</a></li>
-    <li><a href="https://competencesrh.fr/blog.html">Blog</a></li>
+    <li><a href="/">Accueil</a></li>
+    <li><a href="/services.html">Consultant data RH</a></li>
+    <li><a href="/conseil-implementation-ia-rh.html">Conseil IA RH</a></li>
+    <li><a href="/data-rh.html" class="active">Data RH</a></li>
+    <li><a href="/automatisation.html">Automatisation</a></li>
+    <li><a href="/ia-rh.html">IA RH</a></li>
+    <li><a href="/realisations.html">Réalisations</a></li>
+    <li><a href="/blog.html">Blog</a></li>
   </ul>
-  <a href="https://competencesrh.fr/contact.html" class="nav-cta">Réserver un appel →</a>
+
+  <a href="/contact.html" class="nav-cta">Réserver un appel →</a>
 </nav>
 
+<!-- Fil d'Ariane -->
+
+<nav aria-label="Fil d'Ariane"
+     style="max-width:var(--max-w);margin:0 auto;padding:1rem 2.5rem;font-family:var(--font-mono);font-size:.75rem;color:var(--text-muted);">
+
+  <a href="/" style="color:inherit;">Accueil</a>
+  <span> › </span>
+
+  <a href="/analyse-donnees-rh.html" style="color:inherit;">Analyse des données RH</a>
+  <span> › </span>
+
+  <span aria-current="page">Indicateurs RH</span>
+</nav>
+
+<!-- Introduction -->
+
 <header class="page-hero fade-in">
-  <div class="section-label">// Pilotage et Indicateurs RH</div>
-  <div class="section-label"><span class="dot"></span> Décryptage · Vision Dirigeant</div>
+
+  <div class="section-label">// Pilotage et indicateurs RH</div>
+
+  <div class="section-label">
+    <span class="dot"></span>
+    Guide pratique · DRH et dirigeants de PME
+  </div>
+
   <h1 class="page-title">
-    Les indicateurs RH ne pilotent pas.<br>
-    Ils <em>révèlent</em>.
+    Indicateurs RH :<br>
+    20 KPI pour mesurer et<br>
+    <em>piloter vos ressources humaines</em>
   </h1>
+
   <p class="page-sub">
-    Il existe dans beaucoup d’organisations une croyance tenace : si les données sont là, le pilotage suit. Les <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-rh.html" class="link-white-underline">tableaux de bord RH</a> sont construits, alimentés, diffusés en comité de direction. Les SIRH se sont sophistiqués. Les exports sont automatisés. Les KPI RH sont disponibles en quelques clics. Et pourtant, les mêmes questions reviennent d’une réunion à l’autre. Ce n’est pas un problème d’outils. C’est un problème de lecture.
+    Quels indicateurs RH suivre pour mesurer la performance sociale
+    de votre entreprise ? Comment calculer le turnover, l'absentéisme,
+    les effectifs ou la masse salariale ? Et surtout, comment transformer
+    ces chiffres en décisions opérationnelles ?
   </p>
+
+  <p class="page-sub">
+    Ce guide présente 20 indicateurs RH, leurs formules de calcul,
+    leurs usages et leurs limites. Il s'inscrit dans une démarche
+    d'<a href="/analyse-donnees-rh.html" class="link-white-underline">analyse des données RH</a>
+    adaptée aux besoins des PME et des directions des ressources humaines.
+  </p>
+
   <div class="hero-stats">
+
+    <div class="stat">
+      <span class="stat-num">20</span>
+      <span class="stat-label">Indicateurs RH<br>et formules de calcul</span>
+    </div>
+
+    <div class="stat-divider"></div>
+
+    <div class="stat">
+      <span class="stat-num">6</span>
+      <span class="stat-label">KPI pour démarrer<br>en PME</span>
+    </div>
+
+    <div class="stat-divider"></div>
+
     <div class="stat">
       <span class="stat-num">01</span>
-      <span class="stat-label">Constater ne suffit plus<br>Il faut interpréter</span>
+      <span class="stat-label">Finalité : éclairer<br>la décision RH</span>
     </div>
-    <div class="stat-divider"></div>
-    <div class="stat">
-      <span class="stat-num">02</span>
-      <span class="stat-label">La donnée est un choix<br>Rarement explicité</span>
-    </div>
-    <div class="stat-divider"></div>
-    <div class="stat">
-      <span class="stat-num">03</span>
-      <span class="stat-label">Le pilotage commence<br>Là où s'arrête le chiffre</span>
-    </div>
+
   </div>
+
+  <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem;">
+    <a href="#liste-indicateurs" class="btn-primary">
+      Voir les 20 indicateurs RH →
+    </a>
+
+    <a href="#kpi-pme" class="btn-ghost">
+      Quels KPI suivre en PME ?
+    </a>
+  </div>
+
 </header>
+
+<!-- Bandeau -->
 
 <div class="marquee-wrap">
   <div class="marquee-track">
-    <span>Absentéisme</span><span class="sep">·</span>
+    <span>Indicateurs RH</span><span class="sep">·</span>
+    <span>KPI RH</span><span class="sep">·</span>
     <span>Turnover</span><span class="sep">·</span>
-    <span>Masse salariale</span><span class="sep">·</span>
-    <span>Tableau de bord RH</span><span class="sep">·</span>
-    <span>Reporting dirigeant</span><span class="sep">·</span>
-    <span>Indicateurs sociaux</span><span class="sep">·</span>
-    <span>SIRH & Data</span><span class="sep">·</span>
-    <span>People Analytics</span><span class="sep">·</span>
-    <span>Décision RH</span><span class="sep">·</span>
-    <span>Pilotage PME</span><span class="sep">·</span>
     <span>Absentéisme</span><span class="sep">·</span>
-    <span>Turnover</span><span class="sep">·</span>
     <span>Masse salariale</span><span class="sep">·</span>
-    <span>Tableau de bord RH</span><span class="sep">·</span>
-    <span>Reporting dirigeant</span><span class="sep">·</span>
-    <span>Indicateurs sociaux</span><span class="sep">·</span>
-    <span>SIRH & Data</span><span class="sep">·</span>
+    <span>Reporting RH</span><span class="sep">·</span>
     <span>People Analytics</span><span class="sep">·</span>
-    <span>Décision RH</span><span class="sep">·</span>
-    <span>Pilotage PME</span><span class="sep">·</span>
+    <span>Pilotage social</span><span class="sep">·</span>
+    <span>Indicateurs RH</span><span class="sep">·</span>
+    <span>KPI RH</span><span class="sep">·</span>
+    <span>Turnover</span><span class="sep">·</span>
+    <span>Absentéisme</span><span class="sep">·</span>
+    <span>Masse salariale</span><span class="sep">·</span>
+    <span>Reporting RH</span><span class="sep">·</span>
+    <span>People Analytics</span><span class="sep">·</span>
+    <span>Pilotage social</span><span class="sep">·</span>
   </div>
 </div>
 
+<!-- Sommaire -->
+
 <section class="section fade-in">
-  <div class="section-label">// 01</div>
-  <h2 class="section-title">Pourquoi un indicateur RH<br><em>n’est pas un diagnostic direct</em></h2>
-  <div class="services-list">
-    <div class="service-item">
-      <div class="service-num">01.01</div>
-      <div class="service-body">
-        <h3>La métrique comme traduction d'un système d'information</h3>
-        <p>Un <a href="https://competencesrh.fr/turnover.html" class="link-white-underline">taux de turnover</a>, un niveau d’<a href="https://competencesrh.fr/blog/absenteeisme-2026-chiffres-enjeux-rh.html" class="link-white-underline">absentéisme</a>, un coût moyen de recrutement : ces métriques ne disent pas ce qu’il faut faire. Elles montrent ce que le système a été capable d’enregistrer. Un indicateur RH ne mesure jamais directement un phénomène humain. Il mesure la traduction de ce phénomène dans un système d’information — avec tout ce que cette traduction implique de choix, d’approximations et de conventions implicites.</p>
-        <p>Prenons le calcul du turnover. Sur le papier, la formule est simple. Dans la réalité, elle ne l’est jamais totalement. Faut-il intégrer les fins de période d’essai ? Exclure les mobilités internes ? Inclure les contrats courts ? Harmoniser les périodes de référence ?</p>
-        <ul class="service-tags">
-          <li>Mesure indirecte</li><li>Conventions implicites</li><li>Système d'information</li>
-        </ul>
-      </div>
-      <div class="service-accent">◈</div>
-    </div>
-    <div class="service-item">
-      <div class="service-num">01.02</div>
-      <div class="service-body">
-        <h3>Le KPI comme reflet d'une mécanique organisationnelle</h3>
-        <p>Deux managers peuvent appliquer les mêmes règles et produire des résultats très différents. Non pas parce que leur réalité diffère, mais parce que la manière de la traduire dans les outils n’est pas stabilisée. L’indicateur n’est pas faux. Il est simplement incapable d’expliquer ce qu’il mesure réellement.</p>
-        <p>Ce constat apparaît systématiquement lors des travaux d’<a href="https://competencesrh.fr/analyse-donnees-rh.html" class="link-white-underline">analyse de données RH</a>. Il est particulièrement visible sur des sujets comme l’absentéisme, la formation ou la performance sociale. Une absence peut être saisie tardivement. Une formation peut être enregistrée différemment selon les équipes. Une évaluation peut refléter des pratiques managériales hétérogènes. Les KPI ne sont pas neutres : ils sont le reflet d’une mécanique organisationnelle.</p>
-      </div>
-      <div class="service-accent">◉</div>
-    </div>
-  </div>
+
+  <div class="section-label">// Sommaire</div>
+
+  <nav aria-label="Sommaire" class="kpi-toc">
+    <ol>
+      <li><a href="#definition">Définition des indicateurs RH et des KPI</a></li>
+      <li><a href="#liste-indicateurs">Les 20 principaux indicateurs RH et leurs formules</a></li>
+      <li><a href="#kpi-pme">Les KPI RH prioritaires en PME</a></li>
+      <li><a href="#exemple">Exemple chiffré de pilotage RH</a></li>
+      <li><a href="#interpretation">Pourquoi un indicateur RH n'est pas un diagnostic</a></li>
+      <li><a href="#qualite">La qualité des données RH</a></li>
+      <li><a href="#moyennes">Ce que les indicateurs globaux masquent</a></li>
+      <li><a href="#automatisation">Automatiser le calcul des KPI RH</a></li>
+      <li><a href="#analytics">Du reporting RH au people analytics</a></li>
+      <li><a href="#faq">Questions fréquentes</a></li>
+    </ol>
+  </nav>
+
 </section>
 
-<div style="max-width: var(--max-w); margin: 0 auto; padding: 0 2.5rem 6rem; position: relative; z-index:1;" class="fade-in">
-  <div class="section-label">// Logique de gestion</div>
-  <h3 style="font-family: var(--font-syne); font-size: 1.8rem; font-weight: 700; margin-bottom: 2rem; color: var(--text-color);">Derrière chaque métrique RH, des choix de gestion implicites</h3>
-  <div class="cards">
-    <div class="card">
-      <div class="card-icon">↗</div>
-      <h3>Suivi du recrutement</h3>
-      <p>Dépend du point de départ retenu (validation du besoin, publication, ouverture) et du point d’arrivée (acceptation, arrivée effective, fin de période d’essai).</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">⟳</div>
-      <h3>Indicateurs de formation</h3>
-      <p>Dépend directement de ce qui est considéré comme une action de formation, de la comptabilisation des heures et de l’exhaustivité des remontées terrain.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">∑</div>
-      <h3>Le chiffre est un choix</h3>
-      <p>Autrement dit, un KPI RH n’est jamais un simple chiffre neutre. C’est un choix politique et organisationnel. Et ce choix est malheureusement très rarement explicité.</p>
-    </div>
-  </div>
-</div>
+<!-- 01 : Définition -->
 
-<section class="section fade-in">
-  <div class="section-label">// 02</div>
-  <h2 class="section-title">La qualité des données RH :<br><em>l'angle mort de votre pilotage social</em></h2>
-  <p style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted); max-width: 600px; line-height: 1.9; margin-bottom: 2.5rem;">
-    Dans de nombreuses organisations, la qualité des données est abordée tardivement. Elle devient un sujet de tension lorsque les écarts apparaissent dans les tableaux de bord RH finaux. On tente alors de corriger artificiellement les chiffres. Mais le problème se situe toujours en amont.
+<section class="section fade-in" id="definition">
+
+  <div class="section-label">// 01 · Définition</div>
+
+  <h2 class="section-title">
+    Qu'est-ce qu'un<br>
+    <em>indicateur RH ?</em>
+  </h2>
+
+  <p class="kpi-summary">
+    Un indicateur RH est une mesure quantitative ou qualitative permettant
+    de suivre une situation, une évolution ou un résultat lié aux ressources
+    humaines. Il peut concerner les effectifs, les rémunérations, les absences,
+    le recrutement, les compétences ou encore les conditions de travail.
   </p>
+
   <div class="compare-grid">
+
     <div class="compare-col">
-      <div class="compare-head">Données fragmentées</div>
-      <div class="compare-item">Les données RH circulent difficilement entre les outils</div>
-      <div class="compare-item">Fragmentation entre le SIRH, la paie et la gestion des temps</div>
-      <div class="compare-item">Les corrections manuelles en urgence ne sont pas tracées</div>
-      <div class="compare-item">Doutes persistants sur la fiabilité de ses propres chiffres</div>
+      <div class="compare-head">Indicateur RH</div>
+      <div class="compare-item">Mesure une situation ou une évolution.</div>
+      <div class="compare-item">Produit une information descriptive.</div>
+      <div class="compare-item">Exemple : nombre de départs sur un trimestre.</div>
+      <div class="compare-item">Peut être utilisé ponctuellement.</div>
     </div>
+
     <div class="compare-col after">
-      <div class="compare-head">Impact sur le pilotage</div>
-      <div class="compare-item">Règles de gestion implicites et pratiques non harmonisées</div>
-      <div class="compare-item">Des indicateurs clés construits sur des bases instables</div>
-      <div class="compare-item">Un dispositif de reporting avancé mais un pilotage fragile</div>
-      <div class="compare-item">Des données insuffisantes pour soutenir une décision stratégique</div>
+      <div class="compare-head">KPI RH</div>
+      <div class="compare-item">Indicateur clé lié à un objectif prioritaire.</div>
+      <div class="compare-item">Permet de suivre les résultats dans le temps.</div>
+      <div class="compare-item">Exemple : réduire les départs précoces.</div>
+      <div class="compare-item">S'inscrit dans un dispositif de pilotage.</div>
     </div>
+
   </div>
+
+  <div class="kpi-note">
+    <strong>À retenir :</strong> tous les KPI RH sont des indicateurs,
+    mais tous les indicateurs RH ne sont pas nécessairement des KPI.
+    Un indicateur devient clé lorsqu'il répond à un enjeu de décision
+    identifié par l'entreprise.
+  </div>
+
 </section>
 
-<section class="section fade-in">
-  <div class="section-label">// 03</div>
-  <h2 class="section-title">Ce que les indicateurs RH globaux<br><em>masquent au quotidien</em></h2>
+<!-- 02 : Liste des indicateurs -->
+
+<section class="section fade-in" id="liste-indicateurs">
+
+  <div class="section-label">// 02 · Formules de calcul</div>
+
+  <h2 class="section-title">
+    Les 20 principaux indicateurs RH<br>
+    <em>à connaître et à mesurer</em>
+  </h2>
+
+  <p class="kpi-summary">
+    Les indicateurs de performance RH peuvent être regroupés en cinq familles :
+    effectifs, fidélisation, absentéisme, rémunération, recrutement et développement
+    des compétences. Les formules suivantes constituent des conventions de calcul
+    à adapter et à documenter selon le périmètre de votre entreprise.
+  </p>
+
+  <h3>Indicateurs d'effectifs et de structure</h3>
+
+  <div class="kpi-table-wrap">
+    <table class="kpi-table">
+      <thead>
+        <tr>
+          <th scope="col">Indicateur</th>
+          <th scope="col">Formule de calcul</th>
+          <th scope="col">Utilité</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>01. Effectif physique</td>
+          <td>Nombre de salariés sous contrat à la date retenue</td>
+          <td>Connaître la taille de l'organisation.</td>
+        </tr>
+        <tr>
+          <td>02. Équivalent temps plein (ETP)</td>
+          <td>Somme des quotités de travail rapportées au temps plein de référence</td>
+          <td>Mesurer la capacité de travail contractuelle.</td>
+        </tr>
+        <tr>
+          <td>03. Évolution des effectifs</td>
+          <td>(Effectif final − effectif initial) ÷ effectif initial × 100</td>
+          <td>Suivre la croissance ou la contraction des équipes.</td>
+        </tr>
+        <tr>
+          <td>04. Ancienneté moyenne</td>
+          <td>Somme des anciennetés ÷ nombre de salariés concernés</td>
+          <td>Observer la structure et la stabilité des équipes.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Indicateurs de turnover et de fidélisation</h3>
+
+  <div class="kpi-table-wrap">
+    <table class="kpi-table">
+      <thead>
+        <tr>
+          <th scope="col">Indicateur</th>
+          <th scope="col">Formule de calcul</th>
+          <th scope="col">Utilité</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>05. Taux de turnover</td>
+          <td>((Entrées + sorties) ÷ 2) ÷ effectif moyen × 100</td>
+          <td>Mesurer la rotation des effectifs.</td>
+        </tr>
+        <tr>
+          <td>06. Taux de départs volontaires</td>
+          <td>Départs volontaires ÷ effectif moyen × 100</td>
+          <td>Suivre les départs à l'initiative des salariés.</td>
+        </tr>
+        <tr>
+          <td>07. Taux de rétention</td>
+          <td>Salariés présents au début et toujours présents à la fin ÷ effectif initial × 100</td>
+          <td>Mesurer la fidélisation d'une population initiale.</td>
+        </tr>
+        <tr>
+          <td>08. Taux de départs précoces</td>
+          <td>Recrues parties avant 12 mois ÷ recrues de la cohorte observable sur 12 mois × 100</td>
+          <td>Évaluer la stabilité des recrutements et de l'intégration.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="kpi-summary">
+    Plusieurs conventions existent pour calculer le turnover.
+    Certaines entreprises utilisent uniquement les sorties rapportées
+    à l'effectif moyen. L'essentiel est de distinguer ces conventions
+    et de conserver une définition stable dans le temps.
+    Retrouvez notre dossier consacré au
+    <a href="/turnover.html" class="link-white-underline">turnover et à l'analyse des départs</a>.
+  </p>
+
+  <h3>Indicateurs d'absentéisme</h3>
+
+  <div class="kpi-table-wrap">
+    <table class="kpi-table">
+      <thead>
+        <tr>
+          <th scope="col">Indicateur</th>
+          <th scope="col">Formule de calcul</th>
+          <th scope="col">Utilité</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>09. Taux d'absentéisme</td>
+          <td>Heures d'absence retenues ÷ heures théoriques de travail × 100</td>
+          <td>Mesurer le poids des absences sur le temps de travail.</td>
+        </tr>
+        <tr>
+          <td>10. Fréquence des absences</td>
+          <td>Nombre d'épisodes d'absence ÷ effectif moyen</td>
+          <td>Observer la répétition des absences.</td>
+        </tr>
+        <tr>
+          <td>11. Durée moyenne des absences</td>
+          <td>Durée totale des absences ÷ nombre d'épisodes correspondants</td>
+          <td>Distinguer les absences courtes des absences prolongées.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Indicateurs de rémunération et de masse salariale</h3>
+
+  <div class="kpi-table-wrap">
+    <table class="kpi-table">
+      <thead>
+        <tr>
+          <th scope="col">Indicateur</th>
+          <th scope="col">Formule de calcul</th>
+          <th scope="col">Utilité</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>12. Masse salariale brute</td>
+          <td>Somme des rémunérations brutes retenues sur la période</td>
+          <td>Suivre les dépenses de rémunération.</td>
+        </tr>
+        <tr>
+          <td>13. Masse salariale rapportée au CA</td>
+          <td>Masse salariale brute ÷ chiffre d'affaires × 100</td>
+          <td>Observer le poids des rémunérations dans l'activité.</td>
+        </tr>
+        <tr>
+          <td>14. Coût du personnel par ETP</td>
+          <td>Coût total du personnel retenu ÷ ETP moyen</td>
+          <td>Suivre le coût des ressources humaines à périmètre comparable.</td>
+        </tr>
+        <tr>
+          <td>15. Écart de rémunération femmes-hommes</td>
+          <td>(Rémunération moyenne hommes − rémunération moyenne femmes) ÷ rémunération moyenne hommes × 100</td>
+          <td>Repérer un écart brut à approfondir par populations comparables.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="kpi-summary">
+    Un écart salarial brut ne démontre pas à lui seul une discrimination.
+    L'analyse doit notamment tenir compte des métiers, des classifications,
+    du temps de travail et des composantes de rémunération.
+    Cette formule illustrative ne remplace pas les méthodes réglementaires.
+    Pour approfondir :
+    <a href="/analyse-donnees-rh/equite-salariale.html" class="link-white-underline">analyse de l'équité salariale</a>
+    et
+    <a href="/analyse-donnees-rh/pilotage-masse-salariale.html" class="link-white-underline">pilotage de la masse salariale</a>.
+  </p>
+
+  <h3>Indicateurs de recrutement et de développement des compétences</h3>
+
+  <div class="kpi-table-wrap">
+    <table class="kpi-table">
+      <thead>
+        <tr>
+          <th scope="col">Indicateur</th>
+          <th scope="col">Formule de calcul</th>
+          <th scope="col">Utilité</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>16. Délai moyen de recrutement</td>
+          <td>Somme des délais entre ouverture du poste et acceptation de l'offre ÷ recrutements finalisés</td>
+          <td>Évaluer la fluidité du processus de recrutement.</td>
+        </tr>
+        <tr>
+          <td>17. Coût moyen de recrutement</td>
+          <td>Coûts internes et externes retenus ÷ nombre de recrutements correspondants</td>
+          <td>Suivre l'efficience du recrutement.</td>
+        </tr>
+        <tr>
+          <td>18. Taux d'accès à la formation</td>
+          <td>Salariés formés au moins une fois ÷ population éligible sur la période × 100</td>
+          <td>Mesurer la couverture des actions de formation.</td>
+        </tr>
+        <tr>
+          <td>19. Heures moyennes de formation</td>
+          <td>Total des heures de formation ÷ effectif moyen de référence</td>
+          <td>Suivre l'intensité de l'investissement en formation.</td>
+        </tr>
+        <tr>
+          <td>20. Taux de mobilité interne</td>
+          <td>Salariés ayant connu une mobilité interne ÷ effectif moyen × 100</td>
+          <td>Observer les possibilités d'évolution dans l'organisation.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="kpi-note">
+    <strong>Point de vigilance :</strong> chaque indicateur doit disposer
+    d'une période de référence, d'un périmètre, d'une source de données
+    et de règles d'inclusion et d'exclusion documentées. Les calculs dont
+    le dénominateur est nul doivent être signalés comme non calculables,
+    et non remplacés automatiquement par zéro.
+  </div>
+
+</section>
+
+<!-- 03 : KPI prioritaires -->
+
+<section class="section fade-in" id="kpi-pme">
+
+  <div class="section-label">// 03 · Pilotage PME</div>
+
+  <h2 class="section-title">
+    Quels indicateurs RH<br>
+    <em>suivre en priorité en PME ?</em>
+  </h2>
+
+  <p class="kpi-summary">
+    Une PME n'a pas nécessairement besoin de suivre plusieurs dizaines
+    d'indicateurs. Pour un premier
+    <a href="/analyse-donnees-rh/tableau-de-bord-rh.html" class="link-white-underline">tableau de bord RH</a>,
+    six KPI peuvent constituer un point de départ, à adapter aux enjeux
+    opérationnels de l'entreprise.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-icon">01</div>
+      <h3>Effectifs</h3>
+      <p>Combien de salariés composent l'organisation et comment les équipes évoluent-elles ?</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">02</div>
+      <h3>Équivalents temps plein</h3>
+      <p>De quelle capacité de travail contractuelle l'entreprise dispose-t-elle ?</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">03</div>
+      <h3>Turnover</h3>
+      <p>Les équipes se renouvellent-elles plus rapidement que prévu ?</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">04</div>
+      <h3>Absentéisme</h3>
+      <p>Quelles évolutions des absences affectent l'organisation du travail ?</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">05</div>
+      <h3>Masse salariale</h3>
+      <p>Comment évoluent les dépenses de rémunération par rapport au budget ?</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">06</div>
+      <h3>Délai de recrutement</h3>
+      <p>L'entreprise parvient-elle à pourvoir ses postes dans les délais nécessaires ?</p>
+    </div>
+
+  </div>
+
+  <div class="kpi-note">
+    Le choix des KPI doit partir des décisions à prendre.
+    Une PME confrontée à des difficultés de recrutement n'a pas les mêmes
+    priorités qu'une entreprise qui prépare une transmission des compétences
+    ou cherche à maîtriser sa masse salariale.
+  </div>
+
+</section>
+
+<!-- 04 : Exemple chiffré -->
+
+<section class="section fade-in" id="exemple">
+
+  <div class="section-label">// 04 · Cas pratique illustratif</div>
+
+  <h2 class="section-title">
+    Exemple de calcul et d'analyse<br>
+    <em>des indicateurs RH d'une PME</em>
+  </h2>
+
+  <p class="kpi-summary">
+    Prenons une PME fictive de 100 salariés qui souhaite comprendre
+    l'évolution de ses effectifs et de son absentéisme sur une année.
+    Les données suivantes sont illustratives.
+  </p>
+
+  <div class="kpi-table-wrap">
+    <table class="kpi-table">
+      <thead>
+        <tr>
+          <th scope="col">Donnée RH</th>
+          <th scope="col">Valeur</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Effectif initial</td><td>100 salariés</td></tr>
+        <tr><td>Effectif final</td><td>100 salariés</td></tr>
+        <tr><td>Effectif moyen observé</td><td>100 salariés</td></tr>
+        <tr><td>Recrutements</td><td>15</td></tr>
+        <tr><td>Départs</td><td>15</td></tr>
+        <tr><td>Heures théoriques de travail</td><td>160 000 heures</td></tr>
+        <tr><td>Heures d'absence retenues</td><td>8 000 heures</td></tr>
+        <tr><td>Masse salariale brute</td><td>3 600 000 €</td></tr>
+        <tr><td>Chiffre d'affaires</td><td>12 000 000 €</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>Turnover : 15 %</h3>
+      <p>((15 + 15) ÷ 2) ÷ 100 × 100</p>
+      <p>L'effectif reste stable, mais cette stabilité masque un renouvellement des équipes.</p>
+    </div>
+
+    <div class="card">
+      <h3>Absentéisme : 5 %</h3>
+      <p>8 000 ÷ 160 000 × 100</p>
+      <p>Le taux doit être comparé à son historique et étudié selon les services et les périodes.</p>
+    </div>
+
+    <div class="card">
+      <h3>Masse salariale / CA : 30 %</h3>
+      <p>3 600 000 ÷ 12 000 000 × 100</p>
+      <p>Ce ratio doit être rapproché du budget, du secteur et de l'évolution de l'activité.</p>
+    </div>
+
+  </div>
+
+  <div class="kpi-note">
+    <strong>Que peut décider le dirigeant ?</strong>
+    À ce stade, les chiffres ne permettent pas de conclure à un problème
+    de management, de rémunération ou de conditions de travail.
+    Ils permettent en revanche d'identifier les sujets à investiguer :
+    les départs précoces, les métiers concernés, la concentration des absences
+    et les évolutions de la masse salariale.
+  </div>
+
+</section>
+
+<!-- 05 : Différenciation éditoriale -->
+
+<section class="section fade-in" id="interpretation">
+
+  <div class="section-label">// 05 · Interprétation</div>
+
+  <h2 class="section-title">
+    Les indicateurs RH ne pilotent pas.<br>
+    <em>Ils révèlent.</em>
+  </h2>
+
+  <p class="kpi-summary">
+    Il existe dans beaucoup d'organisations une croyance tenace :
+    si les données sont là, le pilotage suit. Les tableaux de bord RH
+    sont construits, alimentés et diffusés en comité de direction.
+    Les SIRH se sont sophistiqués. Les exports sont automatisés.
+    Et pourtant, les mêmes questions reviennent d'une réunion à l'autre.
+    Ce n'est pas nécessairement un problème d'outils.
+    C'est souvent un problème de lecture.
+  </p>
+
   <div class="services-list">
-    <div class="service-item">
-      <div class="service-num">03.01</div>
-      <div class="service-body">
-        <h3>Le piège des moyennes et des visions agrégées</h3>
-        <p>Les indicateurs RH donnent une vision agrégée. Ils produisent des moyennes. Et ces moyennes masquent souvent l’essentiel. Deux établissements peuvent afficher le même taux d’absentéisme. Pourtant, leur fonctionnement réel peut être radicalement différent : dans l’un, les absences sont anticipées ; dans l’autre, elles désorganisent totalement les équipes. Le chiffre est identique. La réalité managériale ne l’est pas.</p>
-        <p>Ce phénomène se retrouve sur de nombreux indicateurs de la <a href="https://competencesrh.fr/data-rh.html" class="link-white-underline">data RH</a> : un taux de rétention élevé peut masquer une faible mobilité interne ; un volume de formation important peut ne produire aucun effet sur la performance ; une masse salariale maîtrisée peut traduire un sous-investissement sur certains métiers clés.</p>
-        <ul class="service-tags">
-          <li>Moyennes trompeuses</li><li>Signaux faibles masqués</li><li>Approche systémique</li>
-        </ul>
-      </div>
-      <div class="service-accent">◫</div>
-    </div>
-  </div>
-</section>
 
-<section class="section fade-in">
-  <div class="section-label">// 04</div>
-  <h2 class="section-title">Du reporting RH routinier<br><em>aux démarches de People Analytics</em></h2>
-  <div class="process-steps">
-    <div class="process-step">
-      <span class="step-num">01</span>
-      <h3>Dépasser la routine descriptive</h3>
-      <p>Le reporting RH est souvent une routine : les données sont produites, diffusées, et les écarts commentés, mais rarement analysés en profondeur. C’est ici que la distinction entre l'<a href="https://competencesrh.fr/analyse-donnees-rh/analyse-descriptive-rh.html" class="link-white-underline">analyse descriptive RH</a> et l'<a href="https://competencesrh.fr/analyse-donnees-rh/analyse-diagnostique-rh.html" class="link-white-underline">analyse diagnostique RH</a> devient structurante. Décrire ne suffit pas. Il faut comprendre les causes profondes.</p>
-    </div>
-    <div class="process-arrow">→</div>
-    <div class="process-step">
-      <span class="step-num">02</span>
-      <h3>Construire une modélisation systémique</h3>
-      <p>L'analyse consiste à reconstruire des chaînes causales. C’est le but du People Analytics. On ne regarde plus uniquement un taux de turnover de manière isolée, on applique une véritable <a href="https://competencesrh.fr/modelisation-donnees-rh.html" class="link-white-underline">modélisation des données RH</a> pour le relier à l’ancienneté, au type de management, à la rémunération et aux conditions de travail réelles.</p>
-    </div>
-    <div class="process-arrow">→</div>
-    <div class="process-step">
-      <span class="step-num">03</span>
-      <h3>Anticiper les risques et intégrer l'IA</h3>
-      <p>L’analyse prédictive permet d’anticiper des phénomènes comme le risque de départ. Mais elle ne corrige pas les faiblesses initiales. Un modèle prédictif construit sur des données instables produira des résultats incertains. L'évaluation de l'<a href="https://competencesrh.fr/ia.html" class="link-white-underline">intelligence artificielle</a> en entreprise révèle ici toute la maturité requise en amont.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section fade-in">
-  <div class="section-label">// 05</div>
-  <h2 class="section-title">Pourquoi les organisations<br><em>peinent à stabiliser leurs indicateurs</em></h2>
-  <div class="services-list">
     <div class="service-item">
       <div class="service-num">05.01</div>
+
       <div class="service-body">
-        <h3>Un manque de lisibilité plutôt qu'un manque d'outils</h3>
-        <p>Au fil des missions, les mêmes constats reviennent. Les entreprises ne manquent pas d’indicateurs RH, elles manquent de lisibilité. Les difficultés se situent rarement dans les outils de Business Intelligence eux-mêmes. Elles se trouvent dans la construction des KPI, la qualité des données initiales, l’hétérogénéité des pratiques, l’absence de règles de gestion explicites et la faible exploitation analytique.</p>
-        <p>Repenser les indicateurs RH ne consiste pas à en ajouter. Cela consiste à les questionner. Que mesure réellement cet indicateur ? Quels biais de saisie peuvent l’affecter ? Reflète-t-il le fonctionnement réel ou uniquement sa traduction technique ? Cette démarche transforme la relation aux données : les indicateurs ne sont plus des réponses toutes faites, ils deviennent des questions ouvertes. Et c’est précisément là que commence le pilotage.</p>
+        <h3>Un indicateur RH n'est pas un diagnostic</h3>
+
+        <p>
+          Un taux de turnover, un niveau d'absentéisme ou un coût moyen
+          de recrutement ne disent pas directement ce qu'il faut faire.
+          Ils montrent ce que le système d'information a été capable
+          d'enregistrer selon des conventions définies.
+        </p>
+
+        <p>
+          Un indicateur RH est une représentation d'un phénomène humain.
+          Cette représentation dépend de choix de mesure, de règles
+          de gestion et de la qualité des données disponibles.
+        </p>
+
         <ul class="service-tags">
-          <li>Gouvernance des données</li><li>Qualité amont</li><li>Sens métier</li>
+          <li>Mesure indirecte</li>
+          <li>Conventions de calcul</li>
+          <li>Interprétation</li>
         </ul>
       </div>
+
+      <div class="service-accent">◈</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">05.02</div>
+
+      <div class="service-body">
+        <h3>Derrière chaque KPI RH, des choix de gestion</h3>
+
+        <p>
+          Faut-il intégrer les fins de période d'essai dans le turnover ?
+          Comment traiter les contrats courts, les mobilités internes
+          ou les salariés à temps partiel ?
+        </p>
+
+        <p>
+          Deux entreprises peuvent afficher des indicateurs différents
+          simplement parce qu'elles n'utilisent pas les mêmes règles
+          de calcul. Comparer les résultats sans comparer les définitions
+          peut conduire à des conclusions erronées.
+        </p>
+
+        <ul class="service-tags">
+          <li>Périmètre</li>
+          <li>Règles de gestion</li>
+          <li>Comparabilité</li>
+        </ul>
+      </div>
+
+      <div class="service-accent">◉</div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- 06 : Qualité -->
+
+<section class="section fade-in" id="qualite">
+
+  <div class="section-label">// 06 · Fiabilité</div>
+
+  <h2 class="section-title">
+    La qualité des données RH :<br>
+    <em>l'angle mort du pilotage social</em>
+  </h2>
+
+  <p class="kpi-summary">
+    Dans de nombreuses organisations, la qualité des données est abordée
+    tardivement, lorsque des écarts apparaissent dans les tableaux de bord.
+    On tente alors de corriger les chiffres finaux alors que le problème
+    peut se situer en amont : saisie, définition, consolidation ou traitement.
+  </p>
+
+  <div class="compare-grid">
+
+    <div class="compare-col">
+      <div class="compare-head">Problèmes de données</div>
+      <div class="compare-item">Sources fragmentées entre SIRH, paie et Excel.</div>
+      <div class="compare-item">Dates d'entrée ou de sortie incohérentes.</div>
+      <div class="compare-item">Doublons et données manquantes.</div>
+      <div class="compare-item">Corrections manuelles non documentées.</div>
+      <div class="compare-item">Règles de calcul différentes selon les services.</div>
+    </div>
+
+    <div class="compare-col after">
+      <div class="compare-head">Conséquences sur les KPI</div>
+      <div class="compare-item">Effectifs potentiellement incorrects.</div>
+      <div class="compare-item">Taux de turnover non comparables.</div>
+      <div class="compare-item">Écarts de masse salariale inexpliqués.</div>
+      <div class="compare-item">Reporting difficile à reproduire.</div>
+      <div class="compare-item">Décisions fondées sur des mesures incertaines.</div>
+    </div>
+
+  </div>
+
+  <h3 style="margin-top:2rem;">
+    Construire un référentiel des indicateurs RH
+  </h3>
+
+  <p class="kpi-summary">
+    Pour chaque KPI, un référentiel doit préciser la définition,
+    la formule de calcul, les sources utilisées, la fréquence
+    d'actualisation, le responsable de l'indicateur et les contrôles
+    de qualité à effectuer.
+  </p>
+
+  <p class="kpi-summary">
+    Cette démarche relève directement de la
+    <a href="/data-rh/qualite-et-gouvernance-donnees-rh.html" class="link-white-underline">qualité et de la gouvernance des données RH</a>.
+    Elle constitue un préalable à toute stratégie de
+    <a href="/data-rh.html" class="link-white-underline">data RH en PME</a>.
+  </p>
+
+</section>
+
+<!-- 07 : Moyennes -->
+
+<section class="section fade-in" id="moyennes">
+
+  <div class="section-label">// 07 · Lecture analytique</div>
+
+  <h2 class="section-title">
+    Ce que les indicateurs RH globaux<br>
+    <em>masquent au quotidien</em>
+  </h2>
+
+  <p class="kpi-summary">
+    Les indicateurs RH agrégés produisent une vision synthétique
+    de l'entreprise. Mais cette synthèse peut masquer des situations
+    très différentes selon les métiers, les services ou les populations.
+  </p>
+
+  <div class="kpi-example">
+
+    <strong>Exemple fictif : deux services, un même taux d'absentéisme.</strong>
+
+    <div class="kpi-table-wrap">
+      <table class="kpi-table">
+        <thead>
+          <tr>
+            <th scope="col">Indicateur</th>
+            <th scope="col">Service A</th>
+            <th scope="col">Service B</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Heures théoriques</td>
+            <td>80 000</td>
+            <td>80 000</td>
+          </tr>
+          <tr>
+            <td>Heures d'absence</td>
+            <td>4 000</td>
+            <td>4 000</td>
+          </tr>
+          <tr>
+            <td>Taux d'absentéisme</td>
+            <td>5 %</td>
+            <td>5 %</td>
+          </tr>
+          <tr>
+            <td>Nombre d'épisodes</td>
+            <td>20</td>
+            <td>200</td>
+          </tr>
+          <tr>
+            <td>Durée moyenne par épisode</td>
+            <td>200 heures</td>
+            <td>20 heures</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Le taux global est identique. Pourtant, le premier service
+      connaît moins d'épisodes, mais des absences plus longues.
+      Le second connaît davantage d'épisodes, plus courts.
+      Les conséquences organisationnelles et les pistes d'investigation
+      peuvent donc être différentes.
+    </p>
+
+  </div>
+
+  <p class="kpi-summary">
+    Cette distinction illustre l'intérêt des
+    <a href="/analyse-donnees-rh/statistiques-descriptives-rh.html" class="link-white-underline">statistiques descriptives appliquées aux RH</a> :
+    étudier les distributions, les écarts et les sous-populations
+    plutôt que de s'arrêter à une moyenne générale.
+  </p>
+
+  <p class="kpi-summary">
+    Les segmentations doivent néanmoins respecter la confidentialité
+    des salariés, notamment lorsque les populations étudiées
+    sont de petite taille.
+  </p>
+
+</section>
+
+<!-- 08 : Automatisation -->
+
+<section class="section fade-in" id="automatisation">
+
+  <div class="section-label">// 08 · Outils et automatisation</div>
+
+  <h2 class="section-title">
+    Comment automatiser le calcul<br>
+    <em>des indicateurs RH ?</em>
+  </h2>
+
+  <p class="kpi-summary">
+    La production mensuelle des KPI RH peut être automatisée
+    sans nécessairement changer de SIRH. Le choix de l'outil dépend
+    des sources disponibles, des besoins de partage et de la maturité
+    analytique de l'entreprise.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-icon">01</div>
+      <h3>Excel et Power Query</h3>
+      <p>
+        Consolider les exports de paie et du SIRH,
+        harmoniser les formats et actualiser les indicateurs
+        à partir de traitements reproductibles.
+      </p>
+      <a href="/analyse-donnees-rh/tableau-de-bord-excel-powerquery.html" class="link-white-underline">
+        Construire un tableau de bord RH Excel →
+      </a>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">02</div>
+      <h3>Power BI</h3>
+      <p>
+        Centraliser les mesures, construire des rapports interactifs
+        et organiser le partage des indicateurs selon les droits d'accès.
+      </p>
+      <a href="/analyse-donnees-rh/tableau-de-bord-power-bi.html" class="link-white-underline">
+        Construire un tableau de bord RH Power BI →
+      </a>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">03</div>
+      <h3>Python</h3>
+      <p>
+        Automatiser les traitements complexes, les contrôles
+        de cohérence et les analyses statistiques avancées.
+      </p>
+      <a href="/analyse-donnees-rh/tableau-de-bord-python.html" class="link-white-underline">
+        Construire un tableau de bord RH Python →
+      </a>
+    </div>
+
+  </div>
+
+  <div class="kpi-note">
+    Automatiser un calcul ne garantit pas sa fiabilité.
+    Une règle de gestion incorrecte, automatisée dans un tableau
+    de bord, reproduira systématiquement la même erreur.
+    L'<a href="/automatisation.html" class="link-white-underline">automatisation RH</a>
+    doit donc intégrer des contrôles de qualité et des responsabilités
+    clairement définies.
+  </div>
+
+  <p class="kpi-summary">
+    Le dispositif doit également respecter les principes de minimisation,
+    de limitation des finalités et de maîtrise des accès prévus par le RGPD.
+    Voir notre guide sur le
+    <a href="/conformite/rgpd-donnees-salaries.html" class="link-white-underline">RGPD et les données des salariés</a>.
+  </p>
+
+</section>
+
+<!-- 09 : People Analytics -->
+
+<section class="section fade-in" id="analytics">
+
+  <div class="section-label">// 09 · Maturité analytique</div>
+
+  <h2 class="section-title">
+    Du reporting RH<br>
+    <em>au people analytics</em>
+  </h2>
+
+  <p class="kpi-summary">
+    Un dispositif de pilotage RH ne se limite pas à produire
+    des chiffres. Il doit progressivement permettre de comprendre
+    les phénomènes observés et d'évaluer les décisions envisageables.
+  </p>
+
+  <div class="process-steps">
+
+    <div class="process-step">
+      <span class="step-num">01</span>
+      <h3>Mesurer</h3>
+      <p>
+        L'<a href="/analyse-donnees-rh/analyse-descriptive-rh.html">analyse descriptive RH</a>
+        permet d'organiser les données, de mesurer les évolutions
+        et d'identifier les écarts.
+      </p>
+    </div>
+
+    <div class="process-arrow">→</div>
+
+    <div class="process-step">
+      <span class="step-num">02</span>
+      <h3>Comprendre</h3>
+      <p>
+        L'<a href="/analyse-donnees-rh/analyse-diagnostique-rh.html">analyse diagnostique RH</a>
+        explore les facteurs susceptibles d'expliquer les phénomènes
+        observés, sans confondre association et causalité.
+      </p>
+    </div>
+
+    <div class="process-arrow">→</div>
+
+    <div class="process-step">
+      <span class="step-num">03</span>
+      <h3>Évaluer</h3>
+      <p>
+        L'<a href="/analyse-donnees-rh/analyse-inferentielle-rh.html">analyse inférentielle RH</a>
+        aide à évaluer l'incertitude statistique et la robustesse
+        des différences observées.
+      </p>
+    </div>
+
+    <div class="process-arrow">→</div>
+
+    <div class="process-step">
+      <span class="step-num">04</span>
+      <h3>Anticiper</h3>
+      <p>
+        L'<a href="/analyse-donnees-rh/analyse-predictive-rh.html">analyse prédictive RH</a>
+        peut contribuer à anticiper des évolutions collectives
+        lorsque les données et le contexte le permettent.
+      </p>
+    </div>
+
+  </div>
+
+  <p class="kpi-summary" style="margin-top:2rem;">
+    C'est cette progression qui donne toute sa valeur au
+    <a href="/data-rh/people-analytics.html" class="link-white-underline">people analytics</a>.
+    Il ne s'agit plus seulement de mesurer les ressources humaines,
+    mais d'exploiter les données pour éclairer les décisions,
+    tout en tenant compte des
+    <a href="/data-rh/people-analytics-limites.html" class="link-white-underline">limites du people analytics</a>.
+  </p>
+
+</section>
+
+<!-- 10 : Accompagnement -->
+
+<section class="section fade-in" id="accompagnement">
+
+  <div class="section-label">// Accompagnement</div>
+
+  <h2 class="section-title">
+    Construire des indicateurs RH<br>
+    <em>fiables, utiles et exploitables</em>
+  </h2>
+
+  <p class="kpi-summary">
+    Au fil des missions, les mêmes difficultés reviennent :
+    les entreprises disposent de nombreux indicateurs RH,
+    mais peinent à les rapprocher de leur réalité opérationnelle.
+    Les définitions diffèrent, les sources sont fragmentées
+    et le reporting mobilise un temps important.
+  </p>
+
+  <p class="kpi-summary">
+    Mon accompagnement de consultant data RH consiste à structurer
+    ce dispositif autour des décisions que votre entreprise doit prendre,
+    plutôt qu'à multiplier les graphiques et les indicateurs.
+  </p>
+
+  <div class="services-list">
+
+    <div class="service-item">
+      <div class="service-num">01</div>
+
+      <div class="service-body">
+        <h3>Diagnostic des indicateurs existants</h3>
+        <p>
+          Inventaire des KPI, identification des sources,
+          vérification des règles de calcul et analyse des incohérences.
+        </p>
+      </div>
+
+      <div class="service-accent">◈</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">02</div>
+
+      <div class="service-body">
+        <h3>Construction du référentiel RH</h3>
+        <p>
+          Définition des indicateurs prioritaires,
+          formalisation des conventions de calcul et mise en place
+          des contrôles de qualité.
+        </p>
+      </div>
+
+      <div class="service-accent">◉</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">03</div>
+
+      <div class="service-body">
+        <h3>Tableau de bord et automatisation</h3>
+        <p>
+          Construction d'un outil de pilotage adapté aux besoins
+          de la direction, automatisation des traitements,
+          documentation et transmission aux équipes.
+        </p>
+      </div>
+
       <div class="service-accent">⬡</div>
     </div>
+
   </div>
+
+  <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem;">
+
+    <a href="/contact.html" class="btn-primary">
+      Faire le point sur mes indicateurs RH →
+    </a>
+
+    <a href="/services.html" class="btn-ghost">
+      Découvrir mes services de consultant data RH
+    </a>
+
+  </div>
+
 </section>
+
+<!-- FAQ -->
+
+<section class="section fade-in" id="faq">
+
+  <div class="section-label">// FAQ</div>
+
+  <h2 class="section-title">
+    Questions fréquentes sur<br>
+    <em>les indicateurs RH et les KPI</em>
+  </h2>
+
+  <div class="services-list">
+
+    <div class="service-item">
+      <div class="service-num">Q.01</div>
+      <div class="service-body">
+        <h3>Quels sont les principaux indicateurs RH ?</h3>
+        <p>
+          Les principaux indicateurs RH concernent les effectifs,
+          le turnover, l'absentéisme, la masse salariale, le recrutement,
+          la formation et la mobilité interne. Leur sélection dépend
+          des objectifs et des enjeux de l'entreprise.
+        </p>
+      </div>
+      <div class="service-accent">?</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">Q.02</div>
+      <div class="service-body">
+        <h3>Quelle différence entre un indicateur RH et un KPI RH ?</h3>
+        <p>
+          Un indicateur RH mesure une situation ou une évolution.
+          Un KPI RH est un indicateur clé associé à un objectif
+          prioritaire, suivi pour évaluer les résultats et orienter
+          les décisions.
+        </p>
+      </div>
+      <div class="service-accent">?</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">Q.03</div>
+      <div class="service-body">
+        <h3>Quels KPI RH suivre dans une PME ?</h3>
+        <p>
+          Une PME peut commencer par suivre ses effectifs,
+          ses équivalents temps plein, son turnover, son absentéisme,
+          sa masse salariale et ses délais de recrutement.
+          Ces indicateurs doivent être adaptés à ses priorités.
+        </p>
+      </div>
+      <div class="service-accent">?</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">Q.04</div>
+      <div class="service-body">
+        <h3>Comment automatiser le calcul des indicateurs RH ?</h3>
+        <p>
+          L'automatisation repose sur la consolidation des données
+          de paie, du SIRH et des autres sources RH, la formalisation
+          des règles de calcul et l'utilisation d'outils comme
+          Excel Power Query, Power BI ou Python.
+        </p>
+      </div>
+      <div class="service-accent">?</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">Q.05</div>
+      <div class="service-body">
+        <h3>Comment savoir si un indicateur RH est bon ou mauvais ?</h3>
+        <p>
+          Un indicateur RH doit être interprété en fonction de son
+          historique, du secteur d'activité, de la population concernée
+          et des objectifs de l'entreprise. Il n'existe pas de seuil
+          universel pertinent pour tous les indicateurs et toutes
+          les organisations.
+        </p>
+      </div>
+      <div class="service-accent">?</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">Q.06</div>
+      <div class="service-body">
+        <h3>Combien d'indicateurs RH faut-il suivre ?</h3>
+        <p>
+          Pour un premier tableau de bord de direction, cinq à huit
+          indicateurs prioritaires peuvent constituer un point de départ.
+          Le nombre doit ensuite évoluer selon les décisions à prendre
+          et les besoins des utilisateurs.
+        </p>
+      </div>
+      <div class="service-accent">?</div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- Conclusion -->
 
 <div class="cta-band">
   <div class="cta-band-inner">
-    <div class="cta-band-text">Les indicateurs ne créent pas le pilotage. <br><em>Ils révèlent la réalité de votre organisation.</em></div>
-    <a href="https://competencesrh.fr/contact.html" class="btn-primary">Donner du sens à vos KPI →</a>
+
+    <div class="cta-band-text">
+      Les indicateurs ne créent pas le pilotage.<br>
+      <em>Ils éclairent la réalité de votre organisation.</em>
+    </div>
+
+    <a href="/contact.html" class="btn-primary">
+      Donner du sens à vos KPI →
+    </a>
+
   </div>
 </div>
 
-<section class="section fade-in" style="text-align: center; padding-bottom: 3rem;">
-  <div class="section-label" style="justify-content: center;">// Conclusion</div>
-  <h2 class="section-title" style="max-width: 700px; margin: 0 auto 1.5rem;">
-    Prêt à passer du simple reporting figé<br>au véritable <em>pilotage par la donnée RH</em> ?
-  </h2>
-  <p style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted); max-width: 520px; margin: 0 auto 2.5rem; line-height: 1.9;">
-    L'analyse de données n'est pas une question d'outils compliqués, c'est une méthode rigoureuse pour aligner vos chiffres avec la réalité humaine et opérationnelle de votre entreprise.
-  </p>
-  <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-    <a href="https://competencesrh.fr/contact.html" class="btn-primary">Démarrer un diagnostic →</a>
-    <a href="https://competencesrh.fr/services.html" class="btn-ghost">Faire appel à un consultant data RH</a>
+<section class="section fade-in"
+         style="text-align:center;padding-bottom:3rem;">
+
+  <div class="section-label" style="justify-content:center;">
+    // Conclusion
   </div>
+
+  <h2 class="section-title"
+      style="max-width:800px;margin:0 auto 1.5rem;">
+    Mesurer est nécessaire.<br>
+    <em>Comprendre est déterminant.</em>
+  </h2>
+
+  <p class="kpi-summary" style="margin:0 auto 2.5rem;">
+    Un indicateur RH utile n'est pas seulement un chiffre correctement
+    calculé. C'est une mesure fiable, contextualisée et reliée à une
+    décision. La performance du pilotage RH dépend moins du nombre
+    d'indicateurs disponibles que de la capacité de l'organisation
+    à les interpréter et à agir en conséquence.
+  </p>
+
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+
+    <a href="/analyse-donnees-rh.html" class="btn-ghost">
+      Approfondir l'analyse des données RH
+    </a>
+
+    <a href="/contact.html" class="btn-primary">
+      Démarrer un diagnostic →
+    </a>
+
+  </div>
+
 </section>
 
 <footer class="footer">
+
   <div class="footer-left">
-    <div class="nav-logo">DATA<span>RH</span></div>
+    <a class="nav-logo" href="/">DATA<span>RH</span></a>
     <p>L'intelligence RH par la donnée.</p>
   </div>
+
   <div class="footer-links">
-    <a href="https://competencesrh.fr/">Accueil</a>
-    <a href="https://competencesrh.fr/services.html">Services</a>
-    <a href="https://competencesrh.fr/lexique.html">Lexique IA</a> 
-    <a href="https://competencesrh.fr/contact.html">Contact</a>
+    <a href="/">Accueil</a>
+    <a href="/services.html">Services</a>
+    <a href="/lexique.html">Lexique IA</a>
+    <a href="/contact.html">Contact</a>
   </div>
-  <div class="footer-copy">© 2026 DataRH. Tous droits réservés.</div>
+
+  <div class="footer-copy">
+    © 2026 CompétencesRH. Tous droits réservés.
+  </div>
+
 </footer>
 
 <script>
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.08 });
-  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05 });
+
+    document.querySelectorAll('.fade-in').forEach(element => {
+      observer.observe(element);
+    });
+  } else {
+    document.querySelectorAll('.fade-in').forEach(element => {
+      element.classList.add('visible');
+    });
+  }
 </script>
 
 </body>
