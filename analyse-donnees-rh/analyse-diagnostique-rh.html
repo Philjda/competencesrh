@@ -1,143 +1,416 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Analyse diagnostique RH : identifiez les causes du turnover, de l'absentéisme et des écarts de performance. Méthode, corrélations et variables explicatives pour PME."/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Analyse diagnostique RH : identifier les causes du turnover et de l'absentéisme — CompetencesRH</title>
-  <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "ymacclcqrb");
-</script>
-  <link rel="stylesheet" href="../style.css"/>
-  <link rel="canonical" href="https://competencesrh.fr/analyse-donnees-rh/analyse-diagnostique-rh.html" />
+
+  <meta name="description" content="Analyse diagnostique RH : méthode en 6 étapes, segmentation, corrélation, causalité et exemple chiffré de turnover. Testez le simulateur interactif du paradoxe de Simpson.">
+
+  <link rel="canonical" href="https://competencesrh.fr/analyse-donnees-rh/analyse-diagnostique-rh.html">
+  <link rel="stylesheet" href="../style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
 
+  <style>
+    .diag-intro {
+      max-width: 850px;
+      line-height: 1.9;
+      margin-bottom: 2rem;
+    }
+
+    .diag-table-wrap {
+      overflow-x: auto;
+      margin: 2rem 0;
+    }
+
+    .diag-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .88rem;
+      line-height: 1.7;
+    }
+
+    .diag-table th,
+    .diag-table td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(128,128,128,.3);
+      vertical-align: top;
+    }
+
+    .diag-table th {
+      background: rgba(128,128,128,.12);
+    }
+
+    .diag-note {
+      border-left: 3px solid #2dd4bf;
+      background: rgba(45,212,191,.06);
+      padding: 1.25rem 1.5rem;
+      margin: 2rem 0;
+      line-height: 1.8;
+    }
+
+    .diag-simulator {
+      border: 1px solid rgba(128,128,128,.35);
+      border-radius: 12px;
+      padding: clamp(1rem, 4vw, 2.5rem);
+      margin: 2rem 0;
+      background: rgba(128,128,128,.04);
+    }
+
+    .diag-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin: 1.5rem 0 2rem;
+    }
+
+    .diag-button {
+      border: 1px solid rgba(128,128,128,.5);
+      background: transparent;
+      color: inherit;
+      padding: .8rem 1.1rem;
+      border-radius: 5px;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .diag-button[aria-pressed="true"] {
+      background: #2dd4bf;
+      border-color: #2dd4bf;
+      color: #102521;
+      font-weight: bold;
+    }
+
+    .diag-button:focus-visible {
+      outline: 2px solid #2dd4bf;
+      outline-offset: 4px;
+    }
+
+    .diag-bars {
+      display: grid;
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .diag-bar-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: .6rem;
+    }
+
+    .diag-rate {
+      font-family: var(--font-mono, monospace);
+      font-size: 1.7rem;
+      font-weight: bold;
+    }
+
+    .diag-track {
+      height: 28px;
+      border-radius: 4px;
+      background: rgba(128,128,128,.15);
+      overflow: hidden;
+    }
+
+    .diag-fill {
+      height: 100%;
+      transition: width .4s ease;
+      border-radius: 4px;
+    }
+
+    .diag-fill-a {
+      background: #2dd4bf;
+      width: 25%;
+    }
+
+    .diag-fill-b {
+      background: #8296b8;
+      width: 16%;
+    }
+
+    .diag-detail {
+      font-size: .8rem;
+      opacity: .8;
+      margin-top: .5rem;
+    }
+
+    .diag-axis {
+      display: flex;
+      justify-content: space-between;
+      font-size: .72rem;
+      opacity: .7;
+      margin-top: -.8rem;
+    }
+
+    .diag-result {
+      border-left: 3px solid #2dd4bf;
+      padding: 1rem 1.25rem;
+      background: rgba(45,212,191,.07);
+      line-height: 1.8;
+      min-height: 90px;
+    }
+
+    .diag-formula {
+      padding: 1.25rem;
+      border: 1px solid rgba(128,128,128,.3);
+      font-family: var(--font-mono, monospace);
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+      margin: 1rem 0;
+    }
+
+    .diag-toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .8rem 1.5rem;
+      margin: 1.5rem 0;
+      line-height: 1.8;
+    }
+
+    .diag-toc a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .diag-list {
+      padding-left: 1.4rem;
+      line-height: 1.9;
+      margin: 1rem 0;
+    }
+
+    .diag-list li {
+      margin-bottom: .5rem;
+    }
+
+    .diag-breadcrumb {
+      max-width: var(--max-w, 1200px);
+      margin: 0 auto;
+      padding: 1rem 2.5rem 0;
+      font-family: var(--font-mono, monospace);
+      font-size: .75rem;
+      color: var(--text-muted, inherit);
+      line-height: 1.8;
+    }
+
+    .diag-breadcrumb a {
+      color: inherit;
+    }
+
+    section[id] {
+      scroll-margin-top: 100px;
+    }
+
+    @media (max-width: 600px) {
+      .diag-table th,
+      .diag-table td {
+        padding: .75rem;
+        min-width: 110px;
+      }
+
+      .diag-button {
+        font-size: .8rem;
+      }
+
+      .diag-breadcrumb {
+        padding: 1rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .diag-fill {
+        transition: none;
+      }
+
+      .fade-in {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+
   <script type="application/ld+json">
-  [
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "Analyse diagnostique RH : identifier les causes du turnover et de l'absentéisme",
-      "description": "Guide pratique sur l'analyse diagnostique RH : méthode, variables explicatives, corrélations et outils pour passer du constat à l'action corrective ciblée.",
-      "author": {
-        "@type": "Person",
-        "name": "DataRH",
-        "url": "https://competencesrh.fr",
-        "sameAs": ["https://x.com/competencerh2"]
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://competencesrh.fr/analyse-donnees-rh/analyse-diagnostique-rh.html#article",
+        "headline": "Analyse diagnostique RH : identifier les causes du turnover et de l'absentéisme",
+        "description": "Méthode de diagnostic RH, segmentation, corrélation, variables confondantes et simulateur interactif du paradoxe de Simpson.",
+        "inLanguage": "fr-FR",
+        "dateModified": "2026-12-11",
+        "author": {
+          "@type": "Organization",
+          "@id": "https://competencesrh.fr/#organisation",
+          "name": "CompétencesRH",
+          "url": "https://competencesrh.fr/"
+        },
+        "publisher": {
+          "@id": "https://competencesrh.fr/#organisation"
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://competencesrh.fr/analyse-donnees-rh/analyse-diagnostique-rh.html"
+        },
+        "about": [
+          {
+            "@type": "Thing",
+            "name": "Analyse diagnostique RH"
+          },
+          {
+            "@type": "Thing",
+            "name": "People Analytics"
+          },
+          {
+            "@type": "Thing",
+            "name": "Paradoxe de Simpson"
+          }
+        ]
       },
-      "publisher": {
-        "@type": "Organization",
-        "name": "DataRH",
-        "url": "https://competencesrh.fr",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://competencesrh.fr/assets/logo.png"
-        }
-      },
-      "about": {
-        "@type": "Thing",
-        "name": "Analyse diagnostique RH",
-        "description": "Démarche analytique visant à identifier les facteurs explicatifs d'un phénomène RH observé — turnover, absentéisme, écarts de performance — en répondant à la question : pourquoi cela s'est-il produit ?"
-      },
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://competencesrh.fr/analyse-donnees-rh/analyse-diagnostique-rh.html"
-      },
-      "breadcrumb": {
+      {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://competencesrh.fr/" },
-          { "@type": "ListItem", "position": 2, "name": "Analyse de données RH", "item": "https://competencesrh.fr/analyse-donnees-rh.html" },
-          { "@type": "ListItem", "position": 3, "name": "Analyse diagnostique RH", "item": "https://competencesrh.fr/analyse-donnees-rh/analyse-diagnostique-rh.html" }
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Accueil",
+            "item": "https://competencesrh.fr/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Analyse de données RH",
+            "item": "https://competencesrh.fr/analyse-donnees-rh.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Analyse diagnostique RH",
+            "item": "https://competencesrh.fr/analyse-donnees-rh/analyse-diagnostique-rh.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Qu'est-ce que l'analyse diagnostique RH ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "L'analyse diagnostique RH recherche les facteurs susceptibles d'expliquer un phénomène observé dans les données RH. Elle combine segmentation, comparaison, analyse statistique et investigation terrain pour formuler des hypothèses et orienter les décisions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quelle est la différence entre analyse descriptive et analyse diagnostique RH ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "L'analyse descriptive indique ce qui s'est produit. L'analyse diagnostique recherche les facteurs associés au phénomène et les mécanismes susceptibles de l'expliquer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quelle est la différence entre corrélation et causalité en RH ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Une corrélation indique une association statistique entre deux variables. La causalité suppose qu'une modification d'un facteur produit un effet sur un autre. Une association, même statistiquement significative, ne suffit pas à démontrer cet effet."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Comment identifier les causes du turnover par les données ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Il faut définir précisément le turnover, vérifier les données, segmenter les populations, comparer les taux, examiner les facteurs associés et confronter les hypothèses aux observations terrain. Les actions engagées doivent ensuite être évaluées."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quels outils utiliser pour une analyse diagnostique RH ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Excel et Power BI permettent de réaliser les segmentations et comparaisons courantes. SQL facilite la préparation des données. Python et R permettent notamment les analyses statistiques multivariées et les modèles explicatifs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Qu'est-ce que le paradoxe de Simpson en RH ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Le paradoxe de Simpson désigne une situation dans laquelle une tendance observée sur des données agrégées s'inverse après segmentation. En RH, il peut notamment résulter de différences de composition des effectifs entre services."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Faut-il des données parfaites pour commencer un diagnostic RH ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Non. Il faut cependant des données suffisamment fiables pour répondre à la question étudiée, des définitions cohérentes et une connaissance des limites des sources disponibles."
+            }
+          }
         ]
       }
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Qu'est-ce que l'analyse diagnostique RH ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "C'est la démarche analytique qui identifie les facteurs précis susceptibles d'expliquer un phénomène observé dans les données RH — turnover élevé, absentéisme en hausse, écarts de performance. Elle répond à la question : pourquoi cela s'est-il produit ? C'est le deuxième niveau du People Analytics, après l'analyse descriptive."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Quelle est la différence entre analyse descriptive et analyse diagnostique RH ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "L'analyse descriptive dresse un bilan factuel : le turnover est à 15%. L'analyse diagnostique en cherche les causes : le turnover est élevé parce que les collaborateurs de moins de 18 mois quittent massivement, dans un service précis, sous un management spécifique. L'une constate, l'autre explique."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Quelle est la différence entre corrélation et causalité en RH ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Une corrélation indique une relation statistique entre deux variables — par exemple, les salariés les moins bien payés partent davantage. Mais elle ne prouve pas que le salaire est la cause directe du départ : d'autres facteurs peuvent expliquer les deux simultanément. La causalité nécessite une validation via des modèles inférentiels ou des enquêtes terrain complémentaires."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Quels outils utiliser pour une analyse diagnostique RH ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Excel et Power BI suffisent pour les segmentations et croisements d'indicateurs courants. Pour des matrices de corrélation avancées ou des modèles multivariés, SQL, Python (Pandas, Scikit-learn) et R sont les standards. Le choix de l'outil dépend du volume de données et du niveau de sophistication analytique visé."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Comment identifier les causes du turnover par l'analyse de données ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "La démarche en 4 étapes : 1) Partir du constat descriptif (taux de turnover global). 2) Segmenter l'effectif par métier, ancienneté, tranche d'âge, manager, service. 3) Calculer les corrélations entre le départ et les variables disponibles dans le SIRH. 4) Construire un arbre de décision pour hiérarchiser les facteurs explicatifs et identifier le levier d'action prioritaire."
-          }
-        }
-      ]
-    }
-  ]
+    ]
+  }
   </script>
 </head>
+
 <body>
 
-<nav class="nav">
-  <a class="nav-logo" href="https://competencesrh.fr">DATA<span>RH</span></a>
+<!-- NAVIGATION -->
+
+<nav class="nav" aria-label="Navigation principale">
+  <a class="nav-logo" href="https://competencesrh.fr/">
+    DATA<span>RH</span>
+  </a>
+
   <ul class="nav-links">
     <li><a href="https://competencesrh.fr/">Accueil</a></li>
     <li><a href="https://competencesrh.fr/services.html">Consultant data RH</a></li>
     <li><a href="https://competencesrh.fr/conseil-implementation-ia-rh.html">Conseil IA RH</a></li>
-    <li><a href="https://competencesrh.fr/data-rh.html" class="active" aria-current="page">Data RH</a></li>
+    <li><a href="https://competencesrh.fr/data-rh.html" class="active">Data RH</a></li>
     <li><a href="https://competencesrh.fr/automatisation.html">Automatisation</a></li>
     <li><a href="https://competencesrh.fr/ia-rh.html">IA RH</a></li>
     <li><a href="https://competencesrh.fr/realisations.html">Réalisations</a></li>
     <li><a href="https://competencesrh.fr/blog.html">Blog</a></li>
   </ul>
-  <a href="https://competencesrh.fr/contact.html" class="nav-cta">Réserver un appel →</a>
+
+  <a href="https://competencesrh.fr/contact.html" class="nav-cta">
+    Réserver un appel →
+  </a>
 </nav>
 
-<!-- BREADCRUMB -->
-<nav aria-label="Fil d'Ariane" style="max-width: var(--max-w); margin: 0 auto; padding: 1rem 2.5rem 0; font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); opacity: 0.7;">
-  <a href="https://competencesrh.fr/" style="color: inherit;">Accueil</a>
-  <span style="margin: 0 0.5rem;">›</span>
-  <a href="https://competencesrh.fr/analyse-donnees-rh.html" style="color: inherit;">Analyse de données RH</a>
-  <span style="margin: 0 0.5rem;">›</span>
-  <span>Analyse diagnostique RH</span>
+<!-- FIL D'ARIANE -->
+
+<nav class="diag-breadcrumb" aria-label="Fil d'Ariane">
+  <a href="https://competencesrh.fr/">Accueil</a>
+  <span aria-hidden="true"> › </span>
+  <a href="https://competencesrh.fr/analyse-donnees-rh.html">
+    Analyse de données RH
+  </a>
+  <span aria-hidden="true"> › </span>
+  <span aria-current="page">Analyse diagnostique RH</span>
 </nav>
 
-<!-- PAGE HERO -->
+<!-- HERO -->
+
 <header class="page-hero fade-in">
-  <div class="section-label">// Analyse diagnostique RH</div>
-  <div class="section-label"><span class="dot"></span> Comprendre les causes · Passer du constat à l'action</div>
 
-  <!-- H1 corrigé : mots-clés réels, cas d'usage concrets -->
+  <div class="section-label">// Analyse diagnostique RH</div>
+
+  <div class="section-label">
+    <span class="dot"></span>
+    Comprendre les facteurs explicatifs · Orienter les décisions
+  </div>
+
   <h1 class="page-title">
     Analyse diagnostique RH :<br>
     identifier les causes<br>
@@ -145,307 +418,1362 @@
   </h1>
 
   <p class="page-sub">
-    Vos indicateurs signalent quelque chose — un <a href="https://competencesrh.fr/turnover.html">turnover</a> en hausse, un absentéisme qui progresse, des écarts de performance entre services. Mais un chiffre ne dit jamais <em>pourquoi</em>. L'<a href="https://competencesrh.fr/analyse-donnees-rh.html">analyse diagnostique RH</a> est le pont entre le constat factuel et l'action corrective ciblée : elle isole les vraies variables explicatives dans vos données SIRH.
+    Votre turnover augmente. L'absentéisme progresse.
+    Deux services présentent des résultats très différents.
+    Vos indicateurs signalent une situation, mais ils ne vous
+    disent pas nécessairement comment l'expliquer.
   </p>
+
+  <p class="page-sub">
+    L'analyse diagnostique RH consiste à rechercher les facteurs
+    susceptibles d'expliquer ces phénomènes, en croisant les
+    données disponibles, les caractéristiques des populations
+    et les observations terrain. Elle constitue une étape
+    essentielle de l'
+    <a href="https://competencesrh.fr/analyse-donnees-rh.html">analyse des données RH</a>.
+  </p>
+
+  <div style="display:flex;gap:1rem;flex-wrap:wrap;margin:2rem 0;">
+    <a href="#simulateur" class="btn-primary">
+      Tester le simulateur →
+    </a>
+    <a href="#methode" class="btn-ghost">
+      Découvrir la méthode
+    </a>
+  </div>
 
   <div class="hero-stats">
     <div class="stat">
       <span class="stat-num">Pourquoi</span>
-      <span class="stat-label">La question centrale qui<br>remplace l'intuition</span>
+      <span class="stat-label">
+        La question centrale<br>du diagnostic
+      </span>
     </div>
+
     <div class="stat-divider"></div>
+
     <div class="stat">
-      <span class="stat-num">2<sup>e</sup></span>
-      <span class="stat-label">Niveau du People Analytics<br>après la description</span>
+      <span class="stat-num">6</span>
+      <span class="stat-label">
+        Étapes pour structurer<br>une investigation RH
+      </span>
     </div>
+
     <div class="stat-divider"></div>
+
     <div class="stat">
-      <span class="stat-num">→</span>
-      <span class="stat-label">Du constat chiffré<br>à l'action ciblée</span>
+      <span class="stat-num">≠</span>
+      <span class="stat-label">
+        Corrélation<br>et causalité
+      </span>
     </div>
   </div>
+
 </header>
 
 <!-- MARQUEE -->
-<div class="marquee-wrap">
+
+<div class="marquee-wrap" aria-hidden="true">
   <div class="marquee-track">
-    <span>Variables explicatives</span><span class="sep">·</span>
-    <span>Facteurs de turnover</span><span class="sep">·</span>
-    <span>Analyse de corrélation</span><span class="sep">·</span>
-    <span>Segmentation RH</span><span class="sep">·</span>
-    <span>Analyse multivariée</span><span class="sep">·</span>
-    <span>Signaux faibles</span><span class="sep">·</span>
-    <span>Data RH</span><span class="sep">·</span>
+    <span>Analyse diagnostique RH</span><span class="sep">·</span>
+    <span>Segmentation</span><span class="sep">·</span>
+    <span>Facteurs explicatifs</span><span class="sep">·</span>
+    <span>Corrélation</span><span class="sep">·</span>
+    <span>Causalité</span><span class="sep">·</span>
+    <span>Analyse de cohortes</span><span class="sep">·</span>
+    <span>Paradoxe de Simpson</span><span class="sep">·</span>
     <span>People Analytics</span><span class="sep">·</span>
-    <span>Arbres de décision</span><span class="sep">·</span>
-    <span>Causes absentéisme</span><span class="sep">·</span>
-    <span>Variables explicatives</span><span class="sep">·</span>
-    <span>Facteurs de turnover</span><span class="sep">·</span>
-    <span>Analyse de corrélation</span><span class="sep">·</span>
-    <span>Segmentation RH</span><span class="sep">·</span>
-    <span>Analyse multivariée</span><span class="sep">·</span>
-    <span>Signaux faibles</span><span class="sep">·</span>
-    <span>Data RH</span><span class="sep">·</span>
-    <span>People Analytics</span><span class="sep">·</span>
+    <span>Analyse diagnostique RH</span><span class="sep">·</span>
+    <span>Segmentation</span><span class="sep">·</span>
+    <span>Facteurs explicatifs</span><span class="sep">·</span>
+    <span>Corrélation</span><span class="sep">·</span>
+    <span>Causalité</span><span class="sep">·</span>
+    <span>Analyse de cohortes</span><span class="sep">·</span>
+    <span>Paradoxe de Simpson</span><span class="sep">·</span>
+    <span>People Analytics</span>
   </div>
 </div>
 
-<!-- SECTION 1 : DÉFINITION -->
-<section class="section fade-in">
-  <div class="section-label">// 01</div>
-  <h2 class="section-title">Définition : qu'est-ce que<br><em>l'analyse diagnostique RH ?</em></h2>
+<main>
+
+<!-- SOMMAIRE -->
+
+<section class="section" style="padding-bottom:0;">
+  <div class="section-label">// Dans ce guide</div>
+
+  <nav class="diag-toc" aria-label="Sommaire">
+    <a href="#definition">Définition</a>
+    <a href="#methode">Méthode en 6 étapes</a>
+    <a href="#cas-pratique">Cas pratique</a>
+    <a href="#simulateur">Simulateur interactif</a>
+    <a href="#applications">Applications RH</a>
+    <a href="#variables">Variables explicatives</a>
+    <a href="#causalite">Corrélation et causalité</a>
+    <a href="#methodes-statistiques">Méthodes statistiques</a>
+    <a href="#outils">Outils</a>
+    <a href="#limites">Limites</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+</section>
+
+<!-- 01 DEFINITION -->
+
+<section class="section fade-in" id="definition">
+
+  <div class="section-label">// 01 · Définition</div>
+
+  <h2 class="section-title">
+    Qu'est-ce que<br>
+    <em>l'analyse diagnostique RH ?</em>
+  </h2>
+
+  <p class="diag-intro">
+    L'analyse diagnostique RH est une démarche qui recherche
+    les facteurs susceptibles d'expliquer un phénomène observé
+    dans les données relatives aux ressources humaines.
+    Elle répond à la question : pourquoi cette situation
+    a-t-elle pu se produire ?
+  </p>
+
+  <p class="diag-intro">
+    Contrairement à l'
+    <a href="https://competencesrh.fr/analyse-donnees-rh/analyse-descriptive-rh.html">analyse descriptive RH</a>,
+    qui mesure et décrit une situation, le diagnostic explore
+    les différences entre populations, les évolutions dans le
+    temps et les associations entre variables.
+  </p>
+
+  <div class="compare-grid">
+
+    <div class="compare-col">
+      <div class="compare-head">Analyse descriptive</div>
+
+      <div class="compare-item">
+        <strong>Question :</strong> que s'est-il passé ?
+      </div>
+
+      <div class="compare-item">
+        <strong>Exemple :</strong> le turnover annuel est de 18 %.
+      </div>
+
+      <div class="compare-item">
+        <strong>Résultat :</strong> un constat mesurable.
+      </div>
+    </div>
+
+    <div class="compare-col after">
+      <div class="compare-head">Analyse diagnostique</div>
+
+      <div class="compare-item">
+        <strong>Question :</strong> quels facteurs pourraient
+        expliquer cette situation ?
+      </div>
+
+      <div class="compare-item">
+        <strong>Exemple :</strong> les départs sont plus fréquents
+        durant la première année d'ancienneté.
+      </div>
+
+      <div class="compare-item">
+        <strong>Résultat :</strong> des hypothèses à examiner
+        et des pistes d'action.
+      </div>
+    </div>
+
+  </div>
+
+  <div class="diag-note">
+    <strong>Un indicateur n'est pas un diagnostic.</strong>
+    Un taux de turnover élevé ne démontre ni un problème
+    de management, ni un défaut de rémunération, ni un
+    dysfonctionnement du recrutement. Il indique une
+    situation qui mérite d'être investiguée.
+  </div>
+
+  <p>
+    Cette distinction est au cœur de notre approche des
+    <a href="https://competencesrh.fr/analyse-donnees-rh/indicateurs-rh.html">indicateurs RH et KPI RH</a>.
+  </p>
+
+</section>
+
+<!-- 02 METHODE -->
+
+<section class="section fade-in" id="methode">
+
+  <div class="section-label">// 02 · Méthodologie</div>
+
+  <h2 class="section-title">
+    Comment réaliser un diagnostic RH<br>
+    <em>en six étapes ?</em>
+  </h2>
+
+  <p class="diag-intro">
+    Une démarche diagnostique commence par une question de
+    gestion, et non par un algorithme. Elle doit produire
+    des résultats compréhensibles, vérifiables et utilisables
+    par les responsables RH.
+  </p>
 
   <div class="services-list">
+
     <div class="service-item">
-      <div class="service-num">01.01</div>
+      <div class="service-num">01</div>
       <div class="service-body">
-        <!-- H3 corrigé : était <h2> dans la version originale -->
-        <h3>Passer de la description à l'explication</h3>
-        <p>L'analyse diagnostique RH consiste à rechercher les facteurs précis susceptibles d'expliquer un phénomène observé dans les <a href="https://competencesrh.fr/analyse-donnees-rh.html" class="link-white-underline">données RH</a>. Contrairement à l'<a href="https://competencesrh.fr/analyse-donnees-rh/analyse-descriptive-rh.html">analyse descriptive</a> qui constate — "le turnover est à 15%" — l'approche diagnostique décortique les mécanismes sous-jacents : <strong>qui part, quand, sous quel manager, avec quelle ancienneté ?</strong></p>
+        <h3>Définir le phénomène à expliquer</h3>
+        <p>
+          Quel événement étudie-t-on ? Une augmentation des
+          démissions, des absences plus fréquentes ou un
+          allongement des délais de recrutement ?
+          Précisez la population, la période et les règles
+          de calcul de l'indicateur.
+        </p>
         <ul class="service-tags">
-          <li>Pourquoi cela s'est-il produit ?</li><li>Facteurs explicatifs</li><li>Hypothèses RH</li><li>Data RH</li>
+          <li>Question de gestion</li>
+          <li>Périmètre</li>
+          <li>Définition de l'indicateur</li>
         </ul>
+      </div>
+      <div class="service-accent">01</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">02</div>
+      <div class="service-body">
+        <h3>Vérifier la qualité des données</h3>
+        <p>
+          Contrôlez les dates, les doublons, les données
+          manquantes, les changements de service et la
+          cohérence des motifs de départ. Une erreur de
+          rattachement organisationnel peut modifier
+          entièrement le diagnostic.
+        </p>
+        <p>
+          Voir la démarche de
+          <a href="https://competencesrh.fr/data-rh/qualite-et-gouvernance-donnees-rh.html">qualité et gouvernance des données RH</a>.
+        </p>
+      </div>
+      <div class="service-accent">02</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">03</div>
+      <div class="service-body">
+        <h3>Segmenter les populations</h3>
+        <p>
+          Décomposez les indicateurs par métier, ancienneté,
+          établissement, type de contrat ou période lorsque
+          ces dimensions sont pertinentes et licites.
+          Comparez des populations suffisamment homogènes.
+        </p>
+      </div>
+      <div class="service-accent">03</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">04</div>
+      <div class="service-body">
+        <h3>Comparer les résultats et rechercher les associations</h3>
+        <p>
+          Mesurez les écarts de taux, les distributions et
+          les associations entre variables. Examinez les
+          effectifs de chaque groupe et l'incertitude
+          statistique avant de hiérarchiser les résultats.
+        </p>
+        <p>
+          Les
+          <a href="https://competencesrh.fr/analyse-donnees-rh/statistiques-descriptives-rh.html">statistiques descriptives RH</a>
+          fournissent les premiers outils de cette investigation.
+        </p>
+      </div>
+      <div class="service-accent">04</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">05</div>
+      <div class="service-body">
+        <h3>Confronter les hypothèses au terrain</h3>
+        <p>
+          Vérifiez si les résultats sont compatibles avec
+          les observations opérationnelles : entretiens de
+          départ, organisation du travail, changements
+          d'activité, pratiques d'intégration ou difficultés
+          de recrutement.
+        </p>
+        <p>
+          Recherchez aussi les éléments susceptibles de
+          contredire votre première hypothèse.
+        </p>
+      </div>
+      <div class="service-accent">05</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">06</div>
+      <div class="service-body">
+        <h3>Décider, expérimenter et mesurer</h3>
+        <p>
+          Sélectionnez une action proportionnée aux résultats,
+          définissez les indicateurs de suivi et observez
+          l'évolution des populations concernées.
+          Lorsque cela est possible, utilisez une comparaison
+          pertinente pour évaluer l'effet de l'action.
+        </p>
+      </div>
+      <div class="service-accent">06</div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- 03 CAS PRATIQUE -->
+
+<section class="section fade-in" id="cas-pratique">
+
+  <div class="section-label">// 03 · Cas pratique chiffré</div>
+
+  <h2 class="section-title">
+    Diagnostiquer un turnover élevé<br>
+    <em>dans une PME</em>
+  </h2>
+
+  <p class="diag-intro">
+    Prenons une entreprise fictive de 200 collaborateurs
+    présents au début d'une période de douze mois.
+    Parmi eux, 36 quittent l'entreprise durant cette période.
+    Les nouveaux recrutements intervenus après le début
+    de l'observation sont exclus de cette cohorte.
+  </p>
+
+  <div class="diag-formula">
+    Taux de départ de la cohorte =<br>
+    Nombre de départs / Effectif initial × 100<br><br>
+    36 / 200 × 100 = 18 %
+  </div>
+
+  <p>
+    Ce taux de départ de cohorte ne doit pas être confondu
+    avec toutes les conventions de calcul du
+    <a href="https://competencesrh.fr/turnover.html">turnover RH</a>,
+    notamment celles utilisant l'effectif moyen.
+  </p>
+
+  <div class="diag-table-wrap">
+    <table class="diag-table">
+      <caption>
+        Départs sur douze mois selon l'ancienneté initiale
+        — données fictives
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Ancienneté</th>
+          <th scope="col">Effectif initial</th>
+          <th scope="col">Départs</th>
+          <th scope="col">Taux de départ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Moins d'un an</td>
+          <td>60</td>
+          <td>24</td>
+          <td><strong>40 %</strong></td>
+        </tr>
+        <tr>
+          <td>Un an et plus</td>
+          <td>140</td>
+          <td>12</td>
+          <td>8,6 %</td>
+        </tr>
+        <tr>
+          <td><strong>Ensemble</strong></td>
+          <td>200</td>
+          <td>36</td>
+          <td><strong>18 %</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">18 %</span>
+      <span class="stat-label">Taux global de départ</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <span class="stat-num">40 %</span>
+      <span class="stat-label">Moins d'un an d'ancienneté</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <span class="stat-num">67 %</span>
+      <span class="stat-label">
+        Des départs concernent<br>les nouveaux collaborateurs
+      </span>
+    </div>
+  </div>
+
+  <h3 style="margin-top:2rem;">Que révèle cette segmentation ?</h3>
+
+  <p class="diag-intro">
+    Les collaborateurs ayant moins d'un an d'ancienneté
+    représentent 30 % de la population initiale, mais
+    environ 67 % des départs. Leur taux de départ est
+    environ 4,7 fois supérieur à celui des collaborateurs
+    plus anciens.
+  </p>
+
+  <p class="diag-intro">
+    Le diagnostic met donc en évidence une concentration
+    des départs. Il ne démontre pas encore que l'ancienneté,
+    l'intégration ou le management en sont les causes.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-icon">01</div>
+      <h3>Hypothèse recrutement</h3>
+      <p>
+        Les attentes présentées durant le recrutement
+        correspondent-elles aux conditions réelles du poste ?
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">02</div>
+      <h3>Hypothèse intégration</h3>
+      <p>
+        Les nouveaux collaborateurs disposent-ils des outils,
+        des compétences et de l'accompagnement nécessaires ?
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">03</div>
+      <h3>Hypothèse organisation</h3>
+      <p>
+        Les départs sont-ils concentrés sur certains métiers,
+        établissements ou conditions de travail ?
+      </p>
+    </div>
+
+  </div>
+
+  <div class="diag-note">
+    <strong>Décision possible :</strong> expérimenter un parcours
+    d'intégration renforcé, suivre les départs à trois, six
+    et douze mois, puis comparer des cohortes présentant
+    des caractéristiques suffisamment proches.
+  </div>
+
+  <p>
+    Pour prolonger cette démarche :
+    <a href="https://competencesrh.fr/automatisation/processus-rh-onboarding.html">structurer et automatiser le processus d'onboarding RH</a>.
+  </p>
+
+</section>
+
+<!-- 04 SIMULATEUR -->
+
+<section class="section fade-in" id="simulateur">
+
+  <div class="section-label">// 04 · Démonstrateur interactif</div>
+
+  <h2 class="section-title">
+    Le paradoxe de Simpson :<br>
+    <em>quand les indicateurs RH nous trompent</em>
+  </h2>
+
+  <p class="diag-intro">
+    Deux services présentent des taux de départ différents.
+    Lequel semble rencontrer le plus de difficultés ?
+    Une comparaison globale peut conduire à une conclusion
+    inverse de celle obtenue après segmentation.
+  </p>
+
+  <div class="diag-simulator">
+
+    <h3>Comparer les taux de départ de deux services</h3>
+
+    <p>
+      Simulation pédagogique indépendante du cas précédent.
+      Les données sont fictives et concernent deux cohortes
+      de 100 collaborateurs chacune, suivies pendant douze mois.
+      L'ancienneté est mesurée au début de la période.
+    </p>
+
+    <div class="diag-controls" role="group" aria-label="Population étudiée">
+
+      <button type="button" class="diag-button"
+        data-diag-mode="global" aria-pressed="true">
+        Effectif global
+      </button>
+
+      <button type="button" class="diag-button"
+        data-diag-mode="nouveaux" aria-pressed="false">
+        Moins d'un an
+      </button>
+
+      <button type="button" class="diag-button"
+        data-diag-mode="anciens" aria-pressed="false">
+        Un an et plus
+      </button>
+
+    </div>
+
+    <div class="diag-bars">
+
+      <div>
+        <div class="diag-bar-label">
+          <strong>Service A</strong>
+          <span class="diag-rate" id="diag-rate-a">25 %</span>
+        </div>
+
+        <div class="diag-track"
+          id="diag-meter-a"
+          role="meter"
+          aria-label="Taux de départ du service A"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="25">
+          <div class="diag-fill diag-fill-a" id="diag-bar-a"></div>
+        </div>
+
+        <div class="diag-detail" id="diag-detail-a">
+          25 départs sur 100 collaborateurs
+        </div>
+      </div>
+
+      <div>
+        <div class="diag-bar-label">
+          <strong>Service B</strong>
+          <span class="diag-rate" id="diag-rate-b">16 %</span>
+        </div>
+
+        <div class="diag-track"
+          id="diag-meter-b"
+          role="meter"
+          aria-label="Taux de départ du service B"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="16">
+          <div class="diag-fill diag-fill-b" id="diag-bar-b"></div>
+        </div>
+
+        <div class="diag-detail" id="diag-detail-b">
+          16 départs sur 100 collaborateurs
+        </div>
+      </div>
+
+      <div class="diag-axis" aria-hidden="true">
+        <span>0 %</span>
+        <span>25 %</span>
+        <span>50 %</span>
+        <span>75 %</span>
+        <span>100 %</span>
+      </div>
+
+    </div>
+
+    <div class="diag-result" id="diag-result"
+      role="status" aria-live="polite">
+      Le service A présente un taux de départ supérieur
+      de 9 points à celui du service B. Une lecture globale
+      pourrait conduire à investiguer prioritairement
+      le service A. Mais les deux services ont-ils
+      des populations comparables ?
+    </div>
+
+    <noscript>
+      <p>
+        Le simulateur nécessite JavaScript.
+        Les résultats complets figurent dans le tableau ci-dessous.
+      </p>
+    </noscript>
+
+    <p class="diag-detail">
+      Aucun renseignement personnel n'est demandé.
+      Les calculs sont effectués localement dans le navigateur.
+    </p>
+
+  </div>
+
+  <h3>Les données utilisées dans le simulateur</h3>
+
+  <div class="diag-table-wrap">
+    <table class="diag-table">
+      <caption>
+        Taux de départ selon le service et l'ancienneté initiale
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Population</th>
+          <th scope="col">Service A</th>
+          <th scope="col">Service B</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Moins d'un an</td>
+          <td>24 / 80 = 30 %</td>
+          <td>8 / 20 = 40 %</td>
+        </tr>
+        <tr>
+          <td>Un an et plus</td>
+          <td>1 / 20 = 5 %</td>
+          <td>8 / 80 = 10 %</td>
+        </tr>
+        <tr>
+          <td><strong>Ensemble</strong></td>
+          <td><strong>25 / 100 = 25 %</strong></td>
+          <td><strong>16 / 100 = 16 %</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Pourquoi le résultat s'inverse-t-il ?</h3>
+
+  <p class="diag-intro">
+    Le service A accueille une proportion beaucoup plus
+    importante de nouveaux collaborateurs : 80 %, contre
+    20 % dans le service B.
+    Or, dans les deux services, les nouveaux collaborateurs
+    présentent un taux de départ plus élevé.
+  </p>
+
+  <p class="diag-intro">
+    Le service A obtient pourtant un taux de départ inférieur
+    à celui du service B dans chacune des deux catégories
+    d'ancienneté.
+    L'agrégation des populations masque cette différence.
+    C'est le paradoxe de Simpson.
+  </p>
+
+  <h3>Comparer les services à structure d'ancienneté identique</h3>
+
+  <p class="diag-intro">
+    Pour neutraliser descriptivement cette différence de
+    composition, appliquons aux deux services une population
+    de référence fictive composée de 50 % de nouveaux
+    collaborateurs et de 50 % de collaborateurs plus anciens.
+  </p>
+
+  <div class="compare-grid">
+
+    <div class="compare-col">
+      <div class="compare-head">Service A</div>
+      <div class="compare-item">
+        50 % × 30 % + 50 % × 5 %
+      </div>
+      <div class="compare-item">
+        <strong>Taux standardisé : 17,5 %</strong>
+      </div>
+    </div>
+
+    <div class="compare-col after">
+      <div class="compare-head">Service B</div>
+      <div class="compare-item">
+        50 % × 40 % + 50 % × 10 %
+      </div>
+      <div class="compare-item">
+        <strong>Taux standardisé : 25 %</strong>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="diag-note">
+    <strong>Enseignement RH :</strong> à structure d'ancienneté
+    identique, la comparaison descriptive s'inverse.
+    Cela ne prouve pas que le service A est mieux dirigé.
+    D'autres différences peuvent subsister entre les
+    populations, et les effectifs réduits rendent certaines
+    estimations incertaines.
+  </div>
+
+  <p>
+    Ce type de biais illustre les
+    <a href="https://competencesrh.fr/analyse-donnees-rh/erreurs-analyse-rh.html">erreurs fréquentes dans l'analyse des données RH</a>
+    et les limites d'un pilotage fondé uniquement sur
+    des moyennes globales.
+  </p>
+
+</section>
+
+<!-- 05 APPLICATIONS -->
+
+<section class="section fade-in" id="applications">
+
+  <div class="section-label">// 05 · Applications opérationnelles</div>
+
+  <h2 class="section-title">
+    Six situations où le diagnostic<br>
+    <em>éclaire les décisions RH</em>
+  </h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-icon">⟳</div>
+      <h3>Turnover</h3>
+      <p>
+        Identifier les populations dans lesquelles les départs
+        sont surreprésentés et examiner les hypothèses liées
+        au recrutement, à l'intégration, aux métiers ou
+        aux conditions de travail.
+      </p>
+      <a href="https://competencesrh.fr/turnover.html">
+        Analyser le turnover →
+      </a>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">↗</div>
+      <h3>Absentéisme</h3>
+      <p>
+        Comparer la fréquence et la durée des absences,
+        examiner leur évolution temporelle et rechercher
+        les facteurs organisationnels associés, sans
+        inférer l'état de santé des salariés.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">⧖</div>
+      <h3>Recrutement</h3>
+      <p>
+        Identifier les étapes où les candidatures se perdent :
+        délais de réponse, entretiens, propositions refusées
+        ou inadéquation entre poste et marché.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">∑</div>
+      <h3>Écarts de performance</h3>
+      <p>
+        Examiner les différences de résultats en tenant
+        compte des moyens disponibles, des métiers, des
+        volumes d'activité et des conventions de mesure.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">◎</div>
+      <h3>Engagement</h3>
+      <p>
+        Étudier les résultats d'enquêtes internes et les
+        facteurs organisationnels associés, en tenant
+        compte des biais de participation et de la
+        confidentialité des réponses.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">€</div>
+      <h3>Écarts salariaux</h3>
+      <p>
+        Comparer les rémunérations de populations pertinentes
+        et examiner les écarts qui subsistent après prise
+        en compte de caractéristiques professionnelles
+        légitimes.
+      </p>
+      <a href="https://competencesrh.fr/analyse-donnees-rh/equite-salariale.html">
+        Approfondir l'équité salariale →
+      </a>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- 06 VARIABLES -->
+
+<section class="section fade-in" id="variables">
+
+  <div class="section-label">// 06 · Structure des données</div>
+
+  <h2 class="section-title">
+    Variables cibles, explicatives<br>
+    <em>et variables confondantes</em>
+  </h2>
+
+  <p class="diag-intro">
+    La construction d'un diagnostic suppose de distinguer
+    le phénomène étudié, les facteurs associés et les
+    variables susceptibles de fausser les comparaisons.
+  </p>
+
+  <div class="diag-table-wrap">
+
+    <table class="diag-table">
+      <thead>
+        <tr>
+          <th scope="col">Type de variable</th>
+          <th scope="col">Rôle</th>
+          <th scope="col">Exemple RH</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Variable cible</strong></td>
+          <td>Phénomène que l'on cherche à expliquer</td>
+          <td>Départ durant les douze mois suivants</td>
+        </tr>
+        <tr>
+          <td><strong>Variable explicative</strong></td>
+          <td>Facteur dont on étudie l'association avec la cible</td>
+          <td>Service, ancienneté, conditions d'intégration</td>
+        </tr>
+        <tr>
+          <td><strong>Variable confondante</strong></td>
+          <td>
+            Facteur susceptible de produire une association
+            trompeuse entre deux variables
+          </td>
+          <td>
+            Le métier peut influencer à la fois
+            la rémunération et les départs
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+  <p class="diag-intro">
+    Une variable explicative au sens statistique n'est pas
+    nécessairement une cause. Son rôle dépend de la question,
+    de la temporalité des événements et des hypothèses
+    formulées sur les mécanismes étudiés.
+  </p>
+
+  <div class="diag-note">
+    <strong>Attention aux données postérieures à l'événement.</strong>
+    Le motif de départ renseigné après une démission peut
+    être utile à une investigation rétrospective, mais ne
+    doit pas être utilisé comme information disponible avant
+    le départ dans un modèle prédictif.
+  </div>
+
+  <p>
+    La sélection et la construction de ces variables sont
+    développées dans notre guide du
+    <a href="https://competencesrh.fr/modelisation-donnees-rh/feature-engineering-rh.html">feature engineering appliqué aux RH</a>
+    et dans la démarche de
+    <a href="https://competencesrh.fr/modelisation-donnees-rh.html">modélisation des données RH</a>.
+  </p>
+
+</section>
+
+<!-- 07 CAUSALITE -->
+
+<section class="section fade-in" id="causalite">
+
+  <div class="section-label">// 07 · Rigueur scientifique</div>
+
+  <h2 class="section-title">
+    Corrélation et causalité :<br>
+    <em>ne pas confondre association et explication</em>
+  </h2>
+
+  <p class="diag-intro">
+    Supposons que les collaborateurs les moins rémunérés
+    quittent plus fréquemment l'entreprise.
+    Cette association peut être compatible avec un effet
+    de la rémunération sur les départs, mais elle peut aussi
+    résulter de différences de métier, d'ancienneté ou de
+    conditions de travail.
+  </p>
+
+  <div class="compare-grid">
+
+    <div class="compare-col">
+      <div class="compare-head">Corrélation</div>
+      <div class="compare-item">
+        Deux variables présentent une association statistique.
+      </div>
+      <div class="compare-item">
+        Cette association peut être directe, indirecte,
+        confondue ou liée au hasard.
+      </div>
+      <div class="compare-item">
+        Elle constitue une piste d'investigation.
+      </div>
+    </div>
+
+    <div class="compare-col after">
+      <div class="compare-head">Causalité</div>
+      <div class="compare-item">
+        Une modification d'un facteur produit un effet
+        sur un résultat.
+      </div>
+      <div class="compare-item">
+        Son identification nécessite un protocole et
+        des hypothèses adaptés.
+      </div>
+      <div class="compare-item">
+        Elle permet, sous certaines conditions, d'estimer
+        l'effet attendu d'une intervention.
+      </div>
+    </div>
+
+  </div>
+
+  <h3 style="margin-top:2rem;">
+    Comment renforcer une hypothèse causale ?
+  </h3>
+
+  <ul class="diag-list">
+    <li>Vérifier que le facteur étudié précède le phénomène.</li>
+    <li>Identifier les mécanismes plausibles et les facteurs confondants.</li>
+    <li>Comparer des populations pertinentes.</li>
+    <li>Examiner les explications alternatives.</li>
+    <li>
+      Évaluer une intervention à l'aide d'un protocole
+      expérimental ou quasi expérimental lorsque cela est possible.
+    </li>
+    <li>
+      Confronter les résultats statistiques aux observations
+      qualitatives et opérationnelles.
+    </li>
+  </ul>
+
+  <div class="diag-note">
+    <strong>La significativité statistique ne démontre pas
+    la causalité.</strong> Une association peut être
+    statistiquement significative tout en étant influencée
+    par une variable confondante, un biais de sélection
+    ou une erreur de mesure.
+  </div>
+
+  <p>
+    L'
+    <a href="https://competencesrh.fr/analyse-donnees-rh/analyse-inferentielle-rh.html">analyse inférentielle RH</a>
+    permet notamment de quantifier l'incertitude associée
+    aux résultats et de tester certaines hypothèses,
+    sous réserve des conditions d'application des méthodes.
+  </p>
+
+</section>
+
+<!-- 08 METHODES STATISTIQUES -->
+
+<section class="section fade-in" id="methodes-statistiques">
+
+  <div class="section-label">// 08 · Méthodes statistiques</div>
+
+  <h2 class="section-title">
+    Quelles méthodes utiliser<br>
+    <em>pour analyser les facteurs RH ?</em>
+  </h2>
+
+  <div class="diag-table-wrap">
+    <table class="diag-table">
+      <thead>
+        <tr>
+          <th scope="col">Méthode</th>
+          <th scope="col">Utilité</th>
+          <th scope="col">Point de vigilance</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Segmentation</td>
+          <td>Comparer des taux entre populations</td>
+          <td>Effectifs, dénominateurs et composition des groupes</td>
+        </tr>
+        <tr>
+          <td>Tableaux croisés</td>
+          <td>Étudier les relations entre variables catégorielles</td>
+          <td>Cellules peu représentées et confidentialité</td>
+        </tr>
+        <tr>
+          <td>Corrélation de Pearson</td>
+          <td>Mesurer une association linéaire entre variables quantitatives</td>
+          <td>Valeurs extrêmes et relations non linéaires</td>
+        </tr>
+        <tr>
+          <td>Corrélation de Spearman</td>
+          <td>Étudier une association monotone à partir des rangs</td>
+          <td>Ne détecte pas toutes les formes de dépendance</td>
+        </tr>
+        <tr>
+          <td>Analyse de cohortes</td>
+          <td>Comparer des populations partageant un repère temporel</td>
+          <td>Durées de suivi et différences de contexte</td>
+        </tr>
+        <tr>
+          <td>Régression logistique</td>
+          <td>Étudier les associations avec un événement binaire</td>
+          <td>Spécification du modèle et facteurs confondants</td>
+        </tr>
+        <tr>
+          <td>Arbre de décision</td>
+          <td>Explorer des segmentations et interactions entre variables</td>
+          <td>Surapprentissage et instabilité des résultats</td>
+        </tr>
+        <tr>
+          <td>Analyse de survie</td>
+          <td>Étudier le délai avant un départ ou un autre événement</td>
+          <td>Censure, temporalité et hypothèses du modèle</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="diag-intro">
+    Dans une PME, une segmentation bien construite et
+    une analyse de cohortes peuvent déjà apporter des
+    informations utiles. Un modèle complexe n'est pertinent
+    que si les données, les effectifs et la question
+    étudiée le justifient.
+  </p>
+
+  <div class="diag-note">
+    <strong>Un arbre de décision ne découvre pas automatiquement
+    les causes d'un phénomène.</strong> Il identifie des
+    règles de séparation dans les données. Ces règles
+    doivent être examinées, validées et interprétées
+    dans leur contexte métier.
+  </div>
+
+</section>
+
+<!-- 09 OUTILS -->
+
+<section class="section fade-in" id="outils">
+
+  <div class="section-label">// 09 · Outils</div>
+
+  <h2 class="section-title">
+    Excel, Power BI ou Python :<br>
+    <em>quel outil pour le diagnostic RH ?</em>
+  </h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-icon">01</div>
+      <h3>Excel et Power Query</h3>
+      <p>
+        Consolider les exports RH, nettoyer les données,
+        construire des tableaux croisés et comparer
+        les indicateurs entre populations.
+      </p>
+      <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-excel-powerquery.html">
+        Tableau de bord RH Excel →
+      </a>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">02</div>
+      <h3>Power BI</h3>
+      <p>
+        Industrialiser les calculs, explorer les dimensions
+        organisationnelles, visualiser les écarts et
+        partager les résultats avec les personnes habilitées.
+      </p>
+      <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-power-bi.html">
+        Tableau de bord RH Power BI →
+      </a>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">03</div>
+      <h3>Python et R</h3>
+      <p>
+        Réaliser des analyses statistiques reproductibles,
+        des régressions, des analyses de survie et des
+        investigations multivariées adaptées aux données.
+      </p>
+      <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-python.html">
+        Tableau de bord RH Python →
+      </a>
+    </div>
+
+  </div>
+
+  <p class="diag-intro" style="margin-top:2rem;">
+    SQL peut également faciliter la préparation des données
+    et leur rapprochement entre plusieurs sources.
+    Ces outils sont complémentaires : le choix dépend
+    des compétences disponibles, de la question analytique,
+    de la reproductibilité attendue et des contraintes
+    de gouvernance.
+  </p>
+
+  <p>
+    Pour organiser la restitution des résultats, consultez
+    notre guide de construction d'un
+    <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-rh.html">tableau de bord RH</a>.
+  </p>
+
+</section>
+
+<!-- 10 LIMITES -->
+
+<section class="section fade-in" id="limites">
+
+  <div class="section-label">// 10 · Limites et vigilance</div>
+
+  <h2 class="section-title">
+    Ce que l'analyse diagnostique RH<br>
+    <em>ne permet pas d'affirmer</em>
+  </h2>
+
+  <div class="services-list">
+
+    <div class="service-item">
+      <div class="service-num">01</div>
+      <div class="service-body">
+        <h3>Les données ne décrivent pas toute la réalité</h3>
+        <p>
+          Le climat social, les relations professionnelles,
+          les contraintes informelles et les difficultés
+          vécues au travail ne sont pas toujours mesurés
+          dans le SIRH. Le diagnostic doit rester ouvert
+          aux informations qualitatives.
+        </p>
       </div>
       <div class="service-accent">◈</div>
     </div>
 
     <div class="service-item">
-      <div class="service-num">01.02</div>
+      <div class="service-num">02</div>
       <div class="service-body">
-        <h3>Pourquoi c'est le levier le plus sous-exploité des PME</h3>
-        <p>La plupart des PME s'arrêtent au tableau de bord descriptif. Elles savent que leur turnover est élevé. Elles ne savent pas <em>pourquoi</em>. Cette analyse transforme de simples constats passifs en outils de compréhension active — et évite les décisions managériales prises sur l'émotion plutôt que sur les faits.</p>
-        <ul class="service-tags">
-          <li>Leviers d'action</li><li>Décisions factuelles</li><li>Crédibilité DRH</li><li>Rigueur analytique</li>
-        </ul>
+        <h3>Les petits effectifs fragilisent les comparaisons</h3>
+        <p>
+          Deux départs dans une équipe de cinq personnes
+          représentent 40 %. Ce résultat peut évoluer
+          fortement avec un seul événement supplémentaire.
+          Il faut distinguer importance opérationnelle,
+          stabilité statistique et confidentialité.
+        </p>
       </div>
-      <div class="service-accent">◉</div>
+      <div class="service-accent">∑</div>
     </div>
+
+    <div class="service-item">
+      <div class="service-num">03</div>
+      <div class="service-body">
+        <h3>Les données historiques peuvent reproduire des biais</h3>
+        <p>
+          Les évaluations, promotions et décisions passées
+          ne constituent pas nécessairement des mesures
+          objectives. Elles peuvent refléter des conventions
+          organisationnelles ou des pratiques inéquitables.
+        </p>
+      </div>
+      <div class="service-accent">≠</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">04</div>
+      <div class="service-body">
+        <h3>Le diagnostic collectif ne justifie pas une décision individuelle</h3>
+        <p>
+          Une association observée au niveau d'une population
+          ne permet pas de déduire le comportement futur
+          d'un salarié particulier. Les résultats doivent
+          orienter la compréhension des situations de
+          travail, et non étiqueter les collaborateurs.
+        </p>
+      </div>
+      <div class="service-accent">◎</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">05</div>
+      <div class="service-body">
+        <h3>La confidentialité et le RGPD restent essentiels</h3>
+        <p>
+          La finalité du traitement, sa base juridique,
+          la minimisation des données, les habilitations,
+          les durées de conservation et l'information des
+          personnes doivent être examinées.
+          Une analyse d'impact peut être nécessaire selon
+          les risques du traitement.
+        </p>
+        <p>
+          Les données de santé font l'objet de protections
+          particulières. La pseudonymisation ne suffit pas
+          à rendre des données anonymes.
+        </p>
+        <p>
+          Consulter notre guide sur le
+          <a href="https://competencesrh.fr/conformite/rgpd-donnees-salaries.html">RGPD et les données des salariés</a>.
+        </p>
+      </div>
+      <div class="service-accent">§</div>
+    </div>
+
   </div>
+
 </section>
 
-<!-- SECTION 2 : EXEMPLE CONCRET -->
-<section class="section fade-in" style="padding-top: 0;">
-  <div class="section-label">// 02 · Exemple : d'un taux de turnover à une décision RH</div>
-  <div class="process-steps">
-    <div class="process-step">
-      <span class="step-num">Constat</span>
-      <h3>Analyse descriptive</h3>
-      <p>Le tableau de bord indique un taux de turnover global de 18% — anormalement élevé pour le secteur.</p>
-    </div>
-    <div class="process-arrow">→</div>
-    <div class="process-step">
-      <span class="step-num">Diagnostic</span>
-      <h3>Hypothèses et données</h3>
-      <p>Segmentation par ancienneté, métier, manager. Corrélations calculées entre départ et salaire, délai de promotion, charge de travail.</p>
-    </div>
-    <div class="process-arrow">→</div>
-    <div class="process-step">
-      <span class="step-num">Action</span>
-      <h3>Décision RH ciblée</h3>
-      <p>Résultat : 80% des départs concernent des collaborateurs de moins de 12 mois sous deux managers identifiés. Plan d'onboarding renforcé + coaching ciblé.</p>
-    </div>
-  </div>
-</section>
+<!-- 11 PEOPLE ANALYTICS -->
 
-<!-- SECTION 3 : DESCRIPTIF VS DIAGNOSTIQUE -->
 <section class="section fade-in">
-  <div class="section-label">// 03</div>
-  <h2 class="section-title">Analyse descriptive vs diagnostique :<br><em>ce qui change concrètement</em></h2>
-  <div class="compare-grid">
-    <div class="compare-col">
-      <div class="compare-head">Analyse descriptive</div>
-      <div class="compare-item"><strong>Question :</strong> Que s'est-il passé ?</div>
-      <div class="compare-item"><strong>Objectif :</strong> Décrire précisément la situation.</div>
-      <div class="compare-item"><strong>Exemple :</strong> "Le taux de turnover est de 15%."</div>
-      <div class="compare-item"><strong>Résultat :</strong> Un chiffre. Utile, mais insuffisant pour agir.</div>
-    </div>
-    <div class="compare-col after">
-      <div class="compare-head">Analyse diagnostique</div>
-      <div class="compare-item"><strong>Question :</strong> Pourquoi cela s'est-il produit ?</div>
-      <div class="compare-item"><strong>Objectif :</strong> Mettre en évidence les facteurs explicatifs.</div>
-      <div class="compare-item"><strong>Exemple :</strong> "Le turnover est concentré chez les moins de 18 mois d'ancienneté, dans le service commercial, sous un manager précis."</div>
-      <div class="compare-item"><strong>Résultat :</strong> Un levier d'action identifié et priorisé.</div>
-    </div>
-  </div>
-</section>
 
-<!-- SECTION 4 : DOMAINES D'APPLICATION -->
-<section class="section fade-in">
-  <div class="section-label">// 04 · Domaines d'application concrets</div>
-  <h2 class="section-title">Ce que le diagnostic RH<br><em>permet d'expliquer</em></h2>
-  <p style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted); max-width: 600px; line-height: 1.9; margin-bottom: 2rem;">
-    Six cas d'usage terrain où l'analyse diagnostique produit des décisions actionnables en moins de 48h.
+  <div class="section-label">// 11 · Maturité analytique</div>
+
+  <h2 class="section-title">
+    Le diagnostic dans les cinq approches<br>
+    <em>du People Analytics</em>
+  </h2>
+
+  <p class="diag-intro">
+    Ces cinq approches constituent une grille de lecture
+    pédagogique. Elles ne forment pas nécessairement une
+    succession obligatoire : les méthodes inférentielles,
+    notamment, peuvent intervenir à plusieurs étapes.
   </p>
+
+  <div class="diag-table-wrap">
+    <table class="diag-table">
+      <thead>
+        <tr>
+          <th scope="col">Approche</th>
+          <th scope="col">Question</th>
+          <th scope="col">Exemple RH</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <a href="https://competencesrh.fr/analyse-donnees-rh/analyse-descriptive-rh.html">
+              Analyse descriptive
+            </a>
+          </td>
+          <td>Que s'est-il passé ?</td>
+          <td>Le taux de départ est de 18 %.</td>
+        </tr>
+        <tr>
+          <td><strong>Analyse diagnostique</strong></td>
+          <td>Quels facteurs pourraient l'expliquer ?</td>
+          <td>Les départs sont concentrés durant la première année.</td>
+        </tr>
+        <tr>
+          <td>
+            <a href="https://competencesrh.fr/analyse-donnees-rh/analyse-inferentielle-rh.html">
+              Analyse inférentielle
+            </a>
+          </td>
+          <td>Quelle incertitude entoure les résultats ?</td>
+          <td>Estimer un intervalle de confiance autour de l'écart.</td>
+        </tr>
+        <tr>
+          <td>
+            <a href="https://competencesrh.fr/analyse-donnees-rh/analyse-predictive-rh.html">
+              Analyse prédictive
+            </a>
+          </td>
+          <td>Que pourrait-il se produire ?</td>
+          <td>Estimer les départs futurs à l'échelle d'une population.</td>
+        </tr>
+        <tr>
+          <td>Analyse prescriptive</td>
+          <td>Quelle action privilégier ?</td>
+          <td>Comparer plusieurs scénarios d'intégration et de fidélisation.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    Ces approches s'inscrivent dans une démarche plus large de
+    <a href="https://competencesrh.fr/data-rh/people-analytics.html">People Analytics</a>
+    et de
+    <a href="https://competencesrh.fr/data-rh.html">pilotage RH par la donnée</a>.
+  </p>
+
+</section>
+
+<!-- 12 ACCOMPAGNEMENT -->
+
+<section class="section fade-in">
+
+  <div class="section-label">// 12 · Accompagnement</div>
+
+  <h2 class="section-title">
+    Transformer vos constats RH<br>
+    <em>en investigations opérationnelles</em>
+  </h2>
+
+  <p class="diag-intro">
+    Vous disposez déjà d'indicateurs RH, d'exports de paie
+    ou de tableaux de bord, mais vous rencontrez des
+    difficultés pour expliquer les écarts observés ?
+    Le premier enjeu n'est pas nécessairement de déployer
+    un nouvel outil.
+  </p>
+
+  <p class="diag-intro">
+    Il consiste à structurer la question, vérifier les
+    données disponibles, sélectionner les bonnes dimensions
+    d'analyse et produire un diagnostic dont les conclusions
+    restent proportionnées aux éléments observés.
+  </p>
+
   <div class="cards">
+
     <div class="card">
-      <div class="card-icon">⟳</div>
-      <h3>Facteurs du turnover</h3>
-      <p>Déterminer si les départs ciblent un métier, une tranche d'âge ou s'ils sont corrélés à la charge de travail et au style de management.</p>
+      <div class="card-icon">01</div>
+      <h3>Cadrage du diagnostic</h3>
+      <p>
+        Définition des questions de gestion, du périmètre,
+        des populations et des indicateurs à étudier.
+      </p>
     </div>
+
     <div class="card">
-      <div class="card-icon">↗</div>
-      <h3>Causes de l'absentéisme</h3>
-      <p>Ventiler les absences pour distinguer surcharge ponctuelle, conditions de travail dégradées ou signaux de désengagement profond.</p>
+      <div class="card-icon">02</div>
+      <h3>Investigation des données</h3>
+      <p>
+        Consolidation des sources, segmentation, analyses
+        statistiques et identification des hypothèses
+        explicatives.
+      </p>
     </div>
+
     <div class="card">
-      <div class="card-icon">⧖</div>
-      <h3>Freins au recrutement</h3>
-      <p>Isoler l'impact de salaires déphasés, de critères trop restrictifs ou d'un processus d'embauche trop long sur le taux de conversion candidat.</p>
+      <div class="card-icon">03</div>
+      <h3>Restitution et autonomie</h3>
+      <p>
+        Présentation des résultats, documentation des
+        limites, pistes d'action et transmission des
+        méthodes aux équipes RH.
+      </p>
     </div>
-    <div class="card">
-      <div class="card-icon">∑</div>
-      <h3>Écarts de performance</h3>
-      <p>Comprendre si les écarts entre services viennent des compétences disponibles, de l'ancienneté, des outils ou du management intermédiaire.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">◎</div>
-      <h3>Leviers d'engagement</h3>
-      <p>Analyser si une baisse de motivation provient d'un manque de reconnaissance, d'opportunités de mobilité limitées ou d'une surcharge structurelle.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">€</div>
-      <h3>Écarts salariaux</h3>
-      <p>Mettre en lumière les biais cachés dans les grilles de salaire ou les politiques de promotion — par genre, génération ou ancienneté.</p>
-    </div>
+
   </div>
-</section>
 
-<!-- SECTION 5 : VARIABLES -->
-<section class="section fade-in">
-  <div class="section-label">// 05</div>
-  <h2 class="section-title">Variables cibles et variables explicatives :<br><em>la structure du diagnostic</em></h2>
-  <p style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted); max-width: 600px; line-height: 1.9; margin-bottom: 2.5rem;">
-    En analyse diagnostique, on sépare le phénomène à expliquer (la variable cible) des causes potentielles issues du SIRH (les variables explicatives). C'est aussi le fondement du <a href="https://competencesrh.fr/modelisation-donnees-rh/feature-engineering-rh.html" class="link-white-underline">feature engineering</a> pour le machine learning RH.
-  </p>
-  <div class="compare-grid">
-    <div class="compare-col">
-      <div class="compare-head">Variables cibles — le phénomène</div>
-      <div class="compare-item"><strong>Turnover</strong> — départ volontaire ou involontaire</div>
-      <div class="compare-item"><strong>Absentéisme</strong> — jours d'absence par service ou période</div>
-      <div class="compare-item"><strong>Engagement</strong> — score d'enquête interne ou proxy comportemental</div>
-      <div class="compare-item"><strong>Performance</strong> — note d'entretien ou atteinte d'objectifs</div>
-    </div>
-    <div class="compare-col after">
-      <div class="compare-head">Variables explicatives — les facteurs</div>
-      <div class="compare-item">Âge, ancienneté, salaire, métier, manager, distance domicile-travail</div>
-      <div class="compare-item">Charge de travail, style de management, pénibilité, taille d'équipe</div>
-      <div class="compare-item">Niveau de rémunération, fréquence des entretiens, perspectives de mobilité</div>
-      <div class="compare-item">Formations suivies, adéquation compétences/poste, outils disponibles</div>
-    </div>
+  <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem;">
+    <a href="https://competencesrh.fr/contact.html" class="btn-primary">
+      Échanger sur votre problématique →
+    </a>
+    <a href="https://competencesrh.fr/services.html" class="btn-ghost">
+      Découvrir les services Data RH
+    </a>
   </div>
-</section>
 
-<!-- SECTION 6 : MÉTHODES -->
-<section class="section fade-in">
-  <div class="section-label">// 06</div>
-  <h2 class="section-title">Les méthodes du diagnostic RH :<br><em>comment faire parler vos données</em></h2>
-
-  <div class="services-list">
-    <div class="service-item">
-      <div class="service-num">06.01</div>
-      <div class="service-body">
-        <h3>Quatre approches complémentaires</h3>
-
-        <p><strong>Analyse par segmentation</strong><br>
-        Diviser l'effectif en sous-groupes homogènes pour révéler des disparités masquées dans la moyenne globale. Un turnover de 15% peut cacher un service à 35% et un autre à 4%.</p>
-
-        <p><strong>Analyse de corrélation</strong><br>
-        Mesurer la force de la relation statistique entre deux variables — salaire et engagement, ancienneté et absentéisme. <em>Attention : corrélation ne signifie pas causalité.</em> Une corrélation élevée est une piste, pas une preuve.</p>
-
-        <p><strong>Analyse multivariée et arbres de décision</strong><br>
-        Étudier l'impact conjoint et hiérarchisé de plusieurs variables simultanées sur un phénomène. Exemple : le risque de départ est-il davantage expliqué par le salaire, le manager ou l'ancienneté — et dans quel ordre ?</p>
-
-        <p><strong>Analyse de cohortes</strong><br>
-        Suivre des groupes partageant un repère commun dans le temps. Exemple : les embauchés de 2023 ont-ils un taux de départ à 12 mois supérieur à ceux de 2022 ? C'est la méthode la plus efficace pour évaluer l'impact d'un changement managérial ou d'une nouvelle politique RH.</p>
-
-        <ul class="service-tags">
-          <li>Segmentation</li><li>Corrélation</li><li>Analyse de cohortes</li><li>Arbres de décision</li>
-        </ul>
-      </div>
-      <div class="service-accent">◫</div>
-    </div>
-
-    <div class="service-item">
-      <div class="service-num">06.02</div>
-      <div class="service-body">
-        <h3>Les outils selon le niveau d'analyse</h3>
-        <p>Pour les segmentations et croisements d'indicateurs courants, Excel et Power BI s'imposent comme points d'entrée efficaces — accessibles sans compétence technique avancée. Pour des matrices de corrélation ou des modèles multivariés, SQL, Python (Pandas, Scikit-learn) et R deviennent nécessaires.</p>
-        <p>Le choix de l'outil dépend d'une question simple : est-ce que je veux <em>voir</em> mes données (Power BI) ou <em>modéliser</em> mes données (Python) ?</p>
-        <ul class="service-tags">
-          <li>Excel avancé</li><li>Power BI</li><li>SQL</li><li>Python & Pandas</li><li>R</li>
-        </ul>
-      </div>
-      <div class="service-accent">⬡</div>
-    </div>
-  </div>
-</section>
-
-<!-- SECTION 7 : VIGILANCE -->
-<section class="section fade-in">
-  <div class="section-label">// 07</div>
-  <h2 class="section-title">Les limites du diagnostic :<br><em>ce qu'il ne peut pas faire</em></h2>
-  <div class="process-steps">
-    <div class="process-step">
-      <span class="step-num">01</span>
-      <h3>Le quantitatif ne capte pas tout</h3>
-      <p>Certaines causes profondes restent invisibles dans les chiffres — le climat informel, les tensions interpersonnelles, les ressentis individuels. L'analyse diagnostique doit être complétée par une approche qualitative : entretiens de départ, enquêtes engagement, retours managers.</p>
-    </div>
-    <div class="process-arrow">→</div>
-    <div class="process-step">
-      <span class="step-num">02</span>
-      <h3>La qualité des données est un préalable</h3>
-      <p>Des données mal saisies dans le SIRH, incomplètes ou non standardisées produisent des diagnostics biaisés — et des décisions dangereuses. Auditez vos bases avant d'analyser. Consultez également notre page sur la <a href="https://competencesrh.fr/conformite/rgpd-donnees-salaries.html" class="link-white-underline">conformité RGPD des données salariés</a>.</p>
-    </div>
-    <div class="process-arrow">→</div>
-    <div class="process-step">
-      <span class="step-num">03</span>
-      <h3>La corrélation n'est pas une preuve</h3>
-      <p>L'analyse diagnostique formule de fortes présomptions. L'<a href="https://competencesrh.fr/analyse-donnees-rh/analyse-inferentielle-rh.html">analyse inférentielle</a> valide ensuite si les relations observées sont statistiquement significatives ou nées du hasard — avant de décider d'un plan d'action.</p>
-    </div>
-  </div>
-</section>
-
-<!-- SECTION 8 : 5 NIVEAUX -->
-<section class="section fade-in">
-  <div class="section-label">// 08</div>
-  <h2 class="section-title">Le diagnostic dans les 5 niveaux<br><em>du People Analytics</em></h2>
-  <div class="compare-grid">
-    <div class="compare-col">
-      <div class="compare-head">Niveaux fondamentaux</div>
-      <div class="compare-item">
-        <strong>1. <a href="https://competencesrh.fr/analyse-donnees-rh/analyse-descriptive-rh.html" class="link-white-underline">Analyse descriptive</a></strong> — Constate l'existant.
-        <em style="display:block; margin-top:0.3rem; font-size:0.8rem; opacity:0.7;">"Le turnover est à 15%."</em>
-      </div>
-      <div class="compare-item">
-        <strong>2. Analyse diagnostique</strong> — Explique les facteurs.
-        <em style="display:block; margin-top:0.3rem; font-size:0.8rem; opacity:0.7;">"Le turnover culmine chez les nouveaux commerciaux sous 12 mois d'ancienneté."</em>
-      </div>
-      <div class="compare-item">
-        <strong>3. <a href="https://competencesrh.fr/analyse-donnees-rh/analyse-inferentielle-rh.html" class="link-white-underline">Analyse inférentielle</a></strong> — Valide la significativité.
-        <em style="display:block; margin-top:0.3rem; font-size:0.8rem; opacity:0.7;">"L'écart observé est-il statistiquement significatif ?"</em>
-      </div>
-    </div>
-    <div class="compare-col after">
-      <div class="compare-head">Niveaux avancés</div>
-      <div class="compare-item">
-        <strong>4. <a href="https://competencesrh.fr/analyse-donnees-rh/analyse-predictive-rh.html" class="link-white-underline">Analyse prédictive</a></strong> — Anticipe l'avenir.
-        <em style="display:block; margin-top:0.3rem; font-size:0.8rem; opacity:0.7;">"Quels profils risquent de démissionner dans les 6 prochains mois ?"</em>
-      </div>
-      <div class="compare-item">
-        <strong>5. Analyse prescriptive</strong> — Recommande l'action.
-        <em style="display:block; margin-top:0.3rem; font-size:0.8rem; opacity:0.7;">"Déployer ce plan de fidélisation sur ces 12 profils identifiés."</em>
-      </div>
-      <div class="compare-item">
-        Pour aller vers les niveaux avancés : <a href="https://competencesrh.fr/modelisation-donnees-rh.html" class="link-white-underline">modélisation des données RH</a>.
-      </div>
-    </div>
-  </div>
 </section>
 
 <!-- FAQ -->
-<section class="section fade-in">
+
+<section class="section fade-in" id="faq">
+
   <div class="section-label">// FAQ</div>
-  <h2 class="section-title">Questions fréquentes sur<br><em>l'analyse diagnostique RH</em></h2>
+
+  <h2 class="section-title">
+    Questions fréquentes sur<br>
+    <em>l'analyse diagnostique RH</em>
+  </h2>
 
   <div class="services-list">
 
@@ -453,7 +1781,14 @@
       <div class="service-num">Q.01</div>
       <div class="service-body">
         <h3>Qu'est-ce que l'analyse diagnostique RH ?</h3>
-        <p>C'est la démarche qui identifie les facteurs précis susceptibles d'expliquer un phénomène RH observé. Elle répond à <strong>"pourquoi cela s'est-il produit ?"</strong> — là où l'<a href="https://competencesrh.fr/analyse-donnees-rh/analyse-descriptive-rh.html">analyse descriptive</a> s'arrête au constat. C'est le deuxième niveau du People Analytics.</p>
+        <p>
+          L'analyse diagnostique RH recherche les facteurs
+          susceptibles d'expliquer un phénomène observé
+          dans les données RH. Elle combine segmentation,
+          comparaison, analyse statistique et investigation
+          terrain pour formuler des hypothèses et orienter
+          les décisions.
+        </p>
       </div>
       <div class="service-accent">?</div>
     </div>
@@ -461,8 +1796,16 @@
     <div class="service-item">
       <div class="service-num">Q.02</div>
       <div class="service-body">
-        <h3>Quelle est la différence entre corrélation et causalité en RH ?</h3>
-        <p>Une corrélation indique une relation statistique entre deux variables — les salariés moins bien payés partent davantage. Mais elle ne prouve pas que le salaire est la <em>cause directe</em> du départ : d'autres facteurs peuvent expliquer les deux simultanément. La causalité requiert une validation via des modèles inférentiels ou des enquêtes terrain complémentaires.</p>
+        <h3>
+          Quelle est la différence entre analyse descriptive
+          et analyse diagnostique RH ?
+        </h3>
+        <p>
+          L'analyse descriptive indique ce qui s'est produit.
+          L'analyse diagnostique recherche les facteurs
+          associés au phénomène et les mécanismes
+          susceptibles de l'expliquer.
+        </p>
       </div>
       <div class="service-accent">?</div>
     </div>
@@ -470,8 +1813,17 @@
     <div class="service-item">
       <div class="service-num">Q.03</div>
       <div class="service-body">
-        <h3>Comment identifier les causes du turnover par les données ?</h3>
-        <p>En quatre étapes : <strong>1)</strong> Partir du taux global (descriptif). <strong>2)</strong> Segmenter par métier, ancienneté, tranche d'âge, manager, service. <strong>3)</strong> Calculer les corrélations entre le départ et les variables SIRH disponibles. <strong>4)</strong> Construire un arbre de décision pour hiérarchiser les facteurs et identifier le levier prioritaire.</p>
+        <h3>
+          Quelle est la différence entre corrélation
+          et causalité en RH ?
+        </h3>
+        <p>
+          Une corrélation indique une association statistique
+          entre deux variables. La causalité suppose qu'une
+          modification d'un facteur produit un effet sur
+          un autre. Une association, même statistiquement
+          significative, ne suffit pas à démontrer cet effet.
+        </p>
       </div>
       <div class="service-accent">?</div>
     </div>
@@ -479,59 +1831,274 @@
     <div class="service-item">
       <div class="service-num">Q.04</div>
       <div class="service-body">
-        <h3>Faut-il des données parfaites pour commencer un diagnostic ?</h3>
-        <p>Non — mais il faut des données fiables sur les variables clés : date d'entrée, date de sortie, motif de départ, service, manager, salaire. Ces champs sont présents dans tout SIRH. L'audit de qualité des données prend généralement une demi-journée et conditionne la validité de toute l'analyse qui suit.</p>
+        <h3>
+          Comment identifier les causes du turnover
+          par les données ?
+        </h3>
+        <p>
+          Il faut définir précisément le turnover, vérifier
+          les données, segmenter les populations, comparer
+          les taux, examiner les facteurs associés et
+          confronter les hypothèses aux observations terrain.
+          Les actions engagées doivent ensuite être évaluées.
+        </p>
+      </div>
+      <div class="service-accent">?</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">Q.05</div>
+      <div class="service-body">
+        <h3>
+          Quels outils utiliser pour une analyse diagnostique RH ?
+        </h3>
+        <p>
+          Excel et Power BI permettent de réaliser les
+          segmentations et comparaisons courantes.
+          SQL facilite la préparation des données.
+          Python et R permettent notamment les analyses
+          statistiques multivariées et les modèles explicatifs.
+        </p>
+      </div>
+      <div class="service-accent">?</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">Q.06</div>
+      <div class="service-body">
+        <h3>Qu'est-ce que le paradoxe de Simpson en RH ?</h3>
+        <p>
+          Le paradoxe de Simpson désigne une situation dans
+          laquelle une tendance observée sur des données
+          agrégées s'inverse après segmentation.
+          En RH, il peut notamment résulter de différences
+          de composition des effectifs entre services.
+        </p>
+      </div>
+      <div class="service-accent">?</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">Q.07</div>
+      <div class="service-body">
+        <h3>
+          Faut-il des données parfaites pour commencer
+          un diagnostic RH ?
+        </h3>
+        <p>
+          Non. Il faut cependant des données suffisamment
+          fiables pour répondre à la question étudiée,
+          des définitions cohérentes et une connaissance
+          des limites des sources disponibles.
+        </p>
       </div>
       <div class="service-accent">?</div>
     </div>
 
   </div>
+
 </section>
 
-<!-- CTA BAND -->
+<!-- CTA -->
+
 <div class="cta-band">
   <div class="cta-band-inner">
-    <div class="cta-band-text">Ne vous contentez plus de constater.<br><em>Identifiez les vraies causes de vos mouvements RH.</em></div>
-    <a href="https://competencesrh.fr/contact.html" class="btn-primary">Lancer un diagnostic →</a>
+    <div class="cta-band-text">
+      Ne vous contentez plus de constater.<br>
+      <em>Comprenez les facteurs qui structurent vos résultats RH.</em>
+    </div>
+    <a href="https://competencesrh.fr/contact.html" class="btn-primary">
+      Lancer un diagnostic →
+    </a>
   </div>
 </div>
 
 <!-- CONCLUSION -->
-<section class="section fade-in" style="text-align: center; padding-bottom: 3rem;">
-  <div class="section-label" style="justify-content: center;">// Conclusion</div>
-  <h2 class="section-title" style="max-width: 700px; margin: 0 auto 1.5rem;">
-    L'analyse diagnostique est le pont<br>entre <em>le chiffre et la décision</em>.
-  </h2>
-  <p style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted); max-width: 540px; margin: 0 auto 2.5rem; line-height: 1.9;">
-    En connectant vos variables cibles à des facteurs explicatifs mesurables, vous quittez le pilotage à l'instinct pour déployer des plans correcteurs précis — sur les bons leviers, au bon moment.
-  </p>
-  <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-    <a href="https://competencesrh.fr/contact.html" class="btn-primary">Échanger avec un expert →</a>
-    <a href="https://competencesrh.fr/services.html" class="btn-ghost">Voir les services Data RH</a>
+
+<section class="section fade-in"
+  style="text-align:center;padding-bottom:3rem;">
+
+  <div class="section-label" style="justify-content:center;">
+    // Conclusion
   </div>
+
+  <h2 class="section-title"
+    style="max-width:750px;margin:0 auto 1.5rem;">
+    L'analyse diagnostique est le pont<br>
+    entre <em>le chiffre et la décision</em>.
+  </h2>
+
+  <p style="max-width:700px;margin:0 auto 2rem;line-height:1.9;">
+    Un indicateur révèle une situation. Une segmentation
+    en précise les contours. Une investigation confronte
+    les hypothèses aux données et au terrain.
+    C'est cette articulation entre expertise RH et
+    rigueur analytique qui donne au diagnostic sa
+    véritable valeur opérationnelle.
+  </p>
+
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+    <a href="https://competencesrh.fr/analyse-donnees-rh.html" class="btn-ghost">
+      Explorer l'analyse des données RH
+    </a>
+    <a href="https://competencesrh.fr/contact.html" class="btn-primary">
+      Échanger avec un expert →
+    </a>
+  </div>
+
 </section>
 
+</main>
+
 <!-- FOOTER -->
+
 <footer class="footer">
   <div class="footer-left">
     <div class="nav-logo">DATA<span>RH</span></div>
     <p>L'intelligence RH par la donnée.</p>
   </div>
+
   <div class="footer-links">
     <a href="https://competencesrh.fr/">Accueil</a>
     <a href="https://competencesrh.fr/services.html">Services</a>
     <a href="https://competencesrh.fr/lexique.html">Lexique IA</a>
     <a href="https://competencesrh.fr/contact.html">Contact</a>
   </div>
-  <div class="footer-copy">© 2026 DataRH. Tous droits réservés.</div>
+
+  <div class="footer-copy">
+    © 2026 CompétencesRH. Tous droits réservés.
+  </div>
 </footer>
 
+<!-- SIMULATEUR DU PARADOXE DE SIMPSON -->
+
 <script>
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+(function () {
+  "use strict";
+
+  const populations = {
+    global: {
+      a: { departures: 25, total: 100 },
+      b: { departures: 16, total: 100 },
+      interpretation:
+        "Le service A présente un taux de départ supérieur " +
+        "de 9 points à celui du service B. Une lecture globale " +
+        "pourrait conduire à investiguer prioritairement " +
+        "le service A. Mais les deux services ont-ils " +
+        "des populations comparables ?"
+    },
+
+    nouveaux: {
+      a: { departures: 24, total: 80 },
+      b: { departures: 8, total: 20 },
+      interpretation:
+        "Chez les collaborateurs de moins d'un an " +
+        "d'ancienneté, le service A présente un taux " +
+        "de départ inférieur de 10 points à celui " +
+        "du service B. La comparaison globale s'inverse."
+    },
+
+    anciens: {
+      a: { departures: 1, total: 20 },
+      b: { departures: 8, total: 80 },
+      interpretation:
+        "Chez les collaborateurs d'un an d'ancienneté " +
+        "et plus, le service A présente également un " +
+        "taux de départ inférieur, cette fois de 5 points. " +
+        "L'inversion est présente dans les deux sous-groupes : " +
+        "c'est le paradoxe de Simpson. Attention toutefois " +
+        "à l'incertitude liée aux petits effectifs."
+    }
+  };
+
+  const buttons = document.querySelectorAll("[data-diag-mode]");
+
+  const formatter = new Intl.NumberFormat("fr-FR", {
+    maximumFractionDigits: 1
+  });
+
+  function updateService(service, data) {
+    const rate = data.total > 0
+      ? data.departures / data.total * 100
+      : 0;
+
+    document.getElementById("diag-rate-" + service).textContent =
+      formatter.format(rate) + " %";
+
+    document.getElementById("diag-bar-" + service).style.width =
+      rate + "%";
+
+    document.getElementById("diag-meter-" + service)
+      .setAttribute("aria-valuenow", String(rate));
+
+    document.getElementById("diag-detail-" + service).textContent =
+      data.departures +
+      (data.departures === 1 ? " départ" : " départs") +
+      " sur " + data.total + " collaborateurs";
+  }
+
+  function render(mode) {
+    if (!Object.prototype.hasOwnProperty.call(populations, mode)) {
+      return;
+    }
+
+    const population = populations[mode];
+
+    updateService("a", population.a);
+    updateService("b", population.b);
+
+    document.getElementById("diag-result").textContent =
+      population.interpretation;
+
+    buttons.forEach(function (button) {
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.diagMode === mode)
+      );
+    });
+  }
+
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      render(button.dataset.diagMode);
+    });
+  });
+
+  render("global");
+})();
+</script>
+
+<!-- ANIMATIONS -->
+
+<script>
+(function () {
+  const elements = document.querySelectorAll(".fade-in");
+
+  if (
+    !("IntersectionObserver" in window) ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    elements.forEach(function (element) {
+      element.classList.add("visible");
+    });
+    return;
+  }
+
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
   }, { threshold: 0.08 });
-  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  elements.forEach(function (element) {
+    observer.observe(element);
+  });
+})();
 </script>
 
 </body>
 </html>
+
