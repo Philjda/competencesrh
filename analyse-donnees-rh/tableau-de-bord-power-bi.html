@@ -1,560 +1,3053 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Tableau de bord RH Power BI : guide complet pour industrialiser votre pilotage RH. Modélisation des données, formules DAX, partage sécurisé et cas pratiques PME."/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Tableau de bord RH Power BI : industrialiser le pilotage | CompetencesRH</title>
-  <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "ymacclcqrb");
-</script>
-  <link rel="stylesheet" href="../style.css"/>
-  <link rel="canonical" href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-power-bi.html" />
+
+  <meta name="description" content="Construisez un tableau de bord RH avec Power BI : exemple visuel, données fictives téléchargeables, modèle en étoile, mesures DAX et partage sécurisé en PME.">
+
+  <link rel="canonical" href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-power-bi.html">
+  <link rel="stylesheet" href="../style.css">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "@id": "https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-power-bi.html#article",
-    "isPartOf": {
-      "@type": "WebPage",
-      "@id": "https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-power-bi.html"
-    },
-    "headline": "Tableau de bord RH Power BI : industrialiser le pilotage RH en PME",
-    "description": "Méthodologie complète pour construire un tableau de bord RH professionnel avec Power BI : modélisation des données, formules DAX RH, partage sécurisé et gouvernance.",
-    "inLanguage": "fr",
-    "mainEntityOfPage": "https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-power-bi.html",
-    "datePublished": "2026-07-07",
-    "dateModified": "2026-07-07",
-    "author": {
-      "@type": "Organization",
-      "name": "DataRH",
-      "url": "https://competencesrh.fr"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "DataRH",
-      "url": "https://competencesrh.fr",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://competencesrh.fr/assets/logo.png"
-      }
-    }
-  }
-  </script>
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="CompétencesRH">
+  <meta property="og:title" content="Tableau de bord RH Power BI : industrialiser le pilotage">
+  <meta property="og:description" content="Un exemple de tableau de bord RH, des données fictives et des mesures DAX pour construire votre outil de pilotage.">
+  <meta property="og:url" content="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-power-bi.html">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
+    "@graph": [
       {
-        "@type": "Question",
-        "name": "Power BI est-il adapté aux PME ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Oui, Power BI est particulièrement adapté aux PME de 50 à 500 salariés qui ont dépassé les limites d'Excel. La licence Power BI Pro coûte environ 10€ par utilisateur/mois, ce qui reste accessible. La vraie question n'est pas la taille de l'entreprise, mais la maturité des besoins : multi-utilisateurs, multi-sources, partage sécurisé."
-        }
+        "@type": "Article",
+        "@id": "https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-power-bi.html#article",
+        "headline": "Tableau de bord RH avec Power BI : industrialiser le pilotage",
+        "description": "Guide pratique de construction d'un tableau de bord RH avec Power BI : préparation des données, modélisation, mesures DAX, actualisation et sécurité.",
+        "inLanguage": "fr-FR",
+        "datePublished": "2026-07-07",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-power-bi.html"
+        },
+        "author": {
+          "@id": "https://competencesrh.fr/#organisation"
+        },
+        "publisher": {
+          "@id": "https://competencesrh.fr/#organisation"
+        },
+        "about": [
+          {"@type": "Thing", "name": "Power BI"},
+          {"@type": "Thing", "name": "Tableau de bord RH"},
+          {"@type": "Thing", "name": "DAX"},
+          {"@type": "Thing", "name": "People analytics"}
+        ]
       },
       {
-        "@type": "Question",
-        "name": "Faut-il savoir coder pour utiliser Power BI ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Non pour les visuels de base, oui pour aller plus loin. Construire un tableau de bord RH opérationnel ne nécessite pas de code. En revanche, maîtriser le langage DAX (Data Analysis Expressions) devient indispensable pour créer des KPI avancés comme un turnover glissant ou une masse salariale annualisée."
-        }
+        "@type": "Organization",
+        "@id": "https://competencesrh.fr/#organisation",
+        "name": "CompétencesRH",
+        "url": "https://competencesrh.fr/"
       },
       {
-        "@type": "Question",
-        "name": "Power BI est-il compatible avec le RGPD ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Oui, à condition de configurer correctement la gouvernance. Power BI permet de définir des rôles (RLS - Row Level Security) pour restreindre l'accès aux données sensibles selon le profil utilisateur. Les données peuvent être hébergées en Europe. La conformité RGPD dépend de votre paramétrage, pas de l'outil."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Quelle est la différence entre Power BI Desktop et Power BI Service ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Power BI Desktop est l'outil gratuit de création, installé sur votre poste. Power BI Service est la plateforme cloud (payante) qui permet de publier, partager et planifier les actualisations des rapports. Pour un usage professionnel en équipe, les deux sont nécessaires."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Combien de temps pour construire un premier tableau de bord RH sur Power BI ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Comptez 2 à 3 semaines pour un premier TDB RH opérationnel incluant la modélisation des données, les 5 à 8 KPI prioritaires, et la mise en place du partage sécurisé. Ce délai suppose que vos sources de données sont déjà identifiées et accessibles. Si un <a href='https://competencesrh.fr/ia/nettoyage-donnees-rh.html'>nettoyage des données</a> est nécessaire, ajoutez 1 à 2 semaines."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Existe-t-il un équivalent gratuit à Power BI pour un tableau de bord RH ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Oui. Power BI Desktop est lui-même gratuit pour construire un tableau de bord sur son poste ; c'est le partage avec des collègues qui demande en général une licence. Pour un tableau de bord partagé sans licence, Excel avec Power Query, Looker Studio (gratuit, de Google) ou un tableau de bord en Python sont les alternatives courantes."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Quelle est la différence entre un rapport et un tableau de bord dans Power BI ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Dans Power BI, un rapport est un ensemble de pages interactives construit à partir d'un modèle de données. Un tableau de bord (dashboard) est une page unique du service Power BI qui rassemble des vignettes épinglées depuis un ou plusieurs rapports, pour une lecture d'ensemble."
-        }
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Accueil",
+            "item": "https://competencesrh.fr/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Analyse des données RH",
+            "item": "https://competencesrh.fr/analyse-donnees-rh.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Tableau de bord RH Power BI",
+            "item": "https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-power-bi.html"
+          }
+        ]
       }
     ]
   }
   </script>
+
+  <style>
+    .pbi-breadcrumb {
+      max-width: 1200px;
+      margin: auto;
+      padding: 1.5rem;
+      font-size: .75rem;
+      line-height: 1.8;
+      color: var(--text-muted, #aaa);
+    }
+
+    .pbi-breadcrumb a,
+    .pbi-link,
+    .pbi-toc a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .pbi-note,
+    .pbi-toc {
+      border: 1px solid rgba(255,255,255,.15);
+      background: rgba(255,255,255,.035);
+      padding: 1.5rem;
+      margin: 2rem 0;
+      line-height: 1.8;
+    }
+
+    .pbi-toc ol {
+      padding-left: 1.5rem;
+    }
+
+    .pbi-toc li {
+      margin: .4rem 0;
+    }
+
+    .pbi-dashboard {
+      background: #101821;
+      border: 1px solid #354454;
+      border-radius: 8px;
+      color: #eef2f6;
+      padding: clamp(1rem, 3vw, 2rem);
+      margin: 2rem 0;
+      font-family: var(--font-mono, monospace);
+    }
+
+    .pbi-dashboard h3,
+    .pbi-dashboard h4 {
+      color: #eef2f6;
+      margin-bottom: 1rem;
+    }
+
+    .pbi-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .pbi-small {
+      color: #b6c4d2;
+      font-size: .75rem;
+      line-height: 1.6;
+    }
+
+    .pbi-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .pbi-filters label {
+      display: flex;
+      flex-direction: column;
+      gap: .4rem;
+      font-size: .8rem;
+    }
+
+    .pbi-filters select {
+      background: #192531;
+      color: #fff;
+      border: 1px solid #506173;
+      border-radius: 4px;
+      padding: .7rem;
+      font: inherit;
+    }
+
+    .pbi-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: .8rem;
+      margin-bottom: 1rem;
+    }
+
+    .pbi-kpi,
+    .pbi-panel {
+      background: #192531;
+      border: 1px solid #354454;
+      border-radius: 5px;
+      padding: 1rem;
+      min-width: 0;
+    }
+
+    .pbi-value {
+      display: block;
+      color: #fff;
+      font-family: var(--font-syne, sans-serif);
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      margin: .6rem 0;
+    }
+
+    .pbi-charts {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1rem;
+    }
+
+    .pbi-chart {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .pbi-bar-row {
+      margin: 1rem 0;
+    }
+
+    .pbi-bar-label {
+      display: flex;
+      justify-content: space-between;
+      gap: .5rem;
+      margin-bottom: .4rem;
+      font-size: .8rem;
+    }
+
+    .pbi-bar-track {
+      height: 12px;
+      background: #354454;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .pbi-bar-fill {
+      height: 100%;
+      background: #e6bf55;
+      border-radius: 3px;
+    }
+
+    .pbi-insight {
+      border-left: 3px solid #e6bf55;
+      background: #192531;
+      margin-top: 1rem;
+      padding: 1rem;
+      font-size: .8rem;
+      line-height: 1.8;
+    }
+
+    .pbi-table-wrap {
+      overflow-x: auto;
+      margin: 2rem 0;
+    }
+
+    .pbi-table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 620px;
+      font-family: var(--font-mono, monospace);
+      font-size: .8rem;
+      line-height: 1.7;
+    }
+
+    .pbi-table th,
+    .pbi-table td {
+      text-align: left;
+      vertical-align: top;
+      padding: 1rem .75rem;
+      border-bottom: 1px solid rgba(255,255,255,.13);
+    }
+
+    .pbi-table th {
+      color: #fff;
+    }
+
+    .pbi-table td {
+      color: var(--text-muted, #bbb);
+    }
+
+    .pbi-table td:first-child {
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .pbi-table caption {
+      text-align: left;
+      margin-bottom: 1rem;
+    }
+
+    .pbi-code {
+      background: #101821;
+      border: 1px solid #354454;
+      border-left: 3px solid #e6bf55;
+      border-radius: 4px;
+      padding: 1.2rem;
+      margin: 1.5rem 0;
+      overflow-x: auto;
+      color: #e7edf5;
+      font-family: var(--font-mono, monospace);
+      font-size: .8rem;
+      line-height: 1.8;
+      tab-size: 4;
+    }
+
+    .pbi-model {
+      background: #101821;
+      color: #eef2f6;
+      border: 1px solid #354454;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .pbi-model svg {
+      width: 100%;
+      height: auto;
+    }
+
+    .pbi-downloads {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .8rem;
+      margin: 1.5rem 0;
+    }
+
+    .pbi-download {
+      font: inherit;
+      font-size: .8rem;
+      color: #eef2f6;
+      background: #192531;
+      border: 1px solid #506173;
+      border-radius: 4px;
+      padding: .8rem 1rem;
+      cursor: pointer;
+    }
+
+    .pbi-download:hover {
+      border-color: #e6bf55;
+    }
+
+    .pbi-faq details {
+      border-bottom: 1px solid rgba(255,255,255,.15);
+      padding: 1.2rem 0;
+    }
+
+    .pbi-faq summary {
+      cursor: pointer;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .pbi-faq details p {
+      margin-top: 1rem;
+      line-height: 1.8;
+    }
+
+    .pbi-dashboard :focus-visible,
+    .pbi-download:focus-visible,
+    .pbi-faq summary:focus-visible {
+      outline: 2px solid #e6bf55;
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 850px) {
+      .pbi-kpis {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+
+      .pbi-charts {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .pbi-kpis {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<nav class="nav">
-  <a class="nav-logo" href="https://competencesrh.fr">DATA<span>RH</span></a>
+<nav class="nav" aria-label="Navigation principale">
+  <a class="nav-logo" href="https://competencesrh.fr/">DATA<span>RH</span></a>
+
   <ul class="nav-links">
     <li><a href="https://competencesrh.fr/">Accueil</a></li>
     <li><a href="https://competencesrh.fr/services.html">Consultant data RH</a></li>
     <li><a href="https://competencesrh.fr/conseil-implementation-ia-rh.html">Conseil IA RH</a></li>
-    <li><a href="https://competencesrh.fr/data-rh.html" class="active" aria-current="page">Data RH</a></li>
+    <li><a href="https://competencesrh.fr/data-rh.html" class="active">Data RH</a></li>
     <li><a href="https://competencesrh.fr/automatisation.html">Automatisation</a></li>
     <li><a href="https://competencesrh.fr/ia-rh.html">IA RH</a></li>
     <li><a href="https://competencesrh.fr/realisations.html">Réalisations</a></li>
     <li><a href="https://competencesrh.fr/blog.html">Blog</a></li>
   </ul>
-  <a href="https://competencesrh.fr/contact.html" class="nav-cta">Réserver un appel →</a>
+
+  <a href="https://competencesrh.fr/contact.html" class="nav-cta">
+    Réserver un appel →
+  </a>
 </nav>
 
-<header class="page-hero fade-in">
-  <div class="section-label">// Outils & Méthodologie</div>
-  <div class="section-label"><span class="dot"></span> Guide pratique · DRH & Responsables Data</div>
+<main>
+
+<nav class="pbi-breadcrumb" aria-label="Fil d'Ariane">
+  <a href="https://competencesrh.fr/">Accueil</a>
+  ›
+  <a href="https://competencesrh.fr/analyse-donnees-rh.html">Analyse des données RH</a>
+  ›
+  <span aria-current="page">Tableau de bord RH Power BI</span>
+</nav>
+
+<header class="page-hero">
+
+  <div class="section-label">
+    // Outils & Méthodologie
+  </div>
+
+  <div class="section-label">
+    <span class="dot"></span>
+    Guide pratique · DRH & Responsables data
+  </div>
+
   <h1 class="page-title">
     Tableau de bord RH<br>
     avec Power BI :<br>
     <em>industrialiser le pilotage</em>
   </h1>
+
   <p class="page-sub">
-    Votre <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-excel-powerquery.html" style="color:inherit; text-decoration:underline;">tableau de bord Excel</a> atteint ses limites : trop de sources, trop d'utilisateurs, trop de maintenance. Power BI est l'étape naturelle pour passer d'un pilotage individuel à une véritable Business Intelligence RH partagée, sécurisée et automatisée.
-    L'implémentation d'un outil de Business Intelligence comme Microsoft Power BI ne se limite pas à la création de graphiques visuels. Elle s'inscrit dans une démarche globale d'<a href="https://competencesrh.fr/analyse-donnees-rh.html" >analyse de données RH</a> visant à transformer vos indicateurs bruts en leviers de pilotage stratégique pour l'entreprise.
+    Vos données RH sont réparties entre votre logiciel de paie,
+    votre SIRH et plusieurs fichiers Excel ? Power BI permet
+    de les consolider dans un modèle de données commun et de
+    construire des rapports interactifs adaptés aux besoins
+    de la direction et des équipes RH.
   </p>
+
+  <p class="page-sub">
+    Découvrez comment construire un tableau de bord RH avec
+    Power BI : préparation des données avec Power Query,
+    modélisation en étoile, calcul des indicateurs en DAX,
+    actualisation et gestion des accès.
+  </p>
+
+  <p class="page-sub">
+    Ce guide s'inscrit dans une démarche globale
+    d'<a class="pbi-link" href="https://competencesrh.fr/analyse-donnees-rh.html">analyse des données RH</a>.
+    Il comprend une démonstration interactive et des fichiers
+    CSV fictifs permettant de reproduire les calculs.
+  </p>
+
+  <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem;">
+    <a href="#demonstration" class="btn-primary">
+      Tester le tableau de bord →
+    </a>
+    <a href="#donnees" class="btn-ghost">
+      Télécharger les données
+    </a>
+  </div>
+
   <div class="hero-stats">
     <div class="stat">
-      <span class="stat-num">10€</span>
-      <span class="stat-label">par utilisateur/mois<br>pour la licence Power BI Pro</span>
+      <span class="stat-num">7</span>
+      <span class="stat-label">Mesures DAX<br>documentées</span>
     </div>
+
     <div class="stat-divider"></div>
+
     <div class="stat">
-      <span class="stat-num">100+</span>
-      <span class="stat-label">connecteurs natifs<br>(SIRH, paie, ATS, Excel)</span>
+      <span class="stat-num">12</span>
+      <span class="stat-label">Mois de données<br>fictives</span>
     </div>
+
     <div class="stat-divider"></div>
+
     <div class="stat">
-      <span class="stat-num">3 sem.</span>
-      <span class="stat-label">pour un premier TDB RH<br>professionnel et partagé</span>
+      <span class="stat-num">5</span>
+      <span class="stat-label">Tables CSV<br>à importer</span>
     </div>
   </div>
+
 </header>
 
-<div class="marquee-wrap">
+<div class="marquee-wrap" aria-hidden="true">
   <div class="marquee-track">
     <span>Power BI RH</span><span class="sep">·</span>
     <span>DAX</span><span class="sep">·</span>
-    <span>Modélisation des données</span><span class="sep">·</span>
     <span>Power Query</span><span class="sep">·</span>
+    <span>Modélisation des données</span><span class="sep">·</span>
     <span>Row Level Security</span><span class="sep">·</span>
-    <span>Partage sécurisé</span><span class="sep">·</span>
-    <span>KPI RH</span><span class="sep">·</span>
-    <span>Business Intelligence</span><span class="sep">·</span>
+    <span>People analytics</span><span class="sep">·</span>
     <span>Power BI RH</span><span class="sep">·</span>
     <span>DAX</span><span class="sep">·</span>
-    <span>Modélisation des données</span><span class="sep">·</span>
     <span>Power Query</span><span class="sep">·</span>
+    <span>Modélisation des données</span><span class="sep">·</span>
     <span>Row Level Security</span><span class="sep">·</span>
-    <span>Partage sécurisé</span><span class="sep">·</span>
-    <span>KPI RH</span><span class="sep">·</span>
-    <span>Business Intelligence</span><span class="sep">·</span>
+    <span>People analytics</span><span class="sep">·</span>
   </div>
 </div>
 
-<section class="section fade-in">
-  <div class="section-label">// 01</div>
-  <h2 class="section-title">Quand passer d'Excel à Power BI<br><em>les 5 signaux qui ne trompent pas</em></h2>
-  <div class="services-list">
-    <div class="service-item">
-      <div class="service-num">01.01</div>
-      <div class="service-body">
-        <h3>Le fichier Excel devient lent</h3>
-        <p>Vous commencez à ressentir des ralentissements dès que votre fichier dépasse 50 000 lignes. Les actualisations prennent plusieurs minutes. Les tableaux croisés dynamiques figent l'application. C'est le premier signal technique : Excel a atteint son plafond de verre pour votre volumétrie.</p>
-        <ul class="service-tags">
-          <li>Seuil : 50 000 lignes</li><li>Ralentissements</li><li>Figeages</li>
-        </ul>
-      </div>
-      <div class="service-accent">◈</div>
-    </div>
-    <div class="service-item">
-      <div class="service-num">01.02</div>
-      <div class="service-body">
-        <h3>Vous multipliez les versions du fichier</h3>
-        <p>"TDB_RH_v3_FINAL_v2_bis.xlsx". Vous connaissez cette situation : plusieurs personnes travaillent sur le même fichier, chacun a sa version, personne ne sait laquelle fait foi. Le versioning manuel devient ingérable. Power BI résout ce problème avec un espace cloud unique et versionné.</p>
-        <ul class="service-tags">
-          <li>Versioning</li><li>Collaboration</li><li>Source unique</li>
-        </ul>
-      </div>
-      <div class="service-accent">◉</div>
-    </div>
-    <div class="service-item">
-      <div class="service-num">01.03</div>
-      <div class="service-body">
-        <h3>Vous avez plus de 5 sources de données</h3>
-        <p>SIRH, logiciel de paie, ATS de recrutement, outil de formation, enquête climat social, fichier Excel des entretiens... Multiplier les connexions dans un seul fichier Excel devient fragile. Power BI gère nativement plus de 100 connecteurs et permet de modéliser les relations entre sources.</p>
-        <ul class="service-tags">
-          <li>Multi-sources</li><li>Connecteurs natifs</li><li>Relations</li>
-        </ul>
-      </div>
-      <div class="service-accent">◫</div>
-    </div>
-    <div class="service-item">
-      <div class="service-num">01.04</div>
-      <div class="service-body">
-        <h3>Vous devez partager avec plus de 3 utilisateurs</h3>
-        <p>Envoyer un fichier Excel par email à 10 managers, c'est la porte ouverte aux mauvaises interprétations, aux données obsolètes, aux erreurs de manipulation. Power BI Service permet de publier un rapport interactif, accessible via un lien, actualisé automatiquement.</p>
-        <ul class="service-tags">
-          <li>Partage sécurisé</li><li>Actualisation auto</li><li>Accès web</li>
-        </ul>
-      </div>
-      <div class="service-accent">⬡</div>
-    </div>
-    <div class="service-item">
-      <div class="service-num">01.05</div>
-      <div class="service-body">
-        <h3>Vous avez besoin de restreindre les accès</h3>
-        <p>Un manager ne doit voir que les données de son équipe. Un dirigeant veut une vue consolidée. Excel ne permet pas cette granularité. Power BI intègre le Row Level Security (RLS) : le même rapport affiche des données différentes selon l'utilisateur connecté.</p>
-        <ul class="service-tags">
-          <li>Row Level Security</li><li>Vues personnalisées</li><li>Confidentialité</li>
-        </ul>
-      </div>
-      <div class="service-accent">◈</div>
-    </div>
+<section class="section">
+
+  <div class="section-label">// 01 · Positionnement</div>
+
+  <h2 class="section-title">
+    Pourquoi utiliser Power BI<br>
+    <em>pour le pilotage RH ?</em>
+  </h2>
+
+  <p>
+    Power BI est un outil de Business Intelligence permettant
+    de connecter des sources de données, de construire un modèle
+    analytique et de produire des rapports interactifs.
+  </p>
+
+  <p>
+    Appliqué aux ressources humaines, il facilite le suivi
+    des effectifs, des mouvements du personnel, de l'absentéisme,
+    de la masse salariale et des recrutements.
+  </p>
+
+  <p>
+    Contrairement à un simple assemblage de graphiques,
+    un rapport Power BI repose sur des relations entre tables,
+    des règles de calcul centralisées et des filtres permettant
+    d'explorer les données selon différents périmètres.
+  </p>
+
+  <p>
+    Si votre besoin concerne avant tout la définition des
+    indicateurs et la conception de votre outil de pilotage,
+    commencez par notre guide du
+    <a class="pbi-link" href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-rh.html">tableau de bord RH</a>.
+  </p>
+
+  <div class="pbi-toc">
+    <strong>Dans ce guide</strong>
+
+    <ol>
+      <li><a href="#demonstration">Exemple interactif de tableau de bord RH</a></li>
+      <li><a href="#donnees">Télécharger les données fictives</a></li>
+      <li><a href="#excel-powerbi">Quand passer d'Excel à Power BI ?</a></li>
+      <li><a href="#power-query">Préparer les données avec Power Query</a></li>
+      <li><a href="#modele">Construire le modèle relationnel</a></li>
+      <li><a href="#dax">Les mesures DAX pour les RH</a></li>
+      <li><a href="#validation">Contrôler les résultats</a></li>
+      <li><a href="#rapport">Construire les pages du rapport</a></li>
+      <li><a href="#securite">Partager et sécuriser les données</a></li>
+      <li><a href="#accompagnement">Mettre en œuvre votre projet</a></li>
+    </ol>
   </div>
-  <div style="max-width: var(--max-w); margin: 2rem auto 0; padding: 1.5rem; border-left: 3px solid #fff; background: rgba(255,255,255,0.02); font-family: var(--font-mono); font-size: 0.85rem;">
-    <strong>💡 Mon conseil :</strong> Si vous reconnaissez 2 ou plus de ces signaux dans votre situation, la migration vers Power BI n'est plus une option. C'est une question de mois avant qu'elle s'impose d'elle-même.
-  </div>
+
 </section>
 
-<section class="section fade-in">
-  <div class="section-label">// 02</div>
-  <h2 class="section-title">Architecture Power BI pour les RH<br><em>la modélisation, clé de tout</em></h2>
-  <div class="services-list">
-    <div class="service-item">
-      <div class="service-num">02.01</div>
-      <div class="service-body">
-        <h3>Le modèle en étoile (Star Schema)</h3>
-        <p>La force de Power BI repose sur sa modélisation. Pour les RH, le modèle en étoile est quasi-obligatoire : une table de faits centrale (ex: mouvements de personnel) entourée de tables de dimensions (salariés, services, dates, sites). Cette structure permet des calculs rapides et des relations claires.</p>
-        <p>C'est exactement la même logique que pour construire un <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-rh.html" style="color:inherit; text-decoration:underline;">tableau de bord RH</a> pertinent : sans structure, pas d'analyse fiable.</p>
-        <ul class="service-tags">
-          <li>Star Schema</li><li>Tables de faits</li><li>Tables de dimensions</li>
-        </ul>
+<section class="section" id="demonstration">
+
+  <div class="section-label">// 02 · Démonstration</div>
+
+  <h2 class="section-title">
+    Exemple de tableau de bord RH<br>
+    <em>avec filtres interactifs</em>
+  </h2>
+
+  <p>
+    Cette démonstration reproduit le fonctionnement d'une page
+    de synthèse que l'on pourrait construire dans Power BI.
+    Sélectionnez un mois ou un service pour observer
+    l'actualisation des indicateurs.
+  </p>
+
+  <p>
+    Les résultats sont calculés à partir des mêmes données
+    fictives que les fichiers CSV proposés en téléchargement
+    dans la section suivante.
+  </p>
+
+  <figure class="pbi-dashboard">
+
+    <div class="pbi-header">
+      <div>
+        <h3>Pilotage des ressources humaines</h3>
+        <div class="pbi-small">
+          Démonstration CompétencesRH
+        </div>
       </div>
-      <div class="service-accent">◈</div>
-    </div>
-    <div class="service-item">
-      <div class="service-num">02.02</div>
-      <div class="service-body">
-        <h3>Les 6 tables RH indispensables</h3>
-        <p>Dans 90% de mes projets Power BI RH, je retrouve ces 6 tables de base : <strong>Salariés</strong> (matricule, nom, date d'entrée, contrat), <strong>Services</strong> (hiérarchie, rattachement), <strong>Dates</strong> (calendrier continu), <strong>Mouvements</strong> (entrées, sorties, mutations), <strong>Paie</strong> (brut, net, variables), <strong>Absences</strong> (type, durée, motif). À partir de ces 6 tables, vous construisez tous les <a href="https://competencesrh.fr/analyse-donnees-rh/indicateurs-rh.html" style="color:inherit; text-decoration:underline;">indicateurs RH</a> essentiels.</p>
-        <ul class="service-tags">
-          <li>Salariés</li><li>Services</li><li>Dates</li><li>Mouvements</li><li>Paie</li><li>Absences</li>
-        </ul>
+
+      <div class="pbi-small">
+        Exercice 2026<br>
+        Données entièrement fictives
       </div>
-      <div class="service-accent">◉</div>
     </div>
-    <div class="service-item">
-      <div class="service-num">02.03</div>
-      <div class="service-body">
-        <h3>Power Query : le pont avec vos sources</h3>
-        <p>Power BI utilise le même moteur Power Query qu'Excel. Si vous avez déjà construit des flux sur <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-excel-powerquery.html" style="color:inherit; text-decoration:underline;">Excel avec Power Query</a>, 80% du travail est déjà fait. La différence : Power Query dans Power BI peut se connecter directement à des bases SQL, des APIs SIRH, ou SharePoint, sans passer par des fichiers intermédiaires.</p>
-        <ul class="service-tags">
-          <li>Réutilisation Power Query</li><li>Connexions directes</li><li>API SIRH</li>
-        </ul>
+
+    <div class="pbi-filters">
+      <label>
+        Période
+        <select id="pbi-month">
+          <option value="1">Janvier</option>
+          <option value="2">Février</option>
+          <option value="3">Mars</option>
+          <option value="4">Avril</option>
+          <option value="5">Mai</option>
+          <option value="6">Juin</option>
+          <option value="7">Juillet</option>
+          <option value="8">Août</option>
+          <option value="9">Septembre</option>
+          <option value="10">Octobre</option>
+          <option value="11">Novembre</option>
+          <option value="12" selected>Décembre</option>
+        </select>
+      </label>
+
+      <label>
+        Service
+        <select id="pbi-service">
+          <option value="ALL">Tous les services</option>
+          <option value="PROD">Production</option>
+          <option value="LOG">Logistique</option>
+          <option value="COM">Commercial</option>
+          <option value="ADM">Administration</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="pbi-kpis" aria-live="polite">
+
+      <div class="pbi-kpi">
+        <div class="pbi-small">Effectif fin de mois</div>
+        <strong class="pbi-value" id="pbi-headcount">—</strong>
+        <div class="pbi-small">Salariés actifs</div>
       </div>
-      <div class="service-accent">◫</div>
+
+      <div class="pbi-kpi">
+        <div class="pbi-small">Taux de départs mensuel</div>
+        <strong class="pbi-value" id="pbi-turnover">—</strong>
+        <div class="pbi-small">Départs / effectif moyen</div>
+      </div>
+
+      <div class="pbi-kpi">
+        <div class="pbi-small">Absentéisme mensuel</div>
+        <strong class="pbi-value" id="pbi-absence">—</strong>
+        <div class="pbi-small">Heures / heures théoriques</div>
+      </div>
+
+      <div class="pbi-kpi">
+        <div class="pbi-small">Masse salariale brute</div>
+        <strong class="pbi-value" id="pbi-payroll">—</strong>
+        <div class="pbi-small">Rémunérations du mois</div>
+      </div>
+
     </div>
+
+    <div class="pbi-charts">
+
+      <div class="pbi-panel">
+        <h4>Évolution de l'absentéisme</h4>
+
+        <svg id="pbi-trend"
+             class="pbi-chart"
+             viewBox="0 0 360 220"
+             role="img"
+             aria-label="Évolution mensuelle du taux d'absentéisme">
+        </svg>
+      </div>
+
+      <div class="pbi-panel">
+        <h4>Absentéisme par service</h4>
+
+        <div id="pbi-bars"></div>
+
+        <div class="pbi-small">
+          Comparaison de tous les services pour le mois sélectionné.
+        </div>
+      </div>
+
+    </div>
+
+    <div class="pbi-insight" id="pbi-insight" aria-live="polite">
+      Sélectionnez une période pour afficher les résultats.
+    </div>
+
+    <noscript>
+      <p>
+        Activez JavaScript pour utiliser les filtres et télécharger
+        les fichiers de démonstration.
+      </p>
+    </noscript>
+
+    <figcaption class="pbi-small" style="margin-top:1rem;">
+      Démonstration HTML et JavaScript inspirée d'un rapport
+      Power BI. Il ne s'agit pas d'un rapport Microsoft Power BI
+      intégré. Toutes les données sont synthétiques et ne
+      correspondent à aucun salarié ni à aucun client réel.
+    </figcaption>
+
+  </figure>
+
+  <div class="pbi-note">
+    <strong>Du graphique à la décision</strong>
+
+    <p>
+      Un écart d'absentéisme entre deux services constitue
+      un signal à explorer. Il ne démontre pas à lui seul
+      un problème d'organisation ou de management.
+    </p>
+
+    <p>
+      Pour rechercher les facteurs susceptibles d'expliquer
+      une évolution, poursuivez avec
+      l'<a class="pbi-link" href="https://competencesrh.fr/analyse-donnees-rh/analyse-diagnostique-rh.html">analyse diagnostique RH</a>.
+    </p>
   </div>
+
 </section>
 
-<section class="section fade-in">
-  <div class="section-label">// 03</div>
-  <h2 class="section-title">10 formules DAX RH<br><em>indispensables</em></h2>
-  <div class="services-list" style="display:block; padding: 2rem 0;">
-    <table style="width:100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 0.85rem;">
+<section class="section" id="donnees">
+
+  <div class="section-label">// 03 · Données de démonstration</div>
+
+  <h2 class="section-title">
+    Télécharger un jeu de données RH<br>
+    <em>pour reproduire le rapport dans Power BI</em>
+  </h2>
+
+  <p>
+    Les fichiers suivants représentent une entreprise fictive
+    composée de quatre services. Ils couvrent douze mois
+    d'activité et permettent de reproduire les indicateurs
+    présentés dans ce guide.
+  </p>
+
+  <div class="pbi-downloads">
+    <button class="pbi-download" data-file="Services">
+      ↓ Services.csv
+    </button>
+
+    <button class="pbi-download" data-file="Salaries">
+      ↓ Salaries.csv
+    </button>
+
+    <button class="pbi-download" data-file="SuiviRH">
+      ↓ SuiviRH.csv
+    </button>
+
+    <button class="pbi-download" data-file="Calendrier">
+      ↓ Calendrier.csv
+    </button>
+
+    <button class="pbi-download" data-file="Recrutements">
+      ↓ Recrutements.csv
+    </button>
+  </div>
+
+  <p id="pbi-download-status" role="status" class="pbi-small"></p>
+
+  <div class="pbi-table-wrap" tabindex="0" role="region"
+       aria-label="Description des fichiers de démonstration">
+
+    <table class="pbi-table">
+      <caption>Structure des fichiers CSV</caption>
+
       <thead>
-        <tr style="border-bottom: 2px solid rgba(255,255,255,.15);">
-          <th scope="col" style="text-align:left; padding: .75rem; color: #fff;">KPI</th>
-          <th scope="col" style="text-align:left; padding: .75rem; color: #fff;">Formule DAX</th>
-          <th scope="col" style="text-align:left; padding: .75rem; color: #fff;">Usage</th>
+        <tr>
+          <th scope="col">Fichier</th>
+          <th scope="col">Granularité</th>
+          <th scope="col">Contenu</th>
         </tr>
       </thead>
+
       <tbody>
-        <tr style="border-bottom: 1px solid rgba(255,255,255,.08);">
-          <td style="padding: .75rem; font-weight: bold; color: #fff;">Effectif présent</td>
-          <td style="padding: .75rem; color: var(--text-muted);"><code>CALCULATE(COUNTROWS(Salariés), FILTER(Salariés, Salariés[Date sortie] = BLANK() || Salariés[Date sortie] > MAX(Dates[Date])))</code></td>
-          <td style="padding: .75rem; color: var(--text-muted);">Effectif à une date donnée, filtrable par service.</td>
-        </tr>
-        <tr style="border-bottom: 1px solid rgba(255,255,255,.08);">
-          <td style="padding: .75rem; font-weight: bold; color: #fff;">Effectif moyen</td>
-          <td style="padding: .75rem; color: var(--text-muted);"><code>AVERAGEX(VALUES(Dates[Mois]), [Effectif présent])</code></td>
-          <td style="padding: .75rem; color: var(--text-muted);">Base de calcul du turnover et de l'absentéisme.</td>
-        </tr>
-        <tr style="border-bottom: 1px solid rgba(255,255,255,.08);">
-          <td style="padding: .75rem; font-weight: bold; color: #fff;">Turnover</td>
-          <td style="padding: .75rem; color: var(--text-muted);"><code>DIVIDE(CALCULATE(COUNTROWS(Mouvements), Mouvements[Type]="Sortie"), [Effectif moyen])</code></td>
-          <td style="padding: .75rem; color: var(--text-muted);">Taux de turnover sur la période filtrée.</td>
-        </tr>
-        <tr style="border-bottom: 1px solid rgba(255,255,255,.08);">
-          <td style="padding: .75rem; font-weight: bold; color: #fff;">Turnover glissant 12 mois</td>
-          <td style="padding: .75rem; color: var(--text-muted);"><code>CALCULATE([Turnover], DATESINPERIOD(Dates[Date], MAX(Dates[Date]), -12, MONTH))</code></td>
-          <td style="padding: .75rem; color: var(--text-muted);">Lisser les variations saisonnières.</td>
-        </tr>
-        <tr style="border-bottom: 1px solid rgba(255,255,255,.08);">
-          <td style="padding: .75rem; font-weight: bold; color: #fff;">Taux d'absentéisme</td>
-          <td style="padding: .75rem; color: var(--text-muted);"><code>DIVIDE(SUM(Absences[Nombre jours]), [Effectif moyen] * NETWORKDAYS(MIN(Dates[Date]), MAX(Dates[Date])))</code></td>
-          <td style="padding: .75rem; color: var(--text-muted);">Jours d'absence rapportés aux jours ouvrés.</td>
-        </tr>
-        <tr style="border-bottom: 1px solid rgba(255,255,255,.08);">
-          <td style="padding: .75rem; font-weight: bold; color: #fff;">Masse salariale</td>
-          <td style="padding: .75rem; color: var(--text-muted);"><code>SUM(Paie[Brut])</code></td>
-          <td style="padding: .75rem; color: var(--text-muted);">Total brut, filtrable par service, mois, catégorie.</td>
-        </tr>
-        <tr style="border-bottom: 1px solid rgba(255,255,255,.08);">
-          <td style="padding: .75rem; font-weight: bold; color: #fff;">Masse salariale annualisée</td>
-          <td style="padding: .75rem; color: var(--text-muted);"><code>[Masse salariale] / DISTINCTCOUNT(Dates[Mois]) * 12</code></td>
-          <td style="padding: .75rem; color: var(--text-muted);">Projection annuelle à partir des mois écoulés.</td>
-        </tr>
-        <tr style="border-bottom: 1px solid rgba(255,255,255,.08);">
-          <td style="padding: .75rem; font-weight: bold; color: #fff;">Ancienneté moyenne</td>
-          <td style="padding: .75rem; color: var(--text-muted);"><code>AVERAGEX(Salariés, DATEDIF(Salariés[Date entrée], MAX(Dates[Date]), YEAR))</code></td>
-          <td style="padding: .75rem; color: var(--text-muted);">Ancienneté en années à la date filtrée.</td>
-        </tr>
-        <tr style="border-bottom: 1px solid rgba(255,255,255,.08);">
-          <td style="padding: .75rem; font-weight: bold; color: #fff;">Délai de recrutement</td>
-          <td style="padding: .75rem; color: var(--text-muted);"><code>AVERAGEX(FILTER(Candidatures, Candidatures[Statut]="Embauché"), DATEDIF(Candidatures[Date candidature], Candidatures[Date embauche], DAY))</code></td>
-          <td style="padding: .75rem; color: var(--text-muted);">Délai moyen en jours, par type de poste.</td>
-        </tr>
         <tr>
-          <td style="padding: .75rem; font-weight: bold; color: #fff;">Variation effectif</td>
-          <td style="padding: .75rem; color: var(--text-muted);"><code>[Effectif présent] - CALCULATE([Effectif présent], DATEADD(Dates[Date], -1, MONTH))</code></td>
-          <td style="padding: .75rem; color: var(--text-muted);">Évolution mensuelle de l'effectif.</td>
+          <td>Services</td>
+          <td>Une ligne par service</td>
+          <td>Identifiant et libellé du service</td>
+        </tr>
+
+        <tr>
+          <td>Salaries</td>
+          <td>Une ligne par salarié fictif</td>
+          <td>Identifiant, dates d'entrée et de sortie</td>
+        </tr>
+
+        <tr>
+          <td>SuiviRH</td>
+          <td>Une ligne par salarié et par mois actif</td>
+          <td>Effectif, départs, heures, rémunération, ancienneté</td>
+        </tr>
+
+        <tr>
+          <td>Calendrier</td>
+          <td>Une ligne par jour</td>
+          <td>Date, année, mois, identifiant année-mois</td>
+        </tr>
+
+        <tr>
+          <td>Recrutements</td>
+          <td>Une ligne par recrutement fictif clôturé</td>
+          <td>Service, date d'ouverture, date d'acceptation</td>
         </tr>
       </tbody>
     </table>
+
   </div>
-  <div style="max-width: var(--max-w); margin: 2rem auto 0; padding: 1.5rem; border-left: 3px solid #fff; background: rgba(255,255,255,0.02); font-family: var(--font-mono); font-size: 0.85rem;">
-    <strong>💡 Conseil de consultant :</strong> Ne copiez-collez pas ces formules sans les comprendre. Le DAX est puissant mais piégeux. Commencez par les 3 premières (effectif, turnover, masse salariale), maîtrisez-les, puis enrichissez progressivement.
+
+  <h3>Comment importer les fichiers ?</h3>
+
+  <ol style="line-height:1.9;">
+    <li>Téléchargez les cinq fichiers CSV.</li>
+    <li>Ouvrez Power BI Desktop.</li>
+    <li>Sélectionnez Obtenir les données, puis Texte/CSV.</li>
+    <li>Choisissez le séparateur point-virgule et l'encodage UTF-8.</li>
+    <li>Vérifiez les types de colonnes dans Power Query.</li>
+    <li>Renommez les tables conformément aux noms des fichiers.</li>
+    <li>Créez les relations décrites dans la section modélisation.</li>
+  </ol>
+
+  <div class="pbi-note">
+    Les données sont volontairement simplifiées : un seul
+    contrat et un seul service par salarié, temps plein,
+    entrées en début de mois et sorties en fin de mois.
+    Les calendriers de travail et les rémunérations sont
+    simulés à des fins pédagogiques.
+
+    <p>
+      Un projet réel doit notamment gérer les temps partiels,
+      les contrats multiples, les changements de service,
+      les jours fériés et les régularisations de paie.
+    </p>
   </div>
+
 </section>
 
-<section class="section fade-in">
-  <div class="section-label">// 04</div>
-  <h2 class="section-title">Les 8 visuels Power BI<br><em>indispensables en RH</em></h2>
-  <div class="cards">
-    <div class="card"><div class="card-icon">📊</div><h3>Carte KPI</h3><p>Effectif total, turnover, absentéisme en un chiffre. La synthèse exécutives par excellence.</p></div>
-    <div class="card"><div class="card-icon">📈</div><h3>Courbe d'évolution</h3><p>Évolution mensuelle de la masse salariale ou de l'effectif sur 24 mois glissants.</p></div>
-    <div class="card"><div class="card-icon">🥧</div><h3>Camembert / Donut</h3><p>Répartition par type de contrat, par site, par tranche d'ancienneté. À utiliser avec parcimonie.</p></div>
-    <div class="card"><div class="card-icon">📋</div><h3>Matrice</h3><p>Croisement service × mois pour le turnover ou l'absentéisme. L'équivalent Power BI du tableau croisé dynamique d'Excel.</p></div>
-    <div class="card"><div class="card-icon">🌳</div><h3>Graphique en entonnoir</h3><p>Pyramide des âges ou funnel de recrutement. Visuel impactant pour les comités de direction.</p></div>
-    <div class="card"><div class="card-icon">🗺️</div><h3>Carte géographique</h3><p>Répartition des effectifs par site ou par région. Utile pour les entreprises multi-sites.</p></div>
-    <div class="card"><div class="card-icon">🎯</div><h3>Jauge</h3><p>Taux d'absentéisme vs objectif. Visualisation rapide de l'atteinte des cibles.</p></div>
-    <div class="card"><div class="card-icon">🔍</div><h3>Segment (filtre)</h3><p>Filtres interactifs par service, par site, par période. La force du tableau de bord dynamique.</p></div>
+<section class="section" id="excel-powerbi">
+
+  <div class="section-label">// 04 · Choix de l'outil</div>
+
+  <h2 class="section-title">
+    Quand passer d'Excel<br>
+    <em>à Power BI pour les RH ?</em>
+  </h2>
+
+  <p>
+    Le passage à Power BI ne dépend pas uniquement du nombre
+    de salariés ou du volume de lignes. Il répond surtout
+    à une évolution des besoins de pilotage, de maintenance
+    et de diffusion des rapports.
+  </p>
+
+  <div class="pbi-table-wrap" tabindex="0" role="region"
+       aria-label="Comparaison Excel et Power BI">
+
+    <table class="pbi-table">
+      <thead>
+        <tr>
+          <th scope="col">Besoin</th>
+          <th scope="col">Excel + Power Query</th>
+          <th scope="col">Power BI</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Consolidation</td>
+          <td>Requêtes et transformations reproductibles</td>
+          <td>Requêtes et modèle analytique partagé</td>
+        </tr>
+
+        <tr>
+          <td>Indicateurs</td>
+          <td>Formules, tableaux croisés et modèle de données</td>
+          <td>Mesures DAX centralisées</td>
+        </tr>
+
+        <tr>
+          <td>Diffusion</td>
+          <td>Fichiers et espaces collaboratifs</td>
+          <td>Rapports et applications selon les licences</td>
+        </tr>
+
+        <tr>
+          <td>Actualisation</td>
+          <td>Manuelle ou automatisée selon l'environnement</td>
+          <td>Planifiée selon les sources et la configuration</td>
+        </tr>
+
+        <tr>
+          <td>Gestion des accès</td>
+          <td>Principalement au niveau du fichier</td>
+          <td>Permissions et sécurité au niveau des lignes</td>
+        </tr>
+
+        <tr>
+          <td>Maintenance</td>
+          <td>Gestion des versions et des dépendances</td>
+          <td>Maintenance du modèle, des connexions et des rapports</td>
+        </tr>
+      </tbody>
+    </table>
+
   </div>
+
+  <p>
+    Si votre équipe produit un reporting mensuel à partir
+    de quelques fichiers, un
+    <a class="pbi-link" href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-excel-powerquery.html">tableau de bord Excel avec Power Query</a>
+    peut rester la solution la plus adaptée.
+  </p>
+
+  <p>
+    Power BI devient particulièrement pertinent lorsque
+    plusieurs utilisateurs doivent consulter des indicateurs
+    homogènes, explorer des historiques et accéder à des
+    périmètres différents.
+  </p>
+
+  <p>
+    Pour les traitements statistiques spécifiques ou les
+    applications entièrement personnalisées, un
+    <a class="pbi-link" href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-python.html">tableau de bord RH avec Python</a>
+    constitue également une alternative ou un complément.
+  </p>
+
 </section>
 
-<section class="section fade-in">
-  <div class="section-label">// 05</div>
-  <h2 class="section-title">Partage et gouvernance<br><em>Power BI Service</em></h2>
+<section class="section" id="power-query">
+
+  <div class="section-label">// 05 · Préparation des données</div>
+
+  <h2 class="section-title">
+    Préparer les données RH<br>
+    <em>avec Power Query</em>
+  </h2>
+
+  <p>
+    Avant de créer les graphiques, il faut transformer
+    les données provenant des différents systèmes en
+    tables cohérentes et exploitables.
+  </p>
+
   <div class="services-list">
+
     <div class="service-item">
       <div class="service-num">05.01</div>
+
       <div class="service-body">
-        <h3>Publier un rapport</h3>
-        <p>Depuis Power BI Desktop, un clic sur "Publier" envoie votre rapport dans un espace de travail Power BI Service. Vous pouvez alors le partager via un lien, l'intégrer dans Teams, ou l'exporter en PDF/PowerPoint pour vos comités.</p>
-        <ul class="service-tags">
-          <li>Espaces de travail</li><li>Partage par lien</li><li>Intégration Teams</li>
-        </ul>
+        <h3>Connecter les sources</h3>
+
+        <p>
+          Exports de paie, fichiers Excel, bases SQL,
+          SIRH et logiciels de gestion des temps peuvent
+          alimenter le modèle Power BI.
+        </p>
+
+        <p>
+          La disponibilité d'un connecteur ou d'une API
+          dépend du logiciel, des droits d'accès et des
+          conditions contractuelles de l'éditeur.
+        </p>
+      </div>
+
+      <div class="service-accent">◈</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">05.02</div>
+
+      <div class="service-body">
+        <h3>Harmoniser les formats</h3>
+
+        <p>
+          Uniformisez les matricules, les dates, les
+          identifiants de service et les types numériques.
+          Conservez les identifiants comme du texte
+          lorsque des zéros initiaux sont significatifs.
+        </p>
+
+        <p>
+          Définissez également les règles de traitement
+          des valeurs manquantes et des doublons.
+        </p>
+      </div>
+
+      <div class="service-accent">◉</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">05.03</div>
+
+      <div class="service-body">
+        <h3>Conserver la bonne granularité</h3>
+
+        <p>
+          Une ligne de paie, un événement d'absence et un
+          contrat de travail ne représentent pas la même
+          unité d'observation.
+        </p>
+
+        <p>
+          Évitez les jointures directes qui multiplient
+          artificiellement les enregistrements.
+          Agrégez les données au niveau nécessaire
+          ou conservez des tables de faits distinctes.
+        </p>
+      </div>
+
+      <div class="service-accent">◫</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">05.04</div>
+
+      <div class="service-body">
+        <h3>Historiser les informations</h3>
+
+        <p>
+          Un salarié peut changer de service, de contrat,
+          de rémunération ou de quotité de travail.
+          Le modèle doit permettre de retrouver les
+          informations valables à la période analysée.
+        </p>
+
+        <p>
+          Une photographie actuelle du personnel ne
+          suffit pas pour reconstruire un historique fiable.
+        </p>
+      </div>
+
+      <div class="service-accent">⬡</div>
+    </div>
+
+  </div>
+
+  <h3>Exemple de transformation Power Query</h3>
+
+  <p>
+    Après avoir importé le fichier SuiviRH.csv, l'étape
+    suivante peut être ajoutée dans l'éditeur avancé,
+    en remplaçant Source par le nom de l'étape précédente.
+  </p>
+
+  <pre class="pbi-code"><code>Table.TransformColumnTypes(
+    Source,
+    {
+        {"SalarieID", type text},
+        {"ServiceID", type text},
+        {"DateMois", type date},
+        {"ActifDebut", Int64.Type},
+        {"ActifFin", Int64.Type},
+        {"Depart", Int64.Type},
+        {"HeuresTheoriques", type number},
+        {"HeuresAbsence", type number},
+        {"Brut", type number},
+        {"AncienneteMois", type number}
+    },
+    "fr-FR"
+)</code></pre>
+
+  <p>
+    Retrouvez les principes de
+    <a class="pbi-link" href="https://competencesrh.fr/ia/nettoyage-donnees-rh.html">nettoyage des données RH</a>
+    et de
+    <a class="pbi-link" href="https://competencesrh.fr/data-rh/qualite-et-gouvernance-donnees-rh.html">qualité et gouvernance des données RH</a>.
+  </p>
+
+</section>
+
+<section class="section" id="modele">
+
+  <div class="section-label">// 06 · Modélisation</div>
+
+  <h2 class="section-title">
+    Construire un modèle de données RH<br>
+    <em>en étoile dans Power BI</em>
+  </h2>
+
+  <p>
+    Un modèle en étoile sépare les tables contenant
+    les événements et les mesures, appelées tables de faits,
+    des tables utilisées pour décrire et filtrer ces événements,
+    appelées dimensions.
+  </p>
+
+  <p>
+    Dans notre exemple, SuiviRH constitue la table de faits
+    principale. Recrutements constitue une seconde table
+    de faits indépendante.
+  </p>
+
+  <figure class="pbi-model">
+
+    <svg viewBox="0 0 720 410"
+         role="img"
+         aria-labelledby="model-title model-desc"
+         xmlns="http://www.w3.org/2000/svg">
+
+      <title id="model-title">
+        Modèle relationnel RH en étoile
+      </title>
+
+      <desc id="model-desc">
+        Les dimensions Calendrier et Services filtrent
+        les tables SuiviRH et Recrutements.
+        La dimension Salaries filtre uniquement SuiviRH.
+        Toutes les relations sont de type un à plusieurs.
+      </desc>
+
+      <g fill="none" stroke="#8da7c0" stroke-width="2">
+        <path d="M125 110 V165 H200 V230"/>
+        <path d="M125 110 V145 H530 V230"/>
+        <path d="M360 110 V185 H270 V230"/>
+        <path d="M360 110 V165 H600 V230"/>
+        <path d="M595 110 V205 H340 V230"/>
+      </g>
+
+      <g fill="#192531" stroke="#536779">
+        <rect x="25" y="20" width="200" height="90" rx="5"/>
+        <rect x="260" y="20" width="200" height="90" rx="5"/>
+        <rect x="495" y="20" width="200" height="90" rx="5"/>
+
+        <rect x="95" y="230" width="280" height="155" rx="5"/>
+        <rect x="445" y="230" width="250" height="155" rx="5"/>
+      </g>
+
+      <g font-family="monospace" font-size="15" fill="#e6bf55">
+        <text x="40" y="45">Calendrier</text>
+        <text x="275" y="45">Services</text>
+        <text x="510" y="45">Salaries</text>
+        <text x="110" y="255">SuiviRH</text>
+        <text x="460" y="255">Recrutements</text>
+      </g>
+
+      <g font-family="monospace" font-size="12" fill="#d2dce6">
+        <text x="40" y="70">Date (clé)</text>
+        <text x="40" y="90">AnneeMois</text>
+
+        <text x="275" y="70">ServiceID (clé)</text>
+        <text x="275" y="90">Service</text>
+
+        <text x="510" y="70">SalarieID (clé)</text>
+        <text x="510" y="90">DateEntree / DateSortie</text>
+
+        <text x="110" y="280">DateMois / ServiceID</text>
+        <text x="110" y="300">SalarieID</text>
+        <text x="110" y="320">ActifDebut / ActifFin</text>
+        <text x="110" y="340">Depart / HeuresAbsence</text>
+        <text x="110" y="360">HeuresTheoriques / Brut</text>
+
+        <text x="460" y="280">RecrutementID</text>
+        <text x="460" y="300">ServiceID</text>
+        <text x="460" y="320">DateOuverture</text>
+        <text x="460" y="340">DateAcceptation</text>
+      </g>
+
+      <g font-family="monospace" font-size="13" fill="#e6bf55">
+        <text x="135" y="130">1</text>
+        <text x="370" y="130">1</text>
+        <text x="605" y="130">1</text>
+
+        <text x="185" y="222">*</text>
+        <text x="255" y="222">*</text>
+        <text x="325" y="222">*</text>
+        <text x="515" y="222">*</text>
+        <text x="585" y="222">*</text>
+      </g>
+
+    </svg>
+
+    <figcaption class="pbi-small">
+      Modèle simplifié avec dimensions communes et relations
+      de type un à plusieurs, à sens de filtrage unique.
+    </figcaption>
+
+  </figure>
+
+  <div class="pbi-table-wrap" tabindex="0" role="region"
+       aria-label="Relations Power BI à configurer">
+
+    <table class="pbi-table">
+      <thead>
+        <tr>
+          <th scope="col">Dimension</th>
+          <th scope="col">Table de faits</th>
+          <th scope="col">Cardinalité</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Calendrier[Date]</td>
+          <td>SuiviRH[DateMois]</td>
+          <td>1 vers plusieurs</td>
+        </tr>
+
+        <tr>
+          <td>Calendrier[Date]</td>
+          <td>Recrutements[DateAcceptation]</td>
+          <td>1 vers plusieurs</td>
+        </tr>
+
+        <tr>
+          <td>Services[ServiceID]</td>
+          <td>SuiviRH[ServiceID]</td>
+          <td>1 vers plusieurs</td>
+        </tr>
+
+        <tr>
+          <td>Services[ServiceID]</td>
+          <td>Recrutements[ServiceID]</td>
+          <td>1 vers plusieurs</td>
+        </tr>
+
+        <tr>
+          <td>Salaries[SalarieID]</td>
+          <td>SuiviRH[SalarieID]</td>
+          <td>1 vers plusieurs</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+  <div class="pbi-note">
+    <strong>Paramétrage recommandé pour cet exemple</strong>
+
+    <p>
+      Activez les cinq relations, avec un filtrage à sens
+      unique depuis les dimensions vers les tables de faits.
+      Marquez Calendrier comme table de dates et utilisez
+      AnneeMois pour les filtres temporels.
+    </p>
+
+    <p>
+      SuiviRH étant une table mensuelle, les indicateurs
+      de photographie sont calculés à la fin du dernier mois
+      sélectionné. Les filtres à la journée ne sont pas
+      adaptés à cette table.
+    </p>
+  </div>
+
+  <p>
+    Dans un environnement réel, les absences, la paie,
+    les contrats et les mouvements peuvent nécessiter
+    des tables de faits distinctes.
+  </p>
+
+  <p>
+    Pour approfondir cette démarche, consultez notre guide
+    de la
+    <a class="pbi-link" href="https://competencesrh.fr/modelisation-donnees-rh.html">modélisation des données RH</a>.
+  </p>
+
+</section>
+
+<section class="section" id="dax">
+
+  <div class="section-label">// 07 · Mesures DAX</div>
+
+  <h2 class="section-title">
+    Sept mesures DAX<br>
+    <em>pour votre tableau de bord RH</em>
+  </h2>
+
+  <p>
+    DAX, ou Data Analysis Expressions, est le langage
+    utilisé dans Power BI pour construire des mesures
+    calculées en fonction du contexte de filtrage.
+  </p>
+
+  <p>
+    Les mesures suivantes utilisent précisément les tables
+    CSV proposées dans ce guide. Elles supposent que les
+    relations et les types de données ont été configurés
+    conformément aux sections précédentes.
+  </p>
+
+  <p>
+    Les exemples utilisent la virgule comme séparateur DAX.
+    Adaptez ce séparateur si votre configuration régionale
+    utilise le point-virgule.
+  </p>
+
+  <div class="services-list">
+
+    <div class="service-item">
+      <div class="service-num">07.01</div>
+
+      <div class="service-body">
+        <h3>Effectif en fin de période</h3>
+
+        <p>
+          L'effectif est une photographie à une date donnée.
+          Additionner les effectifs de plusieurs mois
+          compterait plusieurs fois les mêmes salariés.
+        </p>
+
+        <pre class="pbi-code"><code>Effectif fin =
+VAR DernierMois =
+    EOMONTH(MAX('Calendrier'[Date]), 0)
+RETURN
+    CALCULATE(
+        SUM('SuiviRH'[ActifFin]),
+        REMOVEFILTERS('Calendrier'),
+        'SuiviRH'[DateMois] = DernierMois
+    )</code></pre>
+
+        <p>
+          La colonne ActifFin vaut 1 lorsque le salarié
+          appartient à l'effectif de clôture et 0 sinon.
+          Le calcul suppose une seule ligne par salarié
+          et par mois.
+        </p>
+      </div>
+
+      <div class="service-accent">◈</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">07.02</div>
+
+      <div class="service-body">
+        <h3>Effectif moyen de la période</h3>
+
+        <p>
+          Nous retenons ici une moyenne des effectifs
+          d'ouverture et de clôture de chaque mois.
+          Cette convention constitue une approximation
+          qui doit être documentée.
+        </p>
+
+        <pre class="pbi-code"><code>Effectif moyen =
+AVERAGEX(
+    VALUES('Calendrier'[AnneeMois]),
+    VAR Debut =
+        CALCULATE(SUM('SuiviRH'[ActifDebut]))
+    VAR Fin =
+        CALCULATE(SUM('SuiviRH'[ActifFin]))
+    RETURN
+        DIVIDE(
+            COALESCE(Debut, 0) +
+            COALESCE(Fin, 0),
+            2
+        )
+)</code></pre>
+
+        <p>
+          L'identifiant AnneeMois évite de regrouper
+          les mois de janvier de plusieurs années.
+          Le calendrier doit être limité aux périodes
+          pour lesquelles les données sont disponibles.
+        </p>
+      </div>
+
+      <div class="service-accent">◉</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">07.03</div>
+
+      <div class="service-body">
+        <h3>Taux de départs</h3>
+
+        <pre class="pbi-code"><code>Taux de departs =
+DIVIDE(
+    SUM('SuiviRH'[Depart]),
+    [Effectif moyen]
+)</code></pre>
+
+        <p>
+          Cette mesure correspond au nombre de départs
+          rapporté à l'effectif moyen de la période.
+          Formatez le résultat en pourcentage dans Power BI.
+        </p>
+
+        <p>
+          Certaines conventions de turnover utilisent
+          également les entrées. Il est donc important
+          de nommer précisément l'indicateur retenu.
+        </p>
+
+        <a class="pbi-link" href="https://competencesrh.fr/turnover.html">
+          Approfondir l'analyse du turnover →
+        </a>
+      </div>
+
+      <div class="service-accent">◫</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">07.04</div>
+
+      <div class="service-body">
+        <h3>Taux d'absentéisme</h3>
+
+        <pre class="pbi-code"><code>Taux absenteisme =
+DIVIDE(
+    SUM('SuiviRH'[HeuresAbsence]),
+    SUM('SuiviRH'[HeuresTheoriques])
+)</code></pre>
+
+        <p>
+          Le calcul utilise un rapport entre les sommes
+          des heures et non une moyenne simple des taux
+          individuels ou des taux par service.
+        </p>
+
+        <p>
+          Dans un projet réel, les heures théoriques doivent
+          tenir compte des calendriers individuels, des
+          temps partiels et des absences incluses dans
+          le périmètre de calcul.
+        </p>
+      </div>
+
+      <div class="service-accent">⬡</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">07.05</div>
+
+      <div class="service-body">
+        <h3>Masse salariale brute</h3>
+
+        <pre class="pbi-code"><code>Masse salariale brute =
+SUM('SuiviRH'[Brut])</code></pre>
+
+        <p>
+          Cette mesure additionne les rémunérations brutes
+          de la période et du périmètre sélectionnés.
+          Elle ne représente pas le coût total employeur.
+        </p>
+
+        <p>
+          Une projection annuelle nécessite des hypothèses
+          supplémentaires sur les recrutements, les départs,
+          les primes et les évolutions salariales.
+        </p>
+
+        <a class="pbi-link" href="https://competencesrh.fr/analyse-donnees-rh/pilotage-masse-salariale.html">
+          Approfondir le pilotage de la masse salariale →
+        </a>
+      </div>
+
+      <div class="service-accent">◈</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">07.06</div>
+
+      <div class="service-body">
+        <h3>Ancienneté moyenne</h3>
+
+        <pre class="pbi-code"><code>Anciennete moyenne annees =
+VAR DernierMois =
+    EOMONTH(MAX('Calendrier'[Date]), 0)
+RETURN
+    CALCULATE(
+        DIVIDE(
+            AVERAGE('SuiviRH'[AncienneteMois]),
+            12
+        ),
+        REMOVEFILTERS('Calendrier'),
+        'SuiviRH'[DateMois] = DernierMois,
+        'SuiviRH'[ActifFin] = 1
+    )</code></pre>
+
+        <p>
+          L'ancienneté est calculée uniquement sur
+          les salariés présents à la clôture du dernier
+          mois sélectionné.
+        </p>
+
+        <p>
+          La colonne AncienneteMois du fichier de démonstration
+          contient une ancienneté calendaire simplifiée.
+          L'ancienneté juridique ou conventionnelle peut
+          nécessiter des règles différentes.
+        </p>
+      </div>
+
+      <div class="service-accent">◉</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">07.07</div>
+
+      <div class="service-body">
+        <h3>Délai moyen de recrutement</h3>
+
+        <pre class="pbi-code"><code>Delai moyen recrutement =
+AVERAGEX(
+    FILTER(
+        'Recrutements',
+        NOT ISBLANK(
+            'Recrutements'[DateOuverture]
+        )
+        &amp;&amp; NOT ISBLANK(
+            'Recrutements'[DateAcceptation]
+        )
+        &amp;&amp; 'Recrutements'[DateAcceptation]
+            &gt;= 'Recrutements'[DateOuverture]
+    ),
+    DATEDIFF(
+        'Recrutements'[DateOuverture],
+        'Recrutements'[DateAcceptation],
+        DAY
+    )
+)</code></pre>
+
+        <p>
+          Cette mesure calcule le délai moyen en jours
+          calendaires entre l'ouverture du recrutement
+          et l'acceptation de l'offre.
+        </p>
+
+        <p>
+          Elle concerne les recrutements clôturés par
+          une acceptation pendant la période sélectionnée.
+          Les recrutements encore ouverts doivent faire
+          l'objet d'un indicateur distinct.
+        </p>
+      </div>
+
+      <div class="service-accent">◫</div>
+    </div>
+
+  </div>
+
+  <h3>Calcul complémentaire : taux de départs sur douze mois</h3>
+
+  <pre class="pbi-code"><code>Taux departs 12 mois =
+VAR Fin =
+    EOMONTH(MAX('Calendrier'[Date]), 0)
+VAR Debut =
+    EOMONTH(Fin, -12) + 1
+VAR NombreMois =
+    CALCULATE(
+        DISTINCTCOUNT('SuiviRH'[DateMois]),
+        REMOVEFILTERS('Calendrier'),
+        'SuiviRH'[DateMois] &gt;= Debut,
+        'SuiviRH'[DateMois] &lt;= Fin
+    )
+RETURN
+    IF(
+        NombreMois = 12,
+        CALCULATE(
+            [Taux de departs],
+            FILTER(
+                ALL('Calendrier'),
+                'Calendrier'[Date] &gt;= Debut
+                    &amp;&amp; 'Calendrier'[Date] &lt;= Fin
+            )
+        )
+    )</code></pre>
+
+  <p>
+    La mesure renvoie une valeur vide si douze mois de
+    données ne sont pas présents dans le périmètre filtré.
+    Ce contrôle est adapté au jeu de démonstration, dont
+    chaque service possède des observations mensuelles.
+    En production, une table de suivi de la complétude
+    des données est préférable.
+  </p>
+
+  <div class="pbi-note">
+    Retrouvez les définitions et les conventions de calcul
+    dans notre guide des
+    <a class="pbi-link" href="https://competencesrh.fr/analyse-donnees-rh/indicateurs-rh.html">indicateurs et KPI RH</a>.
+  </div>
+
+</section>
+
+<section class="section" id="validation">
+
+  <div class="section-label">// 08 · Contrôles</div>
+
+  <h2 class="section-title">
+    Comment vérifier les mesures DAX<br>
+    <em>avant de diffuser le rapport ?</em>
+  </h2>
+
+  <p>
+    Une formule DAX syntaxiquement correcte peut produire
+    un résultat métier incorrect si les relations, les
+    filtres ou les conventions de calcul sont inadaptés.
+  </p>
+
+  <p>
+    Avant toute publication, comparez les résultats avec
+    des calculs indépendants et des états de référence.
+  </p>
+
+  <div class="pbi-table-wrap" tabindex="0" role="region"
+       aria-label="Tests de validation des indicateurs">
+
+    <table class="pbi-table">
+      <thead>
+        <tr>
+          <th scope="col">Test</th>
+          <th scope="col">Résultat attendu</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Effectif janvier</td>
+          <td>180 salariés en fin de mois</td>
+        </tr>
+
+        <tr>
+          <td>Effectif décembre</td>
+          <td>190 salariés en fin de mois</td>
+        </tr>
+
+        <tr>
+          <td>Effectif annuel</td>
+          <td>190, et non la somme des effectifs mensuels</td>
+        </tr>
+
+        <tr>
+          <td>Départs annuels</td>
+          <td>10 départs sur l'ensemble de l'entreprise</td>
+        </tr>
+
+        <tr>
+          <td>Absentéisme</td>
+          <td>Rapport entre les heures d'absence et les heures théoriques</td>
+        </tr>
+
+        <tr>
+          <td>Filtre service</td>
+          <td>Indicateurs limités aux lignes du service sélectionné</td>
+        </tr>
+
+        <tr>
+          <td>Dénominateur nul</td>
+          <td>Valeur vide pour les mesures utilisant DIVIDE</td>
+        </tr>
+
+        <tr>
+          <td>Historique insuffisant</td>
+          <td>Valeur vide pour le taux de départs sur douze mois</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+  <p>
+    Les résultats de contrôle ci-dessus correspondent aux
+    règles de génération du jeu fictif fourni sur cette page.
+    Ils permettent de vérifier la cohérence du modèle
+    après importation.
+  </p>
+
+  <p>
+    Consultez également les
+    <a class="pbi-link" href="https://competencesrh.fr/analyse-donnees-rh/erreurs-analyse-rh.html">erreurs fréquentes dans l'analyse des données RH</a>
+    et les principes des
+    <a class="pbi-link" href="https://competencesrh.fr/analyse-donnees-rh/statistiques-descriptives-rh.html">statistiques descriptives RH</a>.
+  </p>
+
+</section>
+
+<section class="section" id="rapport">
+
+  <div class="section-label">// 09 · Visualisation</div>
+
+  <h2 class="section-title">
+    Construire les pages<br>
+    <em>du rapport Power BI RH</em>
+  </h2>
+
+  <p>
+    Un rapport RH ne doit pas nécessairement présenter
+    tous les indicateurs sur une seule page.
+    Une organisation par besoin métier facilite
+    l'utilisation et l'interprétation des résultats.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-icon">01</div>
+
+      <h3>Synthèse direction</h3>
+
+      <p>
+        Effectif, taux de départs, absentéisme,
+        masse salariale et principales évolutions.
+      </p>
+
+      <p>
+        Visuels recommandés : cartes KPI, courbes
+        temporelles et graphiques en barres.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">02</div>
+
+      <h3>Analyse par service</h3>
+
+      <p>
+        Comparaison des effectifs, des mouvements
+        et des absences entre unités organisationnelles.
+      </p>
+
+      <p>
+        Visuels recommandés : matrices, graphiques
+        comparatifs et segments de filtrage.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">03</div>
+
+      <h3>Recrutement</h3>
+
+      <p>
+        Nombre de recrutements clôturés, délais
+        de recrutement et évolution des besoins.
+      </p>
+
+      <p>
+        Un suivi du processus complet nécessite
+        également les données relatives aux candidatures
+        et aux différentes étapes du recrutement.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">04</div>
+
+      <h3>Rémunérations</h3>
+
+      <p>
+        Évolution de la masse salariale, distributions
+        de rémunération et comparaisons entre populations.
+      </p>
+
+      <p>
+        Les accès à cette page doivent être limités
+        aux utilisateurs habilités.
+      </p>
+    </div>
+
+  </div>
+
+  <p style="margin-top:2rem;">
+    Pour choisir les graphiques adaptés à chaque question,
+    consultez notre guide de la
+    <a class="pbi-link" href="https://competencesrh.fr/analyse-donnees-rh/dataviz.html">visualisation des données RH</a>.
+  </p>
+
+  <p>
+    Les analyses de rémunération peuvent également
+    être approfondies à travers
+    l'<a class="pbi-link" href="https://competencesrh.fr/analyse-donnees-rh/equite-salariale.html">analyse de l'équité salariale</a>
+    et l'étude des
+    <a class="pbi-link" href="https://competencesrh.fr/analyse-donnees-rh/ecart-remuneration-categorie.html">écarts de rémunération par catégorie</a>.
+  </p>
+
+  <div class="pbi-note">
+    <strong>Rapport ou tableau de bord ?</strong>
+
+    <p>
+      Dans le vocabulaire Microsoft, un rapport Power BI
+      comprend une ou plusieurs pages interactives.
+      Un tableau de bord désigne une page unique de
+      Power BI Service composée de vignettes.
+    </p>
+
+    <p>
+      Dans ce guide, l'expression tableau de bord RH
+      désigne plus largement l'outil de pilotage
+      construit avec Power BI.
+    </p>
+  </div>
+
+</section>
+
+<section class="section" id="securite">
+
+  <div class="section-label">// 10 · Diffusion et sécurité</div>
+
+  <h2 class="section-title">
+    Partager et actualiser<br>
+    <em>un tableau de bord RH sécurisé</em>
+  </h2>
+
+  <div class="services-list">
+
+    <div class="service-item">
+      <div class="service-num">10.01</div>
+
+      <div class="service-body">
+        <h3>Power BI Desktop et Power BI Service</h3>
+
+        <p>
+          Power BI Desktop permet de préparer les données,
+          de construire le modèle et de créer les rapports
+          sur un poste de travail.
+        </p>
+
+        <p>
+          Power BI Service permet notamment de publier,
+          de partager et d'actualiser les rapports selon
+          les fonctionnalités et licences disponibles.
+        </p>
+
+        <p>
+          Les conditions de licence doivent être vérifiées
+          en fonction du nombre d'utilisateurs, des modalités
+          de partage et de l'environnement Microsoft existant.
+        </p>
+
+        <a class="pbi-link"
+           href="https://www.microsoft.com/fr-fr/power-platform/products/power-bi/pricing"
+           target="_blank"
+           rel="noopener noreferrer">
+          Consulter les tarifs officiels Microsoft →
+        </a>
+      </div>
+
+      <div class="service-accent">◈</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">10.02</div>
+
+      <div class="service-body">
+        <h3>Configurer la sécurité au niveau des lignes</h3>
+
+        <p>
+          Le Row Level Security, ou RLS, permet de
+          limiter les lignes accessibles à un utilisateur
+          selon les règles définies dans le modèle.
+        </p>
+
+        <p>
+          Par exemple, un manager du service production
+          peut être autorisé à consulter uniquement les
+          données rattachées à ce service.
+        </p>
+
+        <p>
+          Dans Power BI Desktop, créez un rôle dans
+          la gestion des rôles et appliquez le filtre
+          suivant à la table Services :
+        </p>
+
+        <pre class="pbi-code"><code>'Services'[ServiceID] = "PROD"</code></pre>
+
+        <p>
+          Ce filtre se propage aux tables SuiviRH et
+          Recrutements via les relations du modèle.
+        </p>
+
+        <p>
+          Pour un grand nombre d'utilisateurs, une table
+          d'habilitations associant chaque compte à ses
+          services autorisés peut permettre de mettre
+          en place un RLS dynamique.
+        </p>
+      </div>
+
+      <div class="service-accent">◉</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">10.03</div>
+
+      <div class="service-body">
+        <h3>Comprendre les limites du RLS</h3>
+
+        <p>
+          Le RLS ne remplace pas la gestion globale
+          des permissions. Dans un espace de travail
+          Power BI, les utilisateurs disposant de rôles
+          d'administration, de membre ou de contributeur
+          ne sont pas soumis au RLS comme les simples
+          lecteurs.
+        </p>
+
+        <p>
+          Il ne masque pas automatiquement les colonnes
+          sensibles et ne garantit pas l'anonymat
+          des salariés appartenant à de petits groupes.
+        </p>
+
+        <p>
+          Les données nominatives et les rémunérations
+          individuelles peuvent nécessiter un modèle
+          distinct, des restrictions supplémentaires
+          ou une sécurité au niveau des objets.
+        </p>
+
+        <p>
+          Testez les rôles, les permissions de construction
+          de rapports, les possibilités d'exportation et
+          les accès avec des comptes représentatifs.
+        </p>
+      </div>
+
+      <div class="service-accent">◫</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">10.04</div>
+
+      <div class="service-body">
+        <h3>Planifier les actualisations</h3>
+
+        <p>
+          Une actualisation automatique peut être configurée
+          lorsque les sources, les identifiants de connexion
+          et les licences le permettent.
+        </p>
+
+        <p>
+          Les sources internes peuvent nécessiter
+          une passerelle de données. Les fichiers stockés
+          dans SharePoint ou les sources cloud disposent
+          d'autres modalités de connexion.
+        </p>
+
+        <p>
+          Prévoyez des alertes en cas d'échec,
+          un responsable de maintenance et des contrôles
+          sur la fraîcheur des données.
+        </p>
+
+        <p>
+          L'<a class="pbi-link" href="https://competencesrh.fr/automatisation.html">automatisation des processus RH</a>
+          doit rester supervisée.
+        </p>
+      </div>
+
+      <div class="service-accent">⬡</div>
+    </div>
+
+  </div>
+
+  <div class="pbi-note">
+    <strong>Power BI et RGPD</strong>
+
+    <p>
+      La conformité ne dépend pas uniquement de l'outil.
+      Elle suppose notamment une finalité déterminée,
+      une base juridique appropriée, la minimisation
+      des données, des habilitations adaptées et des
+      durées de conservation définies.
+    </p>
+
+    <p>
+      Vérifiez également les conditions d'hébergement,
+      les éventuels transferts de données et les
+      paramètres de votre environnement Microsoft.
+    </p>
+
+    <p>
+      La publication publique sur le Web ne doit pas
+      être utilisée pour diffuser des rapports contenant
+      des données RH confidentielles.
+    </p>
+
+    <a class="pbi-link" href="https://competencesrh.fr/conformite/rgpd-donnees-salaries.html">
+      Comprendre le RGPD appliqué aux données des salariés →
+    </a>
+  </div>
+
+</section>
+
+<section class="section">
+
+  <div class="section-label">// 11 · Cas pratique</div>
+
+  <h2 class="section-title">
+    Déployer Power BI RH<br>
+    <em>dans une PME multisource</em>
+  </h2>
+
+  <p>
+    Prenons le cas illustratif d'une PME disposant d'un
+    logiciel de paie, d'un SIRH, d'un outil de recrutement
+    et de plusieurs fichiers Excel.
+  </p>
+
+  <p>
+    La direction souhaite disposer d'indicateurs communs,
+    tandis que les managers doivent accéder uniquement
+    aux informations nécessaires à leur activité.
+  </p>
+
+  <div class="services-list">
+
+    <div class="service-item">
+      <div class="service-num">01</div>
+      <div class="service-body">
+        <h3>Définir le périmètre</h3>
+        <p>
+          Identifier les décisions attendues, les utilisateurs
+          et les indicateurs prioritaires.
+        </p>
       </div>
       <div class="service-accent">◈</div>
     </div>
+
     <div class="service-item">
-      <div class="service-num">05.02</div>
+      <div class="service-num">02</div>
       <div class="service-body">
-        <h3>Configurer le Row Level Security (RLS)</h3>
-        <p>Le RLS permet de restreindre l'affichage des données selon le profil utilisateur. Un manager du service commercial ne verra que les données commerciales. Un DRH voit tout. Cette configuration se fait en créant des rôles dans Power BI Desktop et en affectant des utilisateurs dans Power BI Service.</p>
-        <p>C'est un levier essentiel de <a href="https://competencesrh.fr/conformite/rgpd-donnees-salaries.html" style="color:inherit; text-decoration:underline;">conformité RGPD</a> : vous garantissez que chaque utilisateur n'accède qu'aux données le concernant.</p>
-        <ul class="service-tags">
-          <li>Row Level Security</li><li>Rôles</li><li>Conformité RGPD</li>
-        </ul>
+        <h3>Cartographier les sources</h3>
+        <p>
+          Vérifier les exports disponibles, les droits d'accès,
+          les identifiants communs et la profondeur historique.
+        </p>
       </div>
       <div class="service-accent">◉</div>
     </div>
+
     <div class="service-item">
-      <div class="service-num">05.03</div>
+      <div class="service-num">03</div>
       <div class="service-body">
-        <h3>Planifier les actualisations</h3>
-        <p>Power BI Service permet de planifier des actualisations automatiques (jusqu'à 8 par jour en licence Pro). Vos rapports sont à jour sans intervention manuelle. La passerelle de données (On-premises Data Gateway) permet de se connecter à vos sources internes (SIRH, base SQL) de manière sécurisée.</p>
-        <ul class="service-tags">
-          <li>Actualisation planifiée</li><li>Passerelle de données</li><li>Zéro intervention</li>
-        </ul>
+        <h3>Construire le modèle</h3>
+        <p>
+          Séparer les dimensions et les tables de faits,
+          documenter la granularité et les règles de calcul.
+        </p>
       </div>
       <div class="service-accent">◫</div>
     </div>
-  </div>
-</section>
 
-<section class="section fade-in">
-  <div class="section-label">// 06</div>
-  <h2 class="section-title">Cas pratique : TDB multisource<br><em>pour une PME de 200 salariés</em></h2>
-  <div class="process-steps">
-    <div class="process-step">
-      <span class="step-num">01</span>
-      <h3>Identifier les sources</h3>
-      <p>La PME utilise un SIRH (Lucca), un logiciel de paie (Sage), un ATS (Welcome to the Jungle), et un fichier Excel pour les entretiens annuels. 4 sources à consolider.</p>
+    <div class="service-item">
+      <div class="service-num">04</div>
+      <div class="service-body">
+        <h3>Développer et valider les mesures</h3>
+        <p>
+          Comparer les résultats aux états de paie
+          et aux références métier avant de construire
+          les visualisations définitives.
+        </p>
+      </div>
+      <div class="service-accent">⬡</div>
     </div>
-    <div class="process-arrow">→</div>
-    <div class="process-step">
-      <span class="step-num">02</span>
-      <h3>Connecter Power BI</h3>
-      <p>Connexion directe au SIRH via API, export planifié de Sage vers SharePoint, connexion au fichier Excel hébergé. Power Query harmonise les formats.</p>
-    </div>
-    <div class="process-arrow">→</div>
-    <div class="process-step">
-      <span class="step-num">03</span>
-      <h3>Modéliser les données</h3>
-      <p>Construction du modèle en étoile : table Salariés centrale, reliée aux tables Services, Dates, Mouvements, Paie, Absences, Entretiens. Relations activées.</p>
-    </div>
-    <div class="process-arrow">→</div>
-    <div class="process-step">
-      <span class="step-num">04</span>
-      <h3>Créer les mesures DAX</h3>
-      <p>12 mesures clés : effectif, turnover, absentéisme, masse salariale, délai de recrutement, ancienneté, etc. Toutes testées sur 24 mois d'historique.</p>
-    </div>
-    <div class="process-arrow">→</div>
-    <div class="process-step">
-      <span class="step-num">05</span>
-      <h3>Construire 3 pages de rapport</h3>
-      <p>Page 1 : Synthèse dirigeant (8 KPI clés). Page 2 : Détail par service (matrices, courbes). Page 3 : Focus recrutement (funnel, délais, coûts).</p>
-    </div>
-    <div class="process-arrow">→</div>
-    <div class="process-step">
-      <span class="step-num">06</span>
-      <h3>Configurer le RLS et publier</h3>
-      <p>3 rôles créés : Direction (vue complète), Managers (vue de leur service), RH (vue complète + édition). Publication dans Power BI Service, actualisation quotidienne à 7h.</p>
-    </div>
-  </div>
-  <div style="max-width: var(--max-w); margin: 2rem auto 0; padding: 1.5rem; border-left: 3px solid #fff; background: rgba(255,255,255,0.02); font-family: var(--font-mono); font-size: 0.85rem;">
-    <strong>⏱️ Résultat :</strong> 3 semaines de mise en place. 10€ par utilisateur/mois (6 utilisateurs = 60€/mois). Le DRH et les 5 managers disposent d'un TDB RH professionnel, actualisé automatiquement, sécurisé. C'est exactement la logique d'<a href="https://competencesrh.fr/automatisation.html" style="color:inherit; text-decoration:underline;">automatisation RH</a> appliquée au pilotage.
-  </div>
-</section>
 
-<section class="section fade-in">
-  <div class="section-label">// 07</div>
-  <h2 class="section-title">Les limites de Power BI<br><em>et quand passer à Python</em></h2>
-  <div class="compare-grid">
-    <div class="compare-col">
-      <div class="compare-head">Restez sur Power BI si...</div>
-      <div class="compare-item">Vous avez besoin de rapports interactifs partagés</div>
-      <div class="compare-item">Vos utilisateurs veulent explorer les données</div>
-      <div class="compare-item">Vous avez < 10 sources de données</div>
-      <div class="compare-item">Vous voulez une solution "out of the box"</div>
-      <div class="compare-item">Votre équipe n'a pas de compétences techniques</div>
-      <div class="compare-item">Vous avez besoin de RLS natif</div>
+    <div class="service-item">
+      <div class="service-num">05</div>
+      <div class="service-body">
+        <h3>Publier et sécuriser</h3>
+        <p>
+          Configurer les accès, tester les profils
+          utilisateurs et mettre en place les
+          actualisations nécessaires.
+        </p>
+      </div>
+      <div class="service-accent">◈</div>
     </div>
-    <div class="compare-col after">
-      <div class="compare-head">Passez à Python si...</div>
-      <div class="compare-item">Vous voulez de l'<a href="https://competencesrh.fr/analyse-donnees-rh/analyse-predictive-rh.html" style="color:inherit; text-decoration:underline;">analyse prédictive</a></div>
-      <div class="compare-item">Vous avez besoin de traitements complexes (NLP, ML)</div>
-      <div class="compare-item">Vous avez > 10 sources hétérogènes</div>
-      <div class="compare-item">Vous voulez des visualisations sur-mesure</div>
-      <div class="compare-item">Vous avez des compétences techniques internes</div>
-      <div class="compare-item">Vous voulez une solution open-source</div>
+
+    <div class="service-item">
+      <div class="service-num">06</div>
+      <div class="service-body">
+        <h3>Transmettre et améliorer</h3>
+        <p>
+          Documenter les sources, les mesures et les
+          procédures de maintenance. Former les utilisateurs
+          à l'interprétation des résultats.
+        </p>
+      </div>
+      <div class="service-accent">◉</div>
     </div>
+
   </div>
-  <p style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted); margin-top: 2rem; max-width: 750px; line-height: 1.6;">
-    &gt; <strong>Mon conseil :</strong> Power BI et Python ne s'opposent pas. Ils se complètent. Vous pouvez très bien utiliser Python pour les traitements avancés (nettoyage complexe, <a href="https://competencesrh.fr/ia/nettoyage-donnees-rh.html" style="color:inherit; text-decoration:underline;">nettoyage de données</a>, modélisation prédictive) et Power BI pour la restitution visuelle et le partage. C'est souvent l'architecture que je recommande.
+
+  <p>
+    Ce scénario décrit une démarche de mise en œuvre,
+    et non un résultat client mesuré.
+    Pour consulter nos interventions, retrouvez les
+    <a class="pbi-link" href="https://competencesrh.fr/realisations.html">réalisations CompétencesRH</a>.
   </p>
+
+</section>
+
+<section class="section">
+
+  <div class="section-label">// 12 · Analyse avancée</div>
+
+  <h2 class="section-title">
+    Aller au-delà du reporting RH<br>
+    <em>avec Power BI et le people analytics</em>
+  </h2>
+
+  <p>
+    Un tableau de bord Power BI constitue principalement
+    un outil d'<a class="pbi-link" href="https://competencesrh.fr/analyse-donnees-rh/analyse-descriptive-rh.html">analyse descriptive RH</a>.
+    Il permet de visualiser les situations observées
+    et de repérer des évolutions.
+  </p>
+
+  <p>
+    Pour expliquer ces évolutions, estimer des incertitudes
+    ou construire des projections, d'autres méthodes
+    analytiques peuvent être nécessaires.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>Analyse diagnostique</h3>
+
+      <p>
+        Explorer les différences entre populations
+        et rechercher des facteurs explicatifs.
+      </p>
+
+      <a class="pbi-link" href="https://competencesrh.fr/analyse-donnees-rh/analyse-diagnostique-rh.html">
+        Découvrir l'analyse diagnostique →
+      </a>
+    </div>
+
+    <div class="card">
+      <h3>Analyse inférentielle</h3>
+
+      <p>
+        Estimer des écarts et prendre en compte
+        l'incertitude statistique.
+      </p>
+
+      <a class="pbi-link" href="https://competencesrh.fr/analyse-donnees-rh/analyse-inferentielle-rh.html">
+        Découvrir l'analyse inférentielle →
+      </a>
+    </div>
+
+    <div class="card">
+      <h3>Analyse prédictive</h3>
+
+      <p>
+        Construire des projections à partir d'historiques
+        et d'hypothèses explicitement documentées.
+      </p>
+
+      <a class="pbi-link" href="https://competencesrh.fr/analyse-donnees-rh/analyse-predictive-rh.html">
+        Découvrir l'analyse prédictive RH →
+      </a>
+    </div>
+
+  </div>
+
+  <p style="margin-top:2rem;">
+    Power BI peut restituer les résultats de traitements
+    statistiques réalisés dans d'autres environnements.
+    Il ne transforme pas automatiquement une corrélation
+    en relation causale.
+  </p>
+
+  <p>
+    Cette évolution s'inscrit dans une démarche de
+    <a class="pbi-link" href="https://competencesrh.fr/data-rh/people-analytics.html">people analytics</a>
+    et de
+    <a class="pbi-link" href="https://competencesrh.fr/data-rh.html">stratégie data RH</a>.
+  </p>
+
+  <p>
+    Retrouvez également les différences entre
+    <a class="pbi-link" href="https://competencesrh.fr/analyse-donnees-rh/reporting-vs-analyse-avancee.html">reporting RH et analyse avancée</a>.
+  </p>
+
+</section>
+
+<section class="section" id="accompagnement">
+
+  <div class="section-label">// 13 · Accompagnement</div>
+
+  <h2 class="section-title">
+    Faire construire votre tableau de bord<br>
+    <em>RH Power BI sur mesure</em>
+  </h2>
+
+  <p>
+    Vous souhaitez fiabiliser votre reporting RH,
+    consolider vos sources de données ou mettre
+    à disposition de votre direction des indicateurs
+    actualisés et documentés ?
+  </p>
+
+  <p>
+    CompétencesRH accompagne les PME et ETI dans
+    la construction de leurs outils de pilotage RH,
+    depuis le diagnostic des données jusqu'à la
+    transmission du dispositif aux équipes.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-icon">01</div>
+      <h3>Audit des données RH</h3>
+      <p>
+        Cartographie des sources, contrôle de leur
+        qualité et définition du modèle cible.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">02</div>
+      <h3>Développement Power BI</h3>
+      <p>
+        Préparation Power Query, modélisation,
+        mesures DAX, visualisations et contrôles métier.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">03</div>
+      <h3>Déploiement et autonomie</h3>
+      <p>
+        Configuration des accès, documentation,
+        actualisation et formation des utilisateurs.
+      </p>
+    </div>
+
+  </div>
+
+  <p style="margin-top:2rem;">
+    Le choix de Power BI intervient après l'analyse
+    de vos besoins. L'objectif est de construire
+    un outil fiable, maintenable et adapté à votre
+    organisation, sans complexité inutile.
+  </p>
+
+  <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem;">
+
+    <a href="https://competencesrh.fr/contact.html" class="btn-primary">
+      Échanger sur votre projet →
+    </a>
+
+    <a href="https://competencesrh.fr/services.html" class="btn-ghost">
+      Découvrir nos prestations data RH
+    </a>
+
+    <a href="https://competencesrh.fr/methodologie.html" class="btn-ghost">
+      Consulter notre méthodologie
+    </a>
+
+  </div>
+
+</section>
+
+<section class="section pbi-faq">
+
+  <div class="section-label">// 14 · Questions fréquentes</div>
+
+  <h2 class="section-title">
+    FAQ : Power BI pour les RH
+  </h2>
+
+  <details>
+    <summary>Power BI est-il adapté aux PME ?</summary>
+
+    <p>
+      Oui, lorsque les besoins de consolidation,
+      de diffusion et d'exploration des données
+      justifient son utilisation. La taille de
+      l'entreprise ne constitue pas à elle seule
+      un critère de choix.
+    </p>
+  </details>
+
+  <details>
+    <summary>Faut-il savoir coder pour utiliser Power BI ?</summary>
+
+    <p>
+      Les visualisations simples peuvent être créées
+      sans programmation. La maîtrise de Power Query,
+      de la modélisation et de DAX devient toutefois
+      importante pour construire des indicateurs RH
+      fiables et adaptés aux besoins métier.
+    </p>
+  </details>
+
+  <details>
+    <summary>Power BI est-il compatible avec le RGPD ?</summary>
+
+    <p>
+      Power BI dispose de mécanismes de gestion des accès
+      et de sécurité. Leur présence ne garantit pas
+      automatiquement la conformité. Celle-ci dépend
+      notamment des finalités, des données utilisées,
+      des habilitations et de la configuration retenue.
+    </p>
+  </details>
+
+  <details>
+    <summary>Quelle différence entre Power BI Desktop et Power BI Service ?</summary>
+
+    <p>
+      Power BI Desktop est principalement utilisé pour
+      préparer les données et construire les rapports.
+      Power BI Service permet leur publication, leur
+      diffusion et leur actualisation selon les
+      fonctionnalités disponibles.
+    </p>
+  </details>
+
+  <details>
+    <summary>Combien de temps faut-il pour construire un tableau de bord RH Power BI ?</summary>
+
+    <p>
+      Le délai dépend du nombre de sources, de leur
+      qualité, de la profondeur historique et des
+      règles de calcul. Un premier rapport peut être
+      construit en quelques semaines lorsque les
+      données sont accessibles et suffisamment fiables.
+      Un diagnostic permet d'affiner cette estimation.
+    </p>
+  </details>
+
+  <details>
+    <summary>Existe-t-il une alternative gratuite à Power BI ?</summary>
+
+    <p>
+      Power BI Desktop peut être utilisé gratuitement
+      pour créer des rapports localement. Le partage
+      professionnel nécessite généralement des licences
+      ou des capacités adaptées.
+    </p>
+
+    <p>
+      Excel, selon les licences existantes, ou Python
+      avec des bibliothèques open source peuvent
+      constituer des alternatives. Le développement,
+      l'hébergement et la maintenance peuvent toutefois
+      engendrer des coûts.
+    </p>
+  </details>
+
+  <details>
+    <summary>Quelle différence entre un rapport et un tableau de bord Power BI ?</summary>
+
+    <p>
+      Un rapport Power BI comporte une ou plusieurs
+      pages interactives. Un tableau de bord, au sens
+      de Power BI Service, est une page unique composée
+      de vignettes provenant de rapports.
+    </p>
+  </details>
+
+  <details>
+    <summary>Comment connecter Power BI à un SIRH ?</summary>
+
+    <p>
+      Selon le logiciel, la connexion peut passer
+      par des exports CSV ou Excel, une API,
+      un connecteur spécifique ou une base de données.
+      Il faut vérifier les droits d'accès, les
+      fonctionnalités disponibles et les modalités
+      d'actualisation.
+    </p>
+  </details>
+
+  <details>
+    <summary>Peut-on calculer le turnover avec Power BI ?</summary>
+
+    <p>
+      Oui, à condition de disposer des mouvements
+      du personnel et d'un historique d'effectifs
+      cohérent. Une mesure DAX peut calculer un
+      taux mensuel, annuel ou glissant selon la
+      convention retenue.
+    </p>
+  </details>
+
 </section>
 
 <div class="cta-band">
   <div class="cta-band-inner">
-    <div class="cta-band-text">Votre tableau de bord RH Power BI peut être opérationnel en 3 semaines.<br><em>De la modélisation au partage sécurisé.</em></div>
-    <a href="https://competencesrh.fr/contact.html" class="btn-primary">Lancer mon projet Power BI →</a>
+
+    <div class="cta-band-text">
+      Transformez vos données RH en décisions opérationnelles.<br>
+      <em>Un modèle fiable, des indicateurs documentés et un pilotage partagé.</em>
+    </div>
+
+    <a href="https://competencesrh.fr/contact.html" class="btn-primary">
+      Parlons de votre projet →
+    </a>
+
   </div>
 </div>
 
-<section class="section fade-in" style="text-align: center; padding-bottom: 3rem;">
-  <div class="section-label" style="justify-content: center;">// Conclusion</div>
-  <h2 class="section-title" style="max-width: 760px; margin: 0 auto 1.5rem;">
-    Power BI : l'étape de maturité<br>entre Excel et Python.
-  </h2>
-  <p style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted); max-width: 650px; margin: 0 auto 2.5rem; line-height: 1.9;">
-    Ne brûlez pas les étapes. Si Excel ne suffit plus mais que Python vous semble trop technique, Power BI est le compromis idéal. Il industrialise votre pilotage RH sans exiger de compétences de développement. Une fois la logique maîtrisée, vous pourrez envisager des analyses plus poussées avec <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-python.html" style="color:inherit; text-decoration:underline;">Python</a> ou de l'<a href="https://competencesrh.fr/ia-rh.html" style="color:inherit; text-decoration:underline;">IA prédictive</a>.
-  </p>
-  <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-    <a href="https://competencesrh.fr/contact.html" class="btn-primary">Démarrer mon projet →</a>
-    <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-rh.html" class="btn-ghost">Revoir les fondamentaux du TDB RH</a>
-  </div>
-</section>
-
-<section class="section fade-in" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 4rem;">
-  <div class="section-label">// 08 · FAQ – Power BI pour les RH</div>
-  <div style="max-width: 800px; margin: 2rem auto 0; text-align: left;">
-    <h4 style="color: #fff; font-family: var(--font-syne); font-size: 1.2rem; margin-top: 1.5rem; margin-bottom: 0.5rem;">Power BI est-il adapté aux PME ?</h4>
-    <p style="color: var(--text-muted); line-height: 1.6; margin-bottom: 1.5rem;">Oui, Power BI est particulièrement adapté aux PME de 50 à 500 salariés qui ont dépassé les limites d'Excel. La licence Power BI Pro coûte environ 10€ par utilisateur/mois, ce qui reste accessible. La vraie question n'est pas la taille de l'entreprise, mais la maturité des besoins : multi-utilisateurs, multi-sources, partage sécurisé.</p>
-
-    <h4 style="color: #fff; font-family: var(--font-syne); font-size: 1.2rem; margin-top: 1.5rem; margin-bottom: 0.5rem;">Faut-il savoir coder pour utiliser Power BI ?</h4>
-    <p style="color: var(--text-muted); line-height: 1.6; margin-bottom: 1.5rem;">Non pour les visuels de base, oui pour aller plus loin. Construire un tableau de bord RH opérationnel ne nécessite pas de code. En revanche, maîtriser le langage DAX (Data Analysis Expressions) devient indispensable pour créer des KPI avancés comme un turnover glissant ou une masse salariale annualisée.</p>
-
-    <h4 style="color: #fff; font-family: var(--font-syne); font-size: 1.2rem; margin-top: 1.5rem; margin-bottom: 0.5rem;">Power BI est-il compatible avec le RGPD ?</h4>
-    <p style="color: var(--text-muted); line-height: 1.6; margin-bottom: 1.5rem;">Oui, à condition de configurer correctement la gouvernance. Power BI permet de définir des rôles (RLS - Row Level Security) pour restreindre l'accès aux données sensibles selon le profil utilisateur. Les données peuvent être hébergées en Europe. La conformité RGPD dépend de votre paramétrage, pas de l'outil.</p>
-
-    <h4 style="color: #fff; font-family: var(--font-syne); font-size: 1.2rem; margin-top: 1.5rem; margin-bottom: 0.5rem;">Quelle est la différence entre Power BI Desktop et Power BI Service ?</h4>
-    <p style="color: var(--text-muted); line-height: 1.6; margin-bottom: 1.5rem;">Power BI Desktop est l'outil gratuit de création, installé sur votre poste. Power BI Service est la plateforme cloud (payante) qui permet de publier, partager et planifier les actualisations des rapports. Pour un usage professionnel en équipe, les deux sont nécessaires.</p>
-
-    <h4 style="color: #fff; font-family: var(--font-syne); font-size: 1.2rem; margin-top: 1.5rem; margin-bottom: 0.5rem;">Combien de temps pour construire un premier tableau de bord RH sur Power BI ?</h4>
-    <p style="color: var(--text-muted); line-height: 1.6; margin-bottom: 1.5rem;">Comptez 2 à 3 semaines pour un premier TDB RH opérationnel incluant la modélisation des données, les 5 à 8 KPI prioritaires, et la mise en place du partage sécurisé. Ce délai suppose que vos sources de données sont déjà identifiées et accessibles. Si un <a href="https://competencesrh.fr/ia/nettoyage-donnees-rh.html" style="color:inherit; text-decoration:underline;">nettoyage des données</a> est nécessaire, ajoutez 1 à 2 semaines.</p>
-
-    <h4 style="color: #fff; font-family: var(--font-syne); font-size: 1.2rem; margin-top: 1.5rem; margin-bottom: 0.5rem;">Existe-t-il un équivalent gratuit à Power BI pour un tableau de bord RH ?</h4>
-    <p style="color: var(--text-muted); line-height: 1.6; margin-bottom: 1.5rem;">Oui. Power BI Desktop est lui-même gratuit pour construire un tableau de bord sur son poste ; c'est le partage avec des collègues qui demande en général une licence. Pour un tableau de bord partagé sans licence, Excel avec Power Query, Looker Studio (gratuit, de Google) ou un tableau de bord en Python sont les alternatives courantes.</p>
-
-    <h4 style="color: #fff; font-family: var(--font-syne); font-size: 1.2rem; margin-top: 1.5rem; margin-bottom: 0.5rem;">Quelle est la différence entre un rapport et un tableau de bord dans Power BI ?</h4>
-    <p style="color: var(--text-muted); line-height: 1.6; margin-bottom: 1.5rem;">Dans Power BI, un rapport est un ensemble de pages interactives construit à partir d'un modèle de données. Un tableau de bord (dashboard) est une page unique du service Power BI qui rassemble des vignettes épinglées depuis un ou plusieurs rapports, pour une lecture d'ensemble.</p>
-  </div>
-</section>
+</main>
 
 <footer class="footer">
+
   <div class="footer-left">
-    <div class="nav-logo">DATA<span>RH</span></div>
+    <a class="nav-logo" href="https://competencesrh.fr/">
+      DATA<span>RH</span>
+    </a>
+
     <p>L'intelligence RH par la donnée.</p>
   </div>
+
   <div class="footer-links">
     <a href="https://competencesrh.fr/">Accueil</a>
     <a href="https://competencesrh.fr/services.html">Services</a>
     <a href="https://competencesrh.fr/lexique.html">Lexique IA</a>
     <a href="https://competencesrh.fr/contact.html">Contact</a>
   </div>
-  <div class="footer-copy">© 2026 DataRH. Tous droits réservés.</div>
+
+  <div class="footer-copy">
+    © 2026 CompétencesRH. Tous droits réservés.
+  </div>
+
 </footer>
 
 <script>
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.08 });
-  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+(function () {
+  "use strict";
+
+  /*
+    Démonstration entièrement locale.
+
+    Hypothèses :
+    - 180 salariés présents au début de janvier.
+    - 20 entrées de février à novembre.
+    - 10 départs de février à novembre.
+    - Entrées au début du mois.
+    - Sorties à la clôture du mois.
+    - Un seul contrat et un seul service par salarié.
+    - Aucun jour férié ni temps partiel simulé.
+    - Rémunération mensuelle brute fictive.
+  */
+
+  const year = 2026;
+
+  const services = [
+    { ServiceID: "PROD", Service: "Production" },
+    { ServiceID: "LOG", Service: "Logistique" },
+    { ServiceID: "COM", Service: "Commercial" },
+    { ServiceID: "ADM", Service: "Administration" }
+  ];
+
+  const monthNames = [
+    "Janvier", "Février", "Mars", "Avril",
+    "Mai", "Juin", "Juillet", "Août",
+    "Septembre", "Octobre", "Novembre", "Décembre"
+  ];
+
+  const shortMonths = [
+    "J", "F", "M", "A", "M", "J",
+    "J", "A", "S", "O", "N", "D"
+  ];
+
+  const salaries = [];
+  const suivi = [];
+  const calendar = [];
+  const recruitments = [];
+
+  const numberFormat = new Intl.NumberFormat("fr-FR");
+
+  const percentFormat = new Intl.NumberFormat("fr-FR", {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1
+  });
+
+  const moneyFormat = new Intl.NumberFormat("fr-FR", {
+    style: "currency",
+    currency: "EUR",
+    maximumFractionDigits: 0
+  });
+
+  function isoDate(date) {
+    return date.toISOString().slice(0, 10);
+  }
+
+  function firstDay(month) {
+    return new Date(Date.UTC(year, month - 1, 1));
+  }
+
+  function lastDay(month) {
+    return new Date(Date.UTC(year, month, 0));
+  }
+
+  function employeeID(index) {
+    return "RH" + String(index).padStart(4, "0");
+  }
+
+  function workingHours(month) {
+    const days = lastDay(month).getUTCDate();
+    let hours = 0;
+
+    for (let day = 1; day <= days; day++) {
+      const date = new Date(Date.UTC(year, month - 1, day));
+      const weekday = date.getUTCDay();
+
+      if (weekday !== 0 && weekday !== 6) {
+        hours += 7;
+      }
+    }
+
+    return hours;
+  }
+
+  /*
+    Population initiale :
+    80 production, 40 logistique,
+    35 commercial, 25 administration.
+  */
+
+  for (let i = 1; i <= 180; i++) {
+
+    let service;
+
+    if (i <= 80) {
+      service = "PROD";
+    } else if (i <= 120) {
+      service = "LOG";
+    } else if (i <= 155) {
+      service = "COM";
+    } else {
+      service = "ADM";
+    }
+
+    const entryYear = 2017 + (i % 9);
+    const entryMonth = i % 12;
+
+    salaries.push({
+      SalarieID: employeeID(i),
+      DateEntree: isoDate(
+        new Date(Date.UTC(entryYear, entryMonth, 1))
+      ),
+      DateSortie: "",
+      ServiceID: service,
+      index: i
+    });
+  }
+
+  /*
+    Dix départs : un par mois de février à novembre.
+    Les salariés concernés appartiennent à la
+    population initiale.
+  */
+
+  for (let month = 2; month <= 11; month++) {
+    const index = (month - 2) * 17;
+    salaries[index].DateSortie = isoDate(lastDay(month));
+  }
+
+  /*
+    Vingt recrutements : deux par mois de février
+    à novembre.
+  */
+
+  let nextID = 181;
+
+  for (let month = 2; month <= 11; month++) {
+
+    for (let n = 0; n < 2; n++) {
+
+      const service =
+        services[(month + n) % services.length].ServiceID;
+
+      const id = employeeID(nextID);
+
+      salaries.push({
+        SalarieID: id,
+        DateEntree: isoDate(firstDay(month)),
+        DateSortie: "",
+        ServiceID: service,
+        index: nextID
+      });
+
+      const acceptance = firstDay(month);
+
+      const opening = new Date(
+        acceptance.getTime() -
+        (20 + nextID % 35) * 86400000
+      );
+
+      recruitments.push({
+        RecrutementID: "REC" + String(nextID - 180),
+        ServiceID: service,
+        DateOuverture: isoDate(opening),
+        DateAcceptation: isoDate(acceptance)
+      });
+
+      nextID++;
+    }
+  }
+
+  /*
+    Calendrier journalier de l'exercice.
+  */
+
+  for (
+    let date = new Date(Date.UTC(year, 0, 1));
+    date.getUTCFullYear() === year;
+    date.setUTCDate(date.getUTCDate() + 1)
+  ) {
+    const month = date.getUTCMonth() + 1;
+
+    calendar.push({
+      Date: isoDate(date),
+      Annee: year,
+      Mois: month,
+      AnneeMois: year + "-" + String(month).padStart(2, "0")
+    });
+  }
+
+  /*
+    Table de faits mensuelle.
+
+    Convention :
+    ActifDebut = effectif avant les entrées du mois.
+    ActifFin = effectif après les sorties du mois.
+
+    Un salarié sortant en fin de mois travaille
+    sur le mois simulé mais ne figure plus dans
+    l'effectif de clôture.
+  */
+
+  const basePay = {
+    PROD: 2600,
+    LOG: 2450,
+    COM: 3400,
+    ADM: 3100
+  };
+
+  const baseAbsence = {
+    PROD: 0.065,
+    LOG: 0.050,
+    COM: 0.030,
+    ADM: 0.025
+  };
+
+  for (let month = 1; month <= 12; month++) {
+
+    const start = isoDate(firstDay(month));
+    const end = isoDate(lastDay(month));
+    const hours = workingHours(month);
+
+    salaries.forEach(function (employee) {
+
+      if (employee.DateEntree > end) {
+        return;
+      }
+
+      if (
+        employee.DateSortie &&
+        employee.DateSortie < start
+      ) {
+        return;
+      }
+
+      const activeStart =
+        employee.DateEntree < start &&
+        (
+          !employee.DateSortie ||
+          employee.DateSortie >= start
+        ) ? 1 : 0;
+
+      const activeEnd =
+        !employee.DateSortie ||
+        employee.DateSortie > end ? 1 : 0;
+
+      const departure =
+        employee.DateSortie &&
+        employee.DateSortie >= start &&
+        employee.DateSortie <= end ? 1 : 0;
+
+      const seasonal = month >= 9 ? 0.012 : 0;
+
+      const absenceRate =
+        baseAbsence[employee.ServiceID] + seasonal;
+
+      const variation =
+        ((employee.index * 13 + month * 7) % 19) / 9;
+
+      const absence = Math.min(
+        hours,
+        Math.round(hours * absenceRate * variation)
+      );
+
+      const gross =
+        basePay[employee.ServiceID] +
+        (employee.index % 12) * 75;
+
+      const entry = new Date(
+        employee.DateEntree + "T00:00:00Z"
+      );
+
+      const seniorityMonths =
+        (year - entry.getUTCFullYear()) * 12 +
+        (month - 1 - entry.getUTCMonth());
+
+      suivi.push({
+        SalarieID: employee.SalarieID,
+        ServiceID: employee.ServiceID,
+        DateMois: end,
+        ActifDebut: activeStart,
+        ActifFin: activeEnd,
+        Depart: departure,
+        HeuresTheoriques: hours,
+        HeuresAbsence: absence,
+        Brut: gross,
+        AncienneteMois: seniorityMonths
+      });
+    });
+  }
+
+  function aggregate(month, service) {
+
+    const date = isoDate(lastDay(month));
+
+    const rows = suivi.filter(function (row) {
+      return row.DateMois === date &&
+        (
+          service === "ALL" ||
+          row.ServiceID === service
+        );
+    });
+
+    const totals = rows.reduce(function (acc, row) {
+
+      acc.start += row.ActifDebut;
+      acc.end += row.ActifFin;
+      acc.departures += row.Depart;
+      acc.hours += row.HeuresTheoriques;
+      acc.absence += row.HeuresAbsence;
+      acc.payroll += row.Brut;
+
+      return acc;
+
+    }, {
+      start: 0,
+      end: 0,
+      departures: 0,
+      hours: 0,
+      absence: 0,
+      payroll: 0
+    });
+
+    const average = (totals.start + totals.end) / 2;
+
+    totals.turnover = average > 0
+      ? totals.departures / average * 100
+      : null;
+
+    totals.absenceRate = totals.hours > 0
+      ? totals.absence / totals.hours * 100
+      : null;
+
+    return totals;
+  }
+
+  function formatRate(value) {
+    return value === null
+      ? "—"
+      : percentFormat.format(value) + " %";
+  }
+
+  const svgNS = "http://www.w3.org/2000/svg";
+
+  function svgElement(tag, attributes, text) {
+
+    const element = document.createElementNS(svgNS, tag);
+
+    Object.entries(attributes).forEach(function (pair) {
+      element.setAttribute(pair[0], String(pair[1]));
+    });
+
+    if (text !== undefined) {
+      element.textContent = text;
+    }
+
+    return element;
+  }
+
+  function renderTrend(month, service) {
+
+    const svg = document.getElementById("pbi-trend");
+
+    svg.replaceChildren();
+
+    const values = Array.from(
+      { length: 12 },
+      function (_, index) {
+        return aggregate(index + 1, service).absenceRate;
+      }
+    );
+
+    const maximum = Math.max(
+      10,
+      Math.ceil(
+        Math.max(...values.filter(v => v !== null)) / 5
+      ) * 5
+    );
+
+    const x = index => 42 + index * 26.5;
+
+    const y = value => 175 - value / maximum * 150;
+
+    svg.setAttribute(
+      "aria-label",
+      "Absentéisme mensuel : " +
+      values.map(function (value, index) {
+        return monthNames[index] + " " + formatRate(value);
+      }).join(", ")
+    );
+
+    for (let tick = 0; tick <= 4; tick++) {
+
+      const value = maximum * tick / 4;
+
+      svg.appendChild(svgElement("line", {
+        x1: 42,
+        y1: y(value),
+        x2: 340,
+        y2: y(value),
+        stroke: "#354454"
+      }));
+
+      svg.appendChild(svgElement("text", {
+        x: 4,
+        y: y(value) + 4,
+        fill: "#b6c4d2",
+        "font-size": 10
+      }, percentFormat.format(value) + "%"));
+    }
+
+    const points = values.map(function (value, index) {
+      return x(index) + "," + y(value || 0);
+    }).join(" ");
+
+    svg.appendChild(svgElement("polyline", {
+      points: points,
+      fill: "none",
+      stroke: "#e6bf55",
+      "stroke-width": 3,
+      "stroke-linejoin": "round"
+    }));
+
+    values.forEach(function (value, index) {
+
+      svg.appendChild(svgElement("circle", {
+        cx: x(index),
+        cy: y(value || 0),
+        r: index + 1 === month ? 5 : 3,
+        fill: index + 1 === month ? "#ffffff" : "#e6bf55"
+      }));
+
+      svg.appendChild(svgElement("text", {
+        x: x(index),
+        y: 198,
+        fill: "#b6c4d2",
+        "font-size": 10,
+        "text-anchor": "middle"
+      }, shortMonths[index]));
+
+      if (index + 1 === month) {
+        svg.appendChild(svgElement("text", {
+          x: x(index),
+          y: y(value || 0) - 12,
+          fill: "#ffffff",
+          "font-size": 10,
+          "text-anchor": "middle"
+        }, formatRate(value)));
+      }
+    });
+  }
+
+  function renderBars(month) {
+
+    const container = document.getElementById("pbi-bars");
+
+    container.replaceChildren();
+
+    const values = services.map(function (service) {
+      return {
+        name: service.Service,
+        value: aggregate(month, service.ServiceID).absenceRate
+      };
+    });
+
+    const maximum = Math.max(
+      10,
+      ...values.map(item => item.value || 0)
+    );
+
+    values.forEach(function (item) {
+
+      const row = document.createElement("div");
+      row.className = "pbi-bar-row";
+
+      const label = document.createElement("div");
+      label.className = "pbi-bar-label";
+
+      const name = document.createElement("span");
+      name.textContent = item.name;
+
+      const value = document.createElement("strong");
+      value.textContent = formatRate(item.value);
+
+      label.append(name, value);
+
+      const track = document.createElement("div");
+      track.className = "pbi-bar-track";
+      track.setAttribute("aria-hidden", "true");
+
+      const fill = document.createElement("div");
+      fill.className = "pbi-bar-fill";
+
+      fill.style.width =
+        ((item.value || 0) / maximum * 100) + "%";
+
+      track.appendChild(fill);
+      row.append(label, track);
+      container.appendChild(row);
+    });
+  }
+
+  function renderDashboard() {
+
+    const month = Number(
+      document.getElementById("pbi-month").value
+    );
+
+    const service =
+      document.getElementById("pbi-service").value;
+
+    const data = aggregate(month, service);
+
+    document.getElementById("pbi-headcount").textContent =
+      numberFormat.format(data.end);
+
+    document.getElementById("pbi-turnover").textContent =
+      formatRate(data.turnover);
+
+    document.getElementById("pbi-absence").textContent =
+      formatRate(data.absenceRate);
+
+    document.getElementById("pbi-payroll").textContent =
+      moneyFormat.format(data.payroll);
+
+    renderTrend(month, service);
+    renderBars(month);
+
+    const scope = service === "ALL"
+      ? "Ensemble de l'entreprise"
+      : services.find(
+          item => item.ServiceID === service
+        ).Service;
+
+    document.getElementById("pbi-insight").textContent =
+      scope + " — " + monthNames[month - 1] + " : " +
+      numberFormat.format(data.absence) +
+      " heures d'absence sur " +
+      numberFormat.format(data.hours) +
+      " heures théoriques. " +
+      "Le taux observé doit être interprété en tenant " +
+      "compte du contexte et du périmètre de calcul.";
+  }
+
+  /*
+    Génération des CSV.
+    Aucune donnée n'est envoyée à un serveur.
+  */
+
+  const datasets = {
+    Services: services,
+
+    Salaries: salaries.map(function (employee) {
+      return {
+        SalarieID: employee.SalarieID,
+        DateEntree: employee.DateEntree,
+        DateSortie: employee.DateSortie
+      };
+    }),
+
+    SuiviRH: suivi,
+
+    Calendrier: calendar,
+
+    Recrutements: recruitments
+  };
+
+  function csvEscape(value) {
+
+    const text = String(value ?? "");
+
+    return '"' + text.replace(/"/g, '""') + '"';
+  }
+
+  function downloadCSV(name) {
+
+    const rows = datasets[name];
+
+    if (!rows || rows.length === 0) {
+      return;
+    }
+
+    const headers = Object.keys(rows[0]);
+
+    const lines = [
+      headers.map(csvEscape).join(";")
+    ];
+
+    rows.forEach(function (row) {
+      lines.push(
+        headers.map(function (header) {
+          return csvEscape(row[header]);
+        }).join(";")
+      );
+    });
+
+    const blob = new Blob(
+      ["\uFEFF" + lines.join("\r\n")],
+      { type: "text/csv;charset=utf-8;" }
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = name + ".csv";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(function () {
+      URL.revokeObjectURL(url);
+    }, 1000);
+
+    document.getElementById(
+      "pbi-download-status"
+    ).textContent =
+      name + ".csv : téléchargement demandé (" +
+      rows.length + " lignes).";
+  }
+
+  document.getElementById("pbi-month")
+    .addEventListener("change", renderDashboard);
+
+  document.getElementById("pbi-service")
+    .addEventListener("change", renderDashboard);
+
+  document.querySelectorAll(".pbi-download")
+    .forEach(function (button) {
+
+      button.addEventListener("click", function () {
+        downloadCSV(button.dataset.file);
+      });
+    });
+
+  renderDashboard();
+
+})();
 </script>
 
 </body>
