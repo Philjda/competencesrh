@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -771,7 +770,7 @@
         <tr>
           <td>Salaries</td>
           <td>Une ligne par salarié fictif</td>
-          <td>Identifiant, dates d'entrée et de sortie</td>
+          <td>Identifiant, service de rattachement (utilisé pour la sécurité), dates d'entrée et de sortie</td>
         </tr>
 
         <tr>
@@ -803,7 +802,7 @@
     <li>Ouvrez Power BI Desktop.</li>
     <li>Sélectionnez Obtenir les données, puis Texte/CSV.</li>
     <li>Choisissez le séparateur point-virgule et l'encodage UTF-8.</li>
-    <li>Vérifiez les types de colonnes dans Power Query.</li>
+    <li>Vérifiez les types de colonnes dans Power Query. Forcez la colonne AnneeMois du calendrier en texte : la détection automatique peut la convertir en date.</li>
     <li>Renommez les tables conformément aux noms des fichiers.</li>
     <li>Créez les relations décrites dans la section modélisation.</li>
   </ol>
@@ -1329,18 +1328,31 @@ AVERAGEX(
     VAR Fin =
         CALCULATE(SUM('SuiviRH'[ActifFin]))
     RETURN
-        DIVIDE(
-            COALESCE(Debut, 0) +
-            COALESCE(Fin, 0),
-            2
+        IF(
+            NOT ISBLANK(Debut) || NOT ISBLANK(Fin),
+            DIVIDE(
+                COALESCE(Debut, 0) +
+                COALESCE(Fin, 0),
+                2
+            )
         )
 )</code></pre>
 
         <p>
           L'identifiant AnneeMois évite de regrouper
           les mois de janvier de plusieurs années.
-          Le calendrier doit être limité aux périodes
-          pour lesquelles les données sont disponibles.
+          Les mois sans aucune donnée renvoient une valeur
+          vide et sont exclus de la moyenne ; le calendrier
+          doit néanmoins être limité aux périodes pour
+          lesquelles les données sont disponibles.
+        </p>
+
+        <p>
+          Dans le jeu de démonstration, ActifDebut n'inclut
+          pas les salariés entrés le 1er du mois. Cette
+          convention sous-estime légèrement l'effectif moyen :
+          185 sur l'année, contre 186,25 en comptant les
+          salariés présents chaque mois.
         </p>
       </div>
 
@@ -1465,7 +1477,8 @@ RETURN
 
         <p>
           La colonne AncienneteMois du fichier de démonstration
-          contient une ancienneté calendaire simplifiée.
+          contient une ancienneté calendaire simplifiée,
+          exprimée en mois révolus à la clôture du mois.
           L'ancienneté juridique ou conventionnelle peut
           nécessiter des règles différentes.
         </p>
@@ -1616,8 +1629,28 @@ RETURN
         </tr>
 
         <tr>
+          <td>Taux de départs annuel</td>
+          <td>5,41 % (10 départs / effectif moyen de 185)</td>
+        </tr>
+
+        <tr>
           <td>Absentéisme</td>
-          <td>Rapport entre les heures d'absence et les heures théoriques</td>
+          <td>Rapport entre les heures d'absence et les heures théoriques : 5,26 % sur l'année, 6,1 % en décembre</td>
+        </tr>
+
+        <tr>
+          <td>Masse salariale brute</td>
+          <td>611 525 € en décembre, 7 182 525 € sur l'année</td>
+        </tr>
+
+        <tr>
+          <td>Délai moyen de recrutement</td>
+          <td>35,5 jours sur les 20 recrutements</td>
+        </tr>
+
+        <tr>
+          <td>Ancienneté moyenne</td>
+          <td>5,00 ans en décembre (salariés présents au 31 décembre)</td>
         </tr>
 
         <tr>
@@ -1626,8 +1659,8 @@ RETURN
         </tr>
 
         <tr>
-          <td>Dénominateur nul</td>
-          <td>Valeur vide pour les mesures utilisant DIVIDE</td>
+          <td>Absence de données</td>
+          <td>Valeur vide pour l'effectif moyen et les taux calculés avec DIVIDE</td>
         </tr>
 
         <tr>
@@ -1848,6 +1881,23 @@ RETURN
         <p>
           Ce filtre se propage aux tables SuiviRH et
           Recrutements via les relations du modèle.
+        </p>
+
+        <p>
+          Il ne filtre pas la table Salaries : la relation
+          va de Salaries vers SuiviRH, à sens unique.
+          Sans règle complémentaire, le rôle donnerait accès
+          à la liste complète des salariés et de leurs dates
+          d'entrée et de sortie. Ajoutez dans le même rôle
+          un filtre sur la table Salaries :
+        </p>
+
+        <pre class="pbi-code"><code>'Salaries'[ServiceID] = "PROD"</code></pre>
+
+        <p>
+          Dans un projet réel, où un salarié peut changer
+          de service, cette règle doit s'appuyer sur
+          l'historique des affectations.
         </p>
 
         <p>
@@ -2681,9 +2731,10 @@ RETURN
         employee.DateEntree + "T00:00:00Z"
       );
 
+      /* Mois révolus à la clôture du mois. */
       const seniorityMonths =
         (year - entry.getUTCFullYear()) * 12 +
-        (month - 1 - entry.getUTCMonth());
+        (month - entry.getUTCMonth());
 
       suivi.push({
         SalarieID: employee.SalarieID,
@@ -2964,6 +3015,7 @@ RETURN
     Salaries: salaries.map(function (employee) {
       return {
         SalarieID: employee.SalarieID,
+        ServiceID: employee.ServiceID,
         DateEntree: employee.DateEntree,
         DateSortie: employee.DateSortie
       };
