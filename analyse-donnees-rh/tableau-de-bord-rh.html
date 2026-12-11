@@ -1,116 +1,353 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Tableau de bord RH : définition, indicateurs clés et méthode de construction. Découvrez comment piloter vos KPI sociaux et optimiser vos décisions ressources humaines."/>
-  <title>Tableau de bord RH : définition, indicateurs clés et méthode de construction | CompetencesRH</title>
-  <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "ymacclcqrb");
-</script>
-  <link rel="stylesheet" href="../style.css"/>
-  <link rel="canonical" href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-rh.html" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Tableau de bord RH : exemple, modèle et méthode | CompétencesRH</title>
+  <meta name="description" content="Découvrez un exemple de tableau de bord RH, les KPI essentiels et une méthode pour construire votre outil de pilotage avec Excel, Power BI ou Python.">
+
+  <link rel="canonical" href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-rh.html">
+  <link rel="stylesheet" href="../style.css">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
-  
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "serviceType": "Conception de Tableaux de bord RH",
-    "provider": {
-      "@type": "LocalBusiness",
-      "name": "DataRH",
-      "image": "https://competencesrh.fr/assets/logo.png",
-      "url": "https://competencesrh.fr"
-    },
-    "areaServed": {
-      "@type": "Country",
-      "name": "France"
-    },
-    "description": "Définition, indicateurs stratégiques et méthode rigoureuse pour construire un tableau de bord RH performant, automatisé et orienté vers la décision.",
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "Services Data RH",
-      "itemListElement": [
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Audit et Nettoyage de données RH"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Construction de Tableaux de bord RH"
-          }
-        }
-      ]
-    },
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": "https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-rh.html"
-    }
-  }
-  </script>
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="CompétencesRH">
+  <meta property="og:title" content="Tableau de bord RH : exemple, modèle et méthode">
+  <meta property="og:description" content="Un exemple concret de tableau de bord RH, les indicateurs essentiels et une méthode de construction adaptée aux PME.">
+  <meta property="og:url" content="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-rh.html">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
+    "@graph": [
       {
-        "@type": "Question",
-        "name": "Quels sont les KPI indispensables ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Les indicateurs de base incluent généralement les effectifs, le taux de turnover, le taux d’absentéisme, les indicateurs de recrutement, de formation et le suivi de la masse salariale."
-        }
+        "@type": "Article",
+        "@id": "https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-rh.html#article",
+        "headline": "Tableau de bord RH : exemple concret et méthode de construction",
+        "description": "Exemple de tableau de bord RH, formules de calcul des indicateurs, méthode de construction et choix entre Excel, Power BI et Python.",
+        "inLanguage": "fr-FR",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-rh.html"
+        },
+        "author": {
+          "@id": "https://competencesrh.fr/#organisation"
+        },
+        "publisher": {
+          "@id": "https://competencesrh.fr/#organisation"
+        },
+        "about": [
+          {"@type": "Thing", "name": "Tableau de bord RH"},
+          {"@type": "Thing", "name": "Indicateurs RH"},
+          {"@type": "Thing", "name": "People analytics"}
+        ]
       },
       {
-        "@type": "Question",
-        "name": "Quelle fréquence de mise à jour adopter ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "La majorité des tableaux de bord stratégiques sont actualisés chaque mois. Cependant, des indicateurs très opérationnels comme le suivi des recrutements peuvent nécessiter un rythme plus régulier."
-        }
+        "@type": "Organization",
+        "@id": "https://competencesrh.fr/#organisation",
+        "name": "CompétencesRH",
+        "url": "https://competencesrh.fr/"
       },
       {
-        "@type": "Question",
-        "name": "Combien d'indicateurs faut-il suivre ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Pour préserver la lisibilité de l'outil et l'impact des messages, il est recommandé de se limiter à une sélection d'une dizaine ou d'une vingtaine de KPI majeurs."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Quelle différence entre reporting RH et tableau de bord RH ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Le reporting RH décrit une situation passée de manière statique et souvent réglementaire. Le tableau de bord RH est un outil interactif orienté vers le pilotage, l'analyse des écarts et l'aide immédiate à la décision."
-        }
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Accueil",
+            "item": "https://competencesrh.fr/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Analyse des données RH",
+            "item": "https://competencesrh.fr/analyse-donnees-rh.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Tableau de bord RH",
+            "item": "https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-rh.html"
+          }
+        ]
       }
     ]
   }
   </script>
+
+  <style>
+    .tdb-breadcrumb {
+      max-width: var(--max-w, 1200px);
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 0;
+      font-family: var(--font-mono, monospace);
+      font-size: .75rem;
+      line-height: 1.8;
+      color: var(--text-muted, #aaa);
+    }
+
+    .tdb-breadcrumb a,
+    .tdb-toc a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .tdb-toc,
+    .tdb-note {
+      border: 1px solid rgba(255,255,255,.13);
+      background: rgba(255,255,255,.025);
+      padding: 1.5rem;
+      margin: 2rem 0;
+      line-height: 1.8;
+    }
+
+    .tdb-toc ol {
+      padding-left: 1.5rem;
+    }
+
+    .tdb-toc li {
+      margin: .4rem 0;
+    }
+
+    .tdb-dashboard {
+      background: #111820;
+      color: #eef2f6;
+      border: 1px solid #34404e;
+      border-radius: 10px;
+      padding: clamp(1rem, 3vw, 2rem);
+      margin: 2rem 0;
+      font-family: var(--font-mono, monospace);
+    }
+
+    .tdb-dashboard h3,
+    .tdb-dashboard h4 {
+      color: #eef2f6;
+      margin: 0 0 1rem;
+    }
+
+    .tdb-dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .tdb-small {
+      color: #aab8c7;
+      font-size: .75rem;
+      line-height: 1.6;
+    }
+
+    .tdb-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: .8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tdb-kpi,
+    .tdb-panel {
+      background: #19232e;
+      border: 1px solid #354354;
+      border-radius: 6px;
+      padding: 1rem;
+      min-width: 0;
+    }
+
+    .tdb-kpi-label {
+      font-size: .72rem;
+      color: #b6c4d2;
+      line-height: 1.5;
+    }
+
+    .tdb-kpi-value {
+      display: block;
+      font-family: var(--font-syne, sans-serif);
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 700;
+      margin: .6rem 0;
+      color: #fff;
+    }
+
+    .tdb-change {
+      font-size: .72rem;
+      line-height: 1.6;
+      color: #b6c4d2;
+    }
+
+    .tdb-positive { color: #8dd9b2; }
+    .tdb-warning { color: #f0bc80; }
+
+    .tdb-charts {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1rem;
+    }
+
+    .tdb-chart {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .tdb-bar-row {
+      margin: 1rem 0;
+    }
+
+    .tdb-bar-label {
+      display: flex;
+      justify-content: space-between;
+      gap: .5rem;
+      font-size: .78rem;
+      margin-bottom: .4rem;
+    }
+
+    .tdb-bar-track {
+      height: 12px;
+      background: #344253;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .tdb-bar-fill {
+      height: 100%;
+      background: #80a9cf;
+      border-radius: 3px;
+    }
+
+    .tdb-bar-fill.alert {
+      background: #e5aa6b;
+    }
+
+    .tdb-insight {
+      border-left: 3px solid #e5aa6b;
+      background: #19232e;
+      padding: 1rem;
+      margin-top: 1rem;
+      font-size: .82rem;
+      line-height: 1.8;
+    }
+
+    .tdb-table-wrap {
+      overflow-x: auto;
+      margin: 2rem 0;
+    }
+
+    .tdb-table {
+      width: 100%;
+      min-width: 650px;
+      border-collapse: collapse;
+      font-family: var(--font-mono, monospace);
+      font-size: .82rem;
+      line-height: 1.7;
+    }
+
+    .tdb-table th,
+    .tdb-table td {
+      text-align: left;
+      vertical-align: top;
+      padding: 1rem .75rem;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+
+    .tdb-table th {
+      color: #fff;
+      border-bottom: 2px solid rgba(255,255,255,.25);
+    }
+
+    .tdb-table caption {
+      text-align: left;
+      padding-bottom: 1rem;
+      color: var(--text-muted, #aaa);
+    }
+
+    .tdb-table td {
+      color: var(--text-muted, #bbb);
+    }
+
+    .tdb-table td:first-child {
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .tdb-formula {
+      padding: 1rem;
+      border-left: 2px solid #8eabc5;
+      background: rgba(255,255,255,.04);
+      margin: 1rem 0;
+      font-family: var(--font-mono, monospace);
+      font-size: .82rem;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+
+    .tdb-tool-link {
+      display: inline-block;
+      margin-top: 1rem;
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .tdb-faq details {
+      padding: 1.2rem 0;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+
+    .tdb-faq summary {
+      cursor: pointer;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .tdb-faq details p {
+      margin-top: 1rem;
+      line-height: 1.8;
+    }
+
+    .tdb-dashboard a:focus-visible,
+    .tdb-toc a:focus-visible,
+    .tdb-faq summary:focus-visible {
+      outline: 2px solid #80a9cf;
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 850px) {
+      .tdb-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .tdb-charts {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .tdb-kpis {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<nav class="nav">
-  <a class="nav-logo" href="https://competencesrh.fr">DATA<span>RH</span></a>
+<nav class="nav" aria-label="Navigation principale">
+  <a class="nav-logo" href="https://competencesrh.fr/">DATA<span>RH</span></a>
   <ul class="nav-links">
     <li><a href="https://competencesrh.fr/">Accueil</a></li>
     <li><a href="https://competencesrh.fr/services.html">Consultant data RH</a></li>
     <li><a href="https://competencesrh.fr/conseil-implementation-ia-rh.html">Conseil IA RH</a></li>
-    <li><a href="https://competencesrh.fr/data-rh.html" class="active" aria-current="page">Data RH</a></li>
+    <li><a href="https://competencesrh.fr/data-rh.html" class="active">Data RH</a></li>
     <li><a href="https://competencesrh.fr/automatisation.html">Automatisation</a></li>
     <li><a href="https://competencesrh.fr/ia-rh.html">IA RH</a></li>
     <li><a href="https://competencesrh.fr/realisations.html">Réalisations</a></li>
@@ -119,373 +356,1525 @@
   <a href="https://competencesrh.fr/contact.html" class="nav-cta">Réserver un appel →</a>
 </nav>
 
-<header class="page-hero fade-in">
-  <div class="section-label">// Pilotage Stratégique</div>
-  <div class="section-label"><span class="dot"></span> Business Intelligence RH · Mesurer pour manager</div>
+<main>
+
+<nav class="tdb-breadcrumb" aria-label="Fil d'Ariane">
+  <a href="https://competencesrh.fr/">Accueil</a>
+  ›
+  <a href="https://competencesrh.fr/analyse-donnees-rh.html">Analyse des données RH</a>
+  ›
+  <span aria-current="page">Tableau de bord RH</span>
+</nav>
+
+<header class="page-hero">
+  <div class="section-label">
+    <span class="dot"></span>
+    Pilotage RH · Méthode et exemple
+  </div>
+
   <h1 class="page-title">
     Tableau de bord RH :<br>
-    définition, indicateurs clés<br>
-    et méthode de construction
+    exemple concret et<br>
+    <em>méthode de construction</em>
   </h1>
+
   <p class="page-sub">
-    Le pilotage moderne des ressources humaines repose sur la capacité à transformer des données brutes en <a href="https://competencesrh.fr/analyse-donnees-rh/indicateurs-rh.html" class="link-white-underline">indicateurs</a> actionnables. Découvrez comment concevoir un outil visuel, dynamique et aligné sur les priorités stratégiques de votre organisation.
+    Vos données de paie, vos exports SIRH et vos fichiers Excel
+    contiennent déjà une grande partie des informations nécessaires
+    au pilotage de vos ressources humaines. Encore faut-il les
+    structurer, les fiabiliser et les transformer en indicateurs
+    utiles à la décision.
   </p>
+
+  <p class="page-sub">
+    Découvrez un exemple de tableau de bord RH pour une PME,
+    les indicateurs à sélectionner, leurs règles de calcul
+    et la méthode pour construire un outil adapté à vos besoins,
+    avec Excel, Power BI ou Python.
+  </p>
+
+  <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem;">
+    <a href="#exemple" class="btn-primary">Voir le tableau de bord RH →</a>
+    <a href="#construction" class="btn-ghost">Découvrir la méthode</a>
+  </div>
+
   <div class="hero-stats">
     <div class="stat">
-      <span class="stat-num">10-20</span>
-      <span class="stat-label">Le nombre idéal de KPI pour<br>conserver une lisibilité maximale</span>
+      <span class="stat-num">4</span>
+      <span class="stat-label">Indicateurs de synthèse<br>dans notre exemple</span>
     </div>
     <div class="stat-divider"></div>
     <div class="stat">
-      <span class="stat-num">1<sup>er</sup></span>
-      <span class="stat-label">Niveau de maturité de la<br>gouvernance Data RH</span>
+      <span class="stat-num">6</span>
+      <span class="stat-label">Étapes de construction<br>du tableau de bord</span>
     </div>
     <div class="stat-divider"></div>
     <div class="stat">
-      <span class="stat-num">100%</span>
-      <span class="stat-label">Factuel : éliminer l'intuition<br>au profit du pilotage par la preuve</span>
+      <span class="stat-num">3</span>
+      <span class="stat-label">Solutions techniques<br>selon vos besoins</span>
     </div>
   </div>
 </header>
 
-<div class="marquee-wrap">
-  <div class="marquee-track">
-    <span>Tableau de bord RH</span><span class="sep">·</span>
-    <span>KPI RH</span><span class="sep">·</span>
-    <span>Business Intelligence</span><span class="sep">·</span>
-    <span>Analyse descriptive RH</span><span class="sep">·</span>
-    <span>Masse Salariale</span><span class="sep">·</span>
-    <span>Suivi du Turnover</span><span class="sep">·</span>
-    <span>Taux d'absentéisme</span><span class="sep">·</span>
-    <span>Power BI RH</span><span class="sep">·</span>
-    <span>Automatisation</span><span class="sep">·</span>
-    <span>Tableau de bord RH</span><span class="sep">·</span>
-    <span>KPI RH</span><span class="sep">·</span>
-  </div>
-</div>
+<section class="section">
+  <div class="section-label">// 01 · Définition</div>
 
-<section class="section fade-in">
-  <div class="section-label">// 01</div>
-  <h2 class="section-title">Qu'est-ce qu'un tableau de bord RH ?<br><em>Définition et fondamentaux</em></h2>
+  <h2 class="section-title">
+    Qu'est-ce qu'un tableau de bord RH ?
+  </h2>
+
   <div class="services-list">
     <div class="service-item">
       <div class="service-num">01.01</div>
       <div class="service-body">
-        <h3>Un outil d'aide à la décision</h3>
-        <p>Un tableau de bord RH est un outil de pilotage qui regroupe, structure et visualise des indicateurs RH afin de suivre l’état, l’évolution et la performance des ressources humaines dans une organisation. Il s’inscrit dans une logique de <a href="https://competencesrh.fr/data-rh.html">Data RH</a> et d’analyse des <a href="https://competencesrh.fr/analyse-donnees-rh.html"> données RH</a>, en transformant des informations issues du SIRH, de la paie, du recrutement ou de la formation en éléments utiles à la décision.</p>
-        <p>Contrairement au reporting RH traditionnel, qui présente souvent une photographie statique de la situation à un instant T, le tableau de bord RH offre une lecture plus dynamique. Il permet de relier les indicateurs RH aux objectifs métiers et de soutenir une démarche pérenne d’<strong><a href="https://competencesrh.fr/analyse-donnees-rh/analyse-descriptive-rh.html">analyse descriptive RH</a></strong>.</p>
-        <ul class="service-tags">
-          <li>Analyse descriptive</li><li>SIRH</li><li>Data RH</li><li>Pilotage dynamique</li>
-        </ul>
+
+        <p>
+          Un <strong>tableau de bord RH</strong> est un outil
+          de pilotage qui rassemble des indicateurs relatifs aux
+          effectifs, aux mouvements du personnel, aux absences,
+          aux rémunérations et aux autres dimensions des ressources
+          humaines afin de suivre leur évolution et d'éclairer
+          les décisions de l'entreprise.
+        </p>
+
+        <p>
+          Il permet de répondre à trois questions : quelle est
+          la situation actuelle, comment évolue-t-elle et quelles
+          décisions faut-il envisager ?
+        </p>
+
+        <p>
+          Le tableau de bord constitue une application concrète de
+          l'<a href="https://competencesrh.fr/analyse-donnees-rh.html">analyse des données RH</a>.
+          Il s'appuie principalement sur
+          l'<a href="https://competencesrh.fr/analyse-donnees-rh/analyse-descriptive-rh.html">analyse descriptive</a>
+          pour rendre les informations compréhensibles et comparables.
+        </p>
+
+        <p>
+          Sa valeur ne dépend pas du nombre de graphiques affichés,
+          mais de la fiabilité des données et de la pertinence
+          des questions auxquelles il répond.
+        </p>
+
       </div>
       <div class="service-accent">◈</div>
     </div>
   </div>
+
+  <div class="tdb-toc">
+    <strong>Dans ce guide</strong>
+    <ol>
+      <li><a href="#exemple">Exemple concret de tableau de bord RH</a></li>
+      <li><a href="#interpretation">Comment interpréter les résultats</a></li>
+      <li><a href="#indicateurs">Les indicateurs essentiels et leurs calculs</a></li>
+      <li><a href="#construction">Construire un tableau de bord en six étapes</a></li>
+      <li><a href="#outils">Choisir entre Excel, Power BI et Python</a></li>
+      <li><a href="#reporting">Tableau de bord et reporting RH</a></li>
+      <li><a href="#gouvernance">Fiabilité et confidentialité des données</a></li>
+      <li><a href="#accompagnement">Accompagnement et mise en œuvre</a></li>
+    </ol>
+  </div>
 </section>
 
-<section class="section fade-in" style="padding-top: 0;">
-  <div class="section-label">// 02 · Rôles et usages au sein de l'organisation</div>
-  <div class="compare-grid">
-    <div class="compare-col">
-      <div class="compare-head">À quoi sert-il ?</div>
-      <div class="compare-item"><strong>Suivre les équilibres :</strong> Monitorer l’évolution des effectifs et la trajectoire de la masse salariale.</div>
-      <div class="compare-item"><strong>Mesurer la performance :</strong> Évaluer l’efficacité des processus de recrutement, de formation et de mobilité.</div>
-      <div class="compare-item"><strong>Identifier les dérives :</strong> Détecter les tendances macro liées au turnover, à l’absentéisme ou au désengagement.</div>
-      <div class="compare-item"><strong>Fluidifier le dialogue :</strong> Améliorer la communication entre la fonction RH, les managers de proximité et la direction générale.</div>
-    </div>
-    <div class="compare-col after">
-      <div class="compare-head">Qui l'utilise ?</div>
-      <div class="compare-item"><strong>Le DRH :</strong> S'en sert pour piloter les priorités stratégiques et les accords d'entreprise.</div>
-      <div class="compare-item"><strong>Le Responsable RH :</strong> L'exploite pour suivre au quotidien les actions opérationnelles et les indicateurs clés.</div>
-      <div class="compare-item"><strong>Le Dirigeant :</strong> Y trouve une vision synthétique et consolidée de la santé sociale de sa structure.</div>
-      <div class="compare-item"><strong>Le Manager & L'Analyste :</strong> Suivent leurs équipes respectives ou croisent et fiabilisent les données sources.</div>
-    </div>
-  </div>
-  <p style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted); margin-top: 2rem; max-width: 750px; line-height: 1.6;">
-    &gt; <strong>Cas concret :</strong> Un DRH peut repérer en quelques minutes une hausse du turnover dans une population précise et lancer une <strong><a href="https://competencesrh.fr/analyse-donnees-rh/analyse-diagnostique-rh.html">analyse diagnostique RH</a></strong> approfondie avant que la situation ne se dégrade.
+<section class="section" id="exemple">
+  <div class="section-label">// 02 · Exemple</div>
+
+  <h2 class="section-title">
+    Exemple de tableau de bord RH<br>
+    <em>pour une PME de 148 salariés</em>
+  </h2>
+
+  <p>
+    Prenons une entreprise qui souhaite disposer chaque mois
+    d'une vision consolidée de ses effectifs, de son turnover,
+    de son absentéisme et de sa masse salariale.
   </p>
+
+  <p>
+    L'objectif est de fournir au dirigeant et au responsable RH
+    une lecture synthétique de la situation, puis de leur permettre
+    d'approfondir les écarts significatifs.
+  </p>
+
+  <figure class="tdb-dashboard">
+
+    <div class="tdb-dashboard-header">
+      <div>
+        <h3>Synthèse des ressources humaines</h3>
+        <div class="tdb-small">Périmètre : ensemble de l'entreprise</div>
+      </div>
+      <div class="tdb-small">
+        Novembre 2026<br>
+        Données fictives
+      </div>
+    </div>
+
+    <div class="tdb-kpis">
+
+      <div class="tdb-kpi">
+        <div class="tdb-kpi-label">Effectif fin de mois</div>
+        <strong class="tdb-kpi-value">148</strong>
+        <div class="tdb-change">+3 salariés sur un mois</div>
+      </div>
+
+      <div class="tdb-kpi">
+        <div class="tdb-kpi-label">Turnover sur 12 mois</div>
+        <strong class="tdb-kpi-value">12,4 %</strong>
+        <div class="tdb-change tdb-positive">
+          −1,2 point sur un mois
+        </div>
+      </div>
+
+      <div class="tdb-kpi">
+        <div class="tdb-kpi-label">Absentéisme mensuel</div>
+        <strong class="tdb-kpi-value">5,8 %</strong>
+        <div class="tdb-change tdb-warning">
+          +0,7 point sur un mois
+        </div>
+      </div>
+
+      <div class="tdb-kpi">
+        <div class="tdb-kpi-label">Masse salariale brute</div>
+        <strong class="tdb-kpi-value">426 k€</strong>
+        <div class="tdb-change">+2,1 % sur un mois</div>
+      </div>
+
+    </div>
+
+    <div class="tdb-charts">
+
+      <div class="tdb-panel">
+        <h4>Évolution de l'absentéisme</h4>
+
+        <svg class="tdb-chart"
+             viewBox="0 0 360 225"
+             role="img"
+             aria-labelledby="chart-title chart-desc"
+             xmlns="http://www.w3.org/2000/svg">
+
+          <title id="chart-title">
+            Évolution mensuelle du taux d'absentéisme
+          </title>
+
+          <desc id="chart-desc">
+            Juin 4,1 %, juillet 4,4 %, août 4,2 %,
+            septembre 4,8 %, octobre 5,1 %,
+            novembre 5,8 %.
+          </desc>
+
+          <g stroke="#354354" stroke-width="1">
+            <line x1="42" y1="20" x2="340" y2="20"/>
+            <line x1="42" y1="60" x2="340" y2="60"/>
+            <line x1="42" y1="100" x2="340" y2="100"/>
+            <line x1="42" y1="140" x2="340" y2="140"/>
+            <line x1="42" y1="180" x2="340" y2="180"/>
+          </g>
+
+          <g fill="#b6c4d2" font-size="10">
+            <text x="5" y="24">8 %</text>
+            <text x="5" y="64">6 %</text>
+            <text x="5" y="104">4 %</text>
+            <text x="5" y="144">2 %</text>
+            <text x="5" y="184">0 %</text>
+          </g>
+
+          <path
+            d="M45 98 L103 92 L161 96 L219 84 L277 78 L335 64 L335 180 L45 180 Z"
+            fill="#80a9cf"
+            opacity=".12"/>
+
+          <polyline
+            points="45,98 103,92 161,96 219,84 277,78 335,64"
+            fill="none"
+            stroke="#80a9cf"
+            stroke-width="3"
+            stroke-linejoin="round"/>
+
+          <g fill="#80a9cf">
+            <circle cx="45" cy="98" r="4"/>
+            <circle cx="103" cy="92" r="4"/>
+            <circle cx="161" cy="96" r="4"/>
+            <circle cx="219" cy="84" r="4"/>
+            <circle cx="277" cy="78" r="4"/>
+          </g>
+
+          <circle cx="335" cy="64" r="5" fill="#e5aa6b"/>
+
+          <g fill="#eef2f6" font-size="10" text-anchor="middle">
+            <text x="45" y="87">4,1</text>
+            <text x="103" y="81">4,4</text>
+            <text x="161" y="85">4,2</text>
+            <text x="219" y="73">4,8</text>
+            <text x="277" y="67">5,1</text>
+            <text x="335" y="51">5,8</text>
+          </g>
+
+          <g fill="#b6c4d2" font-size="10" text-anchor="middle">
+            <text x="45" y="200">Juin</text>
+            <text x="103" y="200">Juil.</text>
+            <text x="161" y="200">Août</text>
+            <text x="219" y="200">Sept.</text>
+            <text x="277" y="200">Oct.</text>
+            <text x="335" y="200">Nov.</text>
+          </g>
+
+        </svg>
+      </div>
+
+      <div class="tdb-panel">
+        <h4>Absentéisme par service</h4>
+        <div class="tdb-small">Novembre · Échelle de 0 à 10 %</div>
+
+        <div class="tdb-bar-row">
+          <div class="tdb-bar-label">
+            <span>Production</span><strong>8,2 %</strong>
+          </div>
+          <div class="tdb-bar-track" aria-hidden="true">
+            <div class="tdb-bar-fill alert" style="width:82%;"></div>
+          </div>
+        </div>
+
+        <div class="tdb-bar-row">
+          <div class="tdb-bar-label">
+            <span>Logistique</span><strong>6,1 %</strong>
+          </div>
+          <div class="tdb-bar-track" aria-hidden="true">
+            <div class="tdb-bar-fill" style="width:61%;"></div>
+          </div>
+        </div>
+
+        <div class="tdb-bar-row">
+          <div class="tdb-bar-label">
+            <span>Commercial</span><strong>3,2 %</strong>
+          </div>
+          <div class="tdb-bar-track" aria-hidden="true">
+            <div class="tdb-bar-fill" style="width:32%;"></div>
+          </div>
+        </div>
+
+        <div class="tdb-bar-row">
+          <div class="tdb-bar-label">
+            <span>Administration</span><strong>2,4 %</strong>
+          </div>
+          <div class="tdb-bar-track" aria-hidden="true">
+            <div class="tdb-bar-fill" style="width:24%;"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="tdb-insight">
+      <strong>Point de vigilance :</strong>
+      le taux d'absentéisme augmente de 0,7 point par rapport
+      au mois précédent. Le service production présente le taux
+      le plus élevé. Une analyse complémentaire est nécessaire
+      avant d'en déterminer les causes.
+    </div>
+
+    <figcaption class="tdb-small" style="margin-top:1rem;">
+      Exemple pédagogique construit avec des données fictives.
+      Les valeurs illustrent la présentation d'un tableau de bord
+      et ne constituent ni des références sectorielles ni des
+      résultats obtenus chez un client.
+    </figcaption>
+
+  </figure>
+
+  <div class="tdb-note">
+    <strong>Pourquoi seulement quatre indicateurs ?</strong>
+    <p>
+      Cette première page constitue une synthèse destinée
+      à la direction. Des vues complémentaires peuvent détailler
+      le recrutement, les compétences, la formation, les
+      rémunérations ou les mouvements du personnel.
+    </p>
+    <p>
+      Le nombre d'indicateurs doit dépendre des décisions
+      à prendre, et non d'un objectif arbitraire de couverture
+      exhaustive des activités RH.
+    </p>
+  </div>
 </section>
 
-<section class="section fade-in">
-  <div class="section-label">// 03</div>
-  <h2 class="section-title">Pourquoi le mettre en place ?<br><em>Les avantages stratégiques</em></h2>
-  <div class="cards">
-    <div class="card"><div class="card-icon">V</div><h3>Meilleure visibilité</h3><p>Visualiser rapidement les données clés sans devoir multiplier les fichiers Excel ou les extractions manuelles fastidieuses. Selon votre contexte, il se construit avec <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-excel-powerquery.html" class="link-white-underline">Excel et Power Query</a>, <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-power-bi.html" class="link-white-underline">Power BI</a> ou <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-python.html" class="link-white-underline">Python</a>.</p></div>
-    <div class="card"><div class="card-icon">R</div><h3>Décisions rapides</h3><p>Grâce à une information consolidée, les arbitrages sur le recrutement, la masse salariale ou les absences se font plus vite.</p></div>
-    <div class="card"><div class="card-icon">S</div><h3>Pilotage stratégique</h3><p>Permet de relier directement les résultats RH (KPI) aux priorités économiques globales et aux objectifs de l’entreprise.</p></div>
-    <div class="card"><div class="card-icon">A</div><h3>Anticipation accrue</h3><p>Aide à détecter les signaux faibles (baisse de participation aux formations, hausse de l'absentéisme) pour agir en amont.</p></div>
+<section class="section" id="interpretation">
+  <div class="section-label">// 03 · Interprétation</div>
+
+  <h2 class="section-title">
+    Comment analyser un tableau de bord RH ?<br>
+    <em>Du constat à la décision</em>
+  </h2>
+
+  <p>
+    La visualisation d'un indicateur ne constitue pas encore
+    une analyse. Reprenons les résultats du tableau de bord
+    précédent pour illustrer la démarche.
+  </p>
+
+  <div class="services-list">
+
+    <div class="service-item">
+      <div class="service-num">03.01</div>
+      <div class="service-body">
+        <h3>Identifier une évolution significative pour le métier</h3>
+        <p>
+          L'absentéisme passe de 4,1 % en juin à 5,8 %
+          en novembre, soit une augmentation de 1,7 point.
+          La tendance mérite une attention particulière.
+        </p>
+        <p>
+          Cette évolution descriptive ne suffit cependant pas
+          à établir une significativité statistique ou une
+          dégradation durable des conditions de travail.
+        </p>
+      </div>
+      <div class="service-accent">◈</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">03.02</div>
+      <div class="service-body">
+        <h3>Localiser les populations concernées</h3>
+        <p>
+          Le taux atteint 8,2 % en production contre 5,8 %
+          pour l'ensemble de l'entreprise. Il faut examiner
+          les volumes d'heures d'absence et les heures théoriques
+          de travail de chaque service.
+        </p>
+        <p>
+          Le service ayant le taux le plus élevé n'est pas
+          nécessairement celui qui contribue le plus à
+          l'augmentation globale.
+        </p>
+      </div>
+      <div class="service-accent">◉</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">03.03</div>
+      <div class="service-body">
+        <h3>Formuler des hypothèses explicatives</h3>
+        <p>
+          Une hausse de l'absentéisme peut être associée à
+          plusieurs phénomènes : saisonnalité, évolution des
+          effectifs, absences longues, organisation du travail
+          ou modification des règles de calcul.
+        </p>
+        <p>
+          L'<a href="https://competencesrh.fr/analyse-donnees-rh/analyse-diagnostique-rh.html">analyse diagnostique RH</a>
+          permet d'explorer ces hypothèses sans confondre
+          corrélation et causalité.
+        </p>
+      </div>
+      <div class="service-accent">◫</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">03.04</div>
+      <div class="service-body">
+        <h3>Décider et mesurer les effets des actions</h3>
+        <p>
+          Après vérification des données et échange avec
+          les acteurs concernés, la direction peut définir
+          des actions adaptées, puis suivre leur mise en œuvre.
+        </p>
+        <p>
+          Une comparaison avant-après constitue un premier
+          niveau d'évaluation. Elle ne permet pas, à elle seule,
+          d'attribuer une amélioration à l'action engagée.
+        </p>
+      </div>
+      <div class="service-accent">⬡</div>
+    </div>
+
   </div>
-  <div style="max-width: var(--max-w); margin: 3rem auto 0; padding: 1.5rem; border-left: 3px solid #fff; background: rgba(255,255,255,0.02); font-family: var(--font-mono); font-size: 0.85rem;">
-    <strong>À retenir :</strong> Un tableau de bord RH efficace ne cherche pas à afficher le plus grand nombre d’indicateurs. Il met en évidence les KPI réellement utiles pour piloter les ressources humaines et faciliter la prise de décision.
+
+  <div class="tdb-note">
+    <strong>Le rôle du tableau de bord RH :</strong>
+    rendre visibles les évolutions, orienter les investigations
+    et faciliter les arbitrages. Il ne remplace ni l'analyse
+    approfondie ni le dialogue avec les équipes.
   </div>
 </section>
 
-<section class="section fade-in">
-  <div class="section-label">// 04</div>
-  <h2 class="section-title">Quels indicateurs intégrer ?<br><em>La cartographie des KPI incontournables</em></h2>
-  <div class="services-list" style="display:block; padding: 2rem 0;">
-    <table style="width:100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 0.85rem;">
+<section class="section" id="indicateurs">
+  <div class="section-label">// 04 · Indicateurs et calculs</div>
+
+  <h2 class="section-title">
+    Quels indicateurs intégrer<br>
+    <em>dans un tableau de bord RH ?</em>
+  </h2>
+
+  <p>
+    Pour construire une première version, privilégiez les
+    indicateurs associés aux enjeux réels de votre entreprise.
+    Chaque KPI doit posséder une définition, une formule,
+    une source de données et un périmètre documentés.
+  </p>
+
+  <div class="tdb-table-wrap" tabindex="0" role="region"
+       aria-label="Tableau des indicateurs RH">
+    <table class="tdb-table">
+      <caption>
+        Modèle de sélection des indicateurs pour un tableau de bord RH.
+      </caption>
       <thead>
-        <tr style="border-bottom: 2px solid rgba(255,255,255,.15);">
-          <th scope="col" style="text-align:left; padding: .75rem; color: #fff;">Catégorie</th>
-          <th scope="col" style="text-align:left; padding: .75rem; color: #fff;">Exemples d'indicateurs (KPI)</th>
-          <th scope="col" style="text-align:left; padding: .75rem; color: #fff;">Utilité opérationnelle</th>
+        <tr>
+          <th scope="col">Indicateur</th>
+          <th scope="col">Question métier</th>
+          <th scope="col">Source principale</th>
+          <th scope="col">Fréquence indicative</th>
         </tr>
       </thead>
       <tbody>
-        <tr style="border-bottom: 1px solid rgba(255,255,255,.08);">
-          <td style="padding: .75rem; font-weight: bold; color: #fff;">Effectifs</td>
-          <td style="padding: .75rem; color: var(--text-muted);">Nombre de salariés, répartition par service/site, ancienneté moyenne, pyramide des âges.</td>
-          <td style="padding: .75rem; color: var(--text-muted);">Comprendre la structure de l’organisation et planifier les besoins futurs.</td>
-        </tr>
-        <tr style="border-bottom: 1px solid rgba(255,255,255,.08);">
-          <td style="padding: .75rem; font-weight: bold; color: #fff;">Recrutement</td>
-          <td style="padding: .75rem; color: var(--text-muted);">Volume d'embauches, délai moyen de recrutement, coût par recrutement, taux de conversion.</td>
-          <td style="padding: .75rem; color: var(--text-muted);">Évaluer l’efficacité du processus d'attraction et identifier les blocages.</td>
-        </tr>
-        <tr style="border-bottom: 1px solid rgba(255,255,255,.08);">
-          <td style="padding: .75rem; font-weight: bold; color: #fff;">Turnover</td>
-          <td style="padding: .75rem; color: var(--text-muted);">Taux global de turnover, départs volontaires (démissions) vs involontaires, turnover par équipe.</td>
-          <td style="padding: .75rem; color: var(--text-muted);">Analyser la fidélisation des collaborateurs et l'état du climat social.</td>
-        </tr>
-        <tr style="border-bottom: 1px solid rgba(255,255,255,.08);">
-          <td style="padding: .75rem; font-weight: bold; color: #fff;">Absentéisme</td>
-          <td style="padding: .75rem; color: var(--text-muted);">Taux d’absentéisme, nombre total de jours d’absence, durée moyenne, causes principales.</td>
-          <td style="padding: .75rem; color: var(--text-muted);">Identifier les difficultés organisationnelles et la santé au travail.</td>
-        </tr>
-        <tr style="border-bottom: 1px solid rgba(255,255,255,.08);">
-          <td style="padding: .75rem; font-weight: bold; color: #fff;">Formation</td>
-          <td style="padding: .75rem; color: var(--text-muted);">Nombre d’heures de formation, budget consommé, taux d’accès et taux de complétion.</td>
-          <td style="padding: .75rem; color: var(--text-muted);">Évaler l’investissement de l’entreprise dans la montée en compétences.</td>
-        </tr>
-        <tr style="border-bottom: 1px solid rgba(255,255,255,.08);">
-          <td style="padding: .75rem; font-weight: bold; color: #fff;">Performance</td>
-          <td style="padding: .75rem; color: var(--text-muted);">Résultats des entretiens annuels, taux d’atteinte des objectifs individuels et collectifs.</td>
-          <td style="padding: .75rem; color: var(--text-muted);">Relier l'évaluation des talents à la productivité globale.</td>
-        </tr>
-        <tr style="border-bottom: 1px solid rgba(255,255,255,.08);">
-          <td style="padding: .75rem; font-weight: bold; color: #fff;">Engagement</td>
-          <td style="padding: .75rem; color: var(--text-muted);">Résultats des enquêtes internes, taux de participation, eNPS (satisfaction salarié).</td>
-          <td style="padding: .75rem; color: var(--text-muted);">Détecter une baisse de motivation, souvent précurseur d'un turnover futur.</td>
-        </tr>
-        <tr style="border-bottom: 1px solid rgba(255,255,255,.08);">
-          <td style="padding: .75rem; font-weight: bold; color: #fff;">Rémunération</td>
-          <td style="padding: .75rem; color: var(--text-muted);">Masse salariale totale, salaire moyen par catégorie, écarts de rémunération.</td>
-          <td style="padding: .75rem; color: var(--text-muted);">Piloter les coûts salariaux et surveiller la cohérence et l'équité interne.</td>
-        </tr>
-        <tr style="border-bottom: 1px solid rgba(255,255,255,.08);">
-          <td style="padding: .75rem; font-weight: bold; color: #fff;">Diversité / Inclusion</td>
-          <td style="padding: .75rem; color: var(--text-muted);">Répartition hommes-femmes, Index égalité professionnelle, taux d'emploi RQTH.</td>
-          <td style="padding: .75rem; color: var(--text-muted);">Suivre les équilibres sociaux et répondre aux obligations réglementaires.</td>
+        <tr>
+          <td>Effectif</td>
+          <td>Combien de salariés sont présents à une date donnée ?</td>
+          <td>SIRH, paie</td>
+          <td>Mensuelle</td>
         </tr>
         <tr>
-          <td style="padding: .75rem; font-weight: bold; color: #fff;">Productivité</td>
-          <td style="padding: .75rem; color: var(--text-muted);">Chiffre d’affaires par salarié, valeur ajoutée par collaborateur, ratio effectifs/production.</td>
-          <td style="padding: .75rem; color: var(--text-muted);">Relier la dimension RH à la performance économique de l'entreprise.</td>
+          <td>Équivalent temps plein</td>
+          <td>Quelle capacité de travail contractuelle mobilisons-nous ?</td>
+          <td>Contrats, paie</td>
+          <td>Mensuelle</td>
+        </tr>
+        <tr>
+          <td>Turnover</td>
+          <td>Comment évoluent les départs du personnel ?</td>
+          <td>Mouvements du personnel</td>
+          <td>Mensuelle et 12 mois glissants</td>
+        </tr>
+        <tr>
+          <td>Absentéisme</td>
+          <td>Quelle part du temps de travail prévu est perdue du fait des absences retenues ?</td>
+          <td>Gestion des temps, paie</td>
+          <td>Mensuelle</td>
+        </tr>
+        <tr>
+          <td>Masse salariale</td>
+          <td>Comment évoluent les rémunérations versées ?</td>
+          <td>Paie</td>
+          <td>Mensuelle</td>
+        </tr>
+        <tr>
+          <td>Délai de recrutement</td>
+          <td>Combien de temps faut-il pour pourvoir un poste ?</td>
+          <td>ATS, suivi des recrutements</td>
+          <td>Mensuelle</td>
+        </tr>
+        <tr>
+          <td>Accès à la formation</td>
+          <td>Quelle proportion des salariés bénéficie d'une formation ?</td>
+          <td>SIRH, logiciel de formation</td>
+          <td>Trimestrielle</td>
+        </tr>
+        <tr>
+          <td>Écarts de rémunération</td>
+          <td>Quelles différences salariales observe-t-on entre populations comparables ?</td>
+          <td>Paie, référentiel emplois</td>
+          <td>Selon le besoin et les obligations applicables</td>
         </tr>
       </tbody>
     </table>
   </div>
-</section>
 
-<section class="section fade-in" style="padding-bottom: 0;">
-  <div class="section-label">// 05 · Comment construire un tableau de bord RH ?</div>
-  <div class="process-steps">
-    <div class="process-step">
-      <span class="step-num">01</span>
-      <h3>Définir les objectifs</h3>
-      <p>Identifier précisément le besoin métier et les questions stratégiques auxquelles l'outil doit répondre.</p>
-    </div>
-    <div class="process-arrow">→</div>
-    <div class="process-step">
-      <span class="step-num">02</span>
-      <h3>Choisir les indicateurs</h3>
-      <p>Sélectionner des KPI pertinents, mesurables, actionnables et limités en nombre.</p>
-    </div>
-    <div class="process-arrow">→</div>
-    <div class="process-step">
-      <span class="step-num">03</span>
-      <h3>Identifier les sources</h3>
-      <p>Cartographier la provenance des données pour éviter les écarts : SIRH, Paie, ATS, fichiers Excel.</p>
-    </div>
-    <div class="process-arrow">→</div>
-    <div class="process-step">
-      <span class="step-num">04</span>
-      <h3>Nettoyer les données</h3>
-      <p>Éliminer les doublons, standardiser les formats et corriger les valeurs manquantes via un <strong><a href="https://competencesrh.fr/ia/nettoyage-donnees-rh.html">nettoyage de données RH</a></strong>.</p>
-    </div>
-    <div class="process-arrow">→</div>
-    <div class="process-step">
-      <span class="step-num">05</span>
-      <h3>Structurer le visuel</h3>
-      <p>Créer des <a href="https://competencesrh.fr/analyse-donnees-rh/dataviz.html" class="link-white-underline">visualisations</a> épurées, simples et hiérarchisées adaptées à la lecture de l'utilisateur cible.</p>
-    </div>
-    <div class="process-arrow">→</div>
-    <div class="process-step">
-      <span class="step-num">06</span>
-      <h3>Planifier la mise à jour</h3>
-      <p>Définir la fréquence idéale de rafraîchissement des données (généralement mensuelle).</p>
-    </div>
-  </div>
-</section>
+  <h3>Les quatre formules de base</h3>
 
-<section class="section fade-in" style="padding-top: 2rem;">
-  <div class="section-label">// 06 · Schéma des flux de données</div>
-  <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 2rem; border-radius: 4px; font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.6; color: #fff; max-width: 600px; margin: 1.5rem 0;">
-    Sources de données RH (SIRH - ATS - Paie - Formation)<br>
-    &nbsp;&nbsp;│<br>
-    &nbsp;&nbsp;▼<br>
-    Collecte des données<br>
-    &nbsp;&nbsp;│<br>
-    &nbsp;&nbsp;▼<br>
-    Contrôle qualité &amp; Nettoyage<br>
-    &nbsp;&nbsp;│<br>
-    &nbsp;&nbsp;▼<br>
-    Analyse descriptive RH<br>
-    &nbsp;&nbsp;│<br>
-    &nbsp;&nbsp;▼<br>
-    Tableau de bord RH<br>
-    &nbsp;&nbsp;│<br>
-    &nbsp;&nbsp;▼<br>
-    Décision RH éclairée
-  </div>
-</section>
-
-<section class="section fade-in">
-  <div class="section-label">// 07</div>
-  <h2 class="section-title">Bonnes pratiques et erreurs fréquentes<br><em>Sécuriser l'adoption de l'outil</em></h2>
   <div class="services-list">
+
     <div class="service-item">
-      <div class="service-num">07.01</div>
+      <div class="service-num">04.01</div>
       <div class="service-body">
-        <h3>Les règles d'or de conception</h3>
-        <p>Privilégiez les indicateurs réellement utiles et adaptez le livrable aux utilisateurs finaux. Pour gagner en efficacité, misez sur l'<strong><a href="https://competencesrh.fr/automatisation.html">automatisation RH</a></strong> afin de limiter les ressaisies manuelles et les risques d'erreurs. Enfin, documentez rigoureusement les définitions et formules de calcul de vos KPI pour éviter tout quiproquo d'interprétation lors des comités.</p>
-        <ul class="service-tags">
-          <li>Automatisation</li><li>Gouvernance</li><li>Documentation KPI</li>
-        </ul>
+        <h3>Calculer l'effectif présent</h3>
+
+        <div class="tdb-formula">
+          Effectif à la date D = nombre de salariés dont le
+          contrat est actif à la date D.
+        </div>
+
+        <p>
+          La règle doit préciser le traitement des entrées,
+          des sorties, des contrats multiples et des salariés
+          dont le contrat est suspendu.
+        </p>
+
+        <p>
+          Un effectif physique ne doit pas être confondu avec
+          un effectif en équivalent temps plein.
+        </p>
       </div>
       <div class="service-accent">◈</div>
     </div>
+
     <div class="service-item">
-      <div class="service-num">07.02</div>
+      <div class="service-num">04.02</div>
       <div class="service-body">
-        <h3>Les pièges majeurs à éviter</h3>
-        <p>L'erreur la plus classique est de vouloir intégrer trop d'indicateurs, ce qui nuit à la lisibilité globale. Une qualité de donnée médiocre ou non vérifiée détruit immédiatement la confiance des décideurs envers l'outil. Enfin, évitez de concevoir des visualisations trop complexes ou des métriques "décoratives" déconnectées d'un objectif métier réel.</p>
-        <ul class="service-tags">
-          <li>Surcharge visuelle</li><li>Données altérées</li><li>Complexité</li>
-        </ul>
+        <h3>Calculer le taux de turnover</h3>
+
+        <div class="tdb-formula">
+          Taux de départs (%) = nombre de départs sur la période
+          / effectif moyen de la période × 100
+        </div>
+
+        <p>
+          Exemple : 18 départs sur douze mois pour un effectif
+          moyen de 145 salariés donnent un taux de départs
+          de 12,4 %.
+        </p>
+
+        <p>
+          Il existe plusieurs conventions de calcul du turnover,
+          notamment celles qui intègrent les entrées et les
+          sorties. Le choix de la définition doit rester stable
+          dans le temps.
+        </p>
+
+        <a class="tdb-tool-link"
+           href="https://competencesrh.fr/turnover.html">
+          Approfondir l'analyse du turnover →
+        </a>
       </div>
-      <div class="service-accent">✕</div>
+      <div class="service-accent">◉</div>
     </div>
-  </div>
-</section>
 
-<section class="section fade-in">
-  <div class="section-label">// 08</div>
-  <h2 class="section-title">Quels outils utiliser ?<br><em>Choisir la bonne solution technologique</em></h2>
-  <div class="compare-grid">
-    <div class="compare-col">
-      <div class="compare-head">Outil</div>
-      <div class="compare-item"><strong>Excel :</strong> Simple, accessible et parfait pour débuter en PME.</div>
-      <div class="compare-item"><strong>Power BI :</strong> Idéal pour industrialiser, connecter plusieurs sources et créer des rapports interactifs.</div>
-      <div class="compare-item"><strong>Tableau :</strong> Ultra-performant pour l'exploration visuelle avancée et les organisations data-driven.</div>
-      <div class="compare-item"><strong>Looker Studio / SIRH :</strong> Pratique pour le reporting partagé web ou l'utilisation de modules natifs intégrés.</div>
-    </div>
-    <div class="compare-col after">
-      <div class="compare-head">Limites / Positionnement</div>
-      <div class="compare-item">Montre vite ses limites dès que les volumes de données augmentent significativement.</div>
-      <div class="compare-item">Nécessite une maîtrise de la modélisation de données (DAX, Power Query).</div>
-      <div class="compare-item">Courbe d'apprentissage et coût de licence plus élevés.</div>
-      <div class="compare-item">Dépend de la maturité des outils sources ou de l'écosystème cloud choisi.</div>
-    </div>
-  </div>
-</section>
-
-<section class="section fade-in">
-  <div class="section-label">// 09</div>
-  <h2 class="section-title">Modèles selon la structure et interprétation<br><em>Du constat à la mise en œuvre d'actions</em></h2>
-  <div class="services-list">
     <div class="service-item">
-      <div class="service-num">09.01</div>
+      <div class="service-num">04.03</div>
       <div class="service-body">
-        <h3>Adapter la granularité à la taille de l'entreprise</h3>
-        <p><strong>PME (50 à 200 salariés) :</strong> Le tableau de bord doit rester simple et synthétique, centré sur les équilibres de base (effectif total, taux de turnover, absentéisme, recrutements, masse salariale).</p>
-        <p><strong>ETI et grandes structures :</strong> Le besoin est plus analytique. Il convient de proposer un suivi par population, par entité ou par département, intégrant une lecture historique des tendances et des indicateurs de performance croisés.</p>
+        <h3>Calculer le taux d'absentéisme</h3>
+
+        <div class="tdb-formula">
+          Taux d'absentéisme (%) = heures d'absence retenues
+          / heures théoriques de travail × 100
+        </div>
+
+        <p>
+          Exemple : 1 276 heures d'absence rapportées à
+          22 000 heures théoriques donnent un taux de 5,8 %.
+        </p>
+
+        <p>
+          Le périmètre des absences, les temps partiels,
+          les calendriers individuels et la période doivent
+          être pris en compte de manière cohérente.
+        </p>
       </div>
       <div class="service-accent">◫</div>
     </div>
+
     <div class="service-item">
-      <div class="service-num">09.02</div>
+      <div class="service-num">04.04</div>
       <div class="service-body">
-        <h3>Savoir faire parler les résultats</h3>
-        <p>Posséder un tableau de bord RH n’a de valeur que si l'on sait interpréter les graphiques pour agir. L'analyse régulière consiste à identifier les tendances durables en les comparant sur plusieurs périodes afin d'isoler les anomalies ponctuelles. Une dérive constatée doit être le point de départ d'ajustements managériaux ou de plans de prévention ciblés.</p>
+        <h3>Calculer la masse salariale brute</h3>
+
+        <div class="tdb-formula">
+          Masse salariale brute = somme des rémunérations
+          brutes retenues sur la période.
+        </div>
+
+        <p>
+          Il faut distinguer la masse salariale brute du coût
+          total employeur, qui intègre notamment les cotisations
+          patronales.
+        </p>
+
+        <a class="tdb-tool-link"
+           href="https://competencesrh.fr/analyse-donnees-rh/pilotage-masse-salariale.html">
+          Approfondir le pilotage de la masse salariale →
+        </a>
+      </div>
+      <div class="service-accent">⬡</div>
+    </div>
+
+  </div>
+
+  <p style="margin-top:2rem;">
+    Pour aller au-delà de ces premiers calculs, consultez
+    notre guide consacré aux
+    <a href="https://competencesrh.fr/analyse-donnees-rh/indicateurs-rh.html">indicateurs et KPI RH</a>.
+  </p>
+</section>
+
+<section class="section" id="construction">
+  <div class="section-label">// 05 · Méthodologie</div>
+
+  <h2 class="section-title">
+    Comment construire un tableau de bord RH ?<br>
+    <em>Une méthode en six étapes</em>
+  </h2>
+
+  <div class="services-list">
+
+    <div class="service-item">
+      <div class="service-num">01</div>
+      <div class="service-body">
+        <h3>Partir des décisions à prendre</h3>
+        <p>
+          Quels arbitrages la direction doit-elle effectuer ?
+          Faut-il anticiper les recrutements, comprendre les
+          départs, maîtriser la masse salariale ou suivre
+          les besoins en compétences ?
+        </p>
+        <p>
+          Le tableau de bord doit être construit à partir
+          de ces questions, et non à partir des graphiques
+          disponibles dans un logiciel.
+        </p>
         <ul class="service-tags">
-          <li>Analyse de tendances</li><li>Signaux faibles</li><li>Plans d'action</li>
+          <li>Objectifs métier</li>
+          <li>Utilisateurs</li>
+          <li>Décisions</li>
         </ul>
       </div>
       <div class="service-accent">◈</div>
     </div>
+
+    <div class="service-item">
+      <div class="service-num">02</div>
+      <div class="service-body">
+        <h3>Cartographier les sources de données</h3>
+        <p>
+          Identifiez les fichiers de paie, les exports SIRH,
+          les données de gestion des temps, les informations
+          de recrutement et les référentiels organisationnels.
+        </p>
+        <p>
+          Déterminez quelle source fait autorité pour chaque
+          information et comment les données peuvent être
+          rapprochées.
+        </p>
+        <ul class="service-tags">
+          <li>Paie</li>
+          <li>SIRH</li>
+          <li>Excel</li>
+          <li>Référentiels</li>
+        </ul>
+      </div>
+      <div class="service-accent">◉</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">03</div>
+      <div class="service-body">
+        <h3>Fiabiliser et structurer les données</h3>
+        <p>
+          Contrôlez les doublons, les dates incohérentes,
+          les matricules manquants et les changements
+          de rattachement organisationnel.
+        </p>
+        <p>
+          La qualité de l'historique est particulièrement
+          importante pour comparer les indicateurs sur
+          plusieurs périodes.
+        </p>
+        <p>
+          Cette étape relève du
+          <a href="https://competencesrh.fr/ia/nettoyage-donnees-rh.html">nettoyage des données RH</a>
+          et de leur structuration.
+        </p>
+        <ul class="service-tags">
+          <li>Contrôles qualité</li>
+          <li>Historisation</li>
+          <li>Consolidation</li>
+        </ul>
+      </div>
+      <div class="service-accent">◫</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">04</div>
+      <div class="service-body">
+        <h3>Formaliser les règles de calcul</h3>
+        <p>
+          Construisez un dictionnaire des indicateurs.
+          Pour chaque KPI, précisez la définition, la formule,
+          les exclusions, la source, la fréquence et
+          le responsable de validation.
+        </p>
+        <p>
+          Réconciliez les résultats avec les données de paie
+          et les états de référence avant de diffuser
+          le tableau de bord.
+        </p>
+        <ul class="service-tags">
+          <li>Dictionnaire KPI</li>
+          <li>Validation métier</li>
+          <li>Traçabilité</li>
+        </ul>
+      </div>
+      <div class="service-accent">⬡</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">05</div>
+      <div class="service-body">
+        <h3>Concevoir les visualisations</h3>
+        <p>
+          Utilisez des cartes pour les chiffres clés,
+          des courbes pour les évolutions temporelles
+          et des graphiques en barres pour les comparaisons
+          entre populations.
+        </p>
+        <p>
+          Adaptez la granularité au destinataire : une synthèse
+          pour la direction, des analyses détaillées pour les RH
+          et des vues limitées au périmètre autorisé pour les managers.
+        </p>
+        <p>
+          Retrouvez les principes de
+          <a href="https://competencesrh.fr/analyse-donnees-rh/dataviz.html">visualisation des données RH</a>.
+        </p>
+        <ul class="service-tags">
+          <li>Dataviz</li>
+          <li>Lisibilité</li>
+          <li>Comparaison</li>
+        </ul>
+      </div>
+      <div class="service-accent">◈</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">06</div>
+      <div class="service-body">
+        <h3>Automatiser, tester et transmettre</h3>
+        <p>
+          Définissez un processus de mise à jour reproductible.
+          Prévoyez des contrôles avant publication, une gestion
+          des anomalies et une documentation permettant à
+          l'équipe RH de maintenir l'outil.
+        </p>
+        <p>
+          L'<a href="https://competencesrh.fr/automatisation.html">automatisation RH</a>
+          doit réduire les manipulations manuelles sans
+          supprimer les validations nécessaires.
+        </p>
+        <ul class="service-tags">
+          <li>Actualisation</li>
+          <li>Tests</li>
+          <li>Autonomie</li>
+        </ul>
+      </div>
+      <div class="service-accent">◉</div>
+    </div>
+
   </div>
+</section>
+
+<section class="section">
+  <div class="section-label">// 06 · Modèle de données</div>
+
+  <h2 class="section-title">
+    Quelles données faut-il préparer ?<br>
+    <em>Un modèle simple pour commencer</em>
+  </h2>
+
+  <p>
+    Un tableau de bord RH fiable repose sur des données
+    structurées. Il est préférable de séparer les informations
+    relativement stables des événements qui évoluent dans le temps.
+  </p>
+
+  <div class="tdb-table-wrap" tabindex="0" role="region"
+       aria-label="Modèle de données RH">
+    <table class="tdb-table">
+      <caption>Exemple de structure logique des données.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Table</th>
+          <th scope="col">Granularité</th>
+          <th scope="col">Informations utiles</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Salariés</td>
+          <td>Une ligne par salarié</td>
+          <td>Identifiant interne, informations strictement nécessaires</td>
+        </tr>
+        <tr>
+          <td>Contrats</td>
+          <td>Une ligne par contrat</td>
+          <td>Identifiant salarié, dates, type de contrat, quotité de travail</td>
+        </tr>
+        <tr>
+          <td>Effectifs mensuels</td>
+          <td>Une ligne par contrat et par mois</td>
+          <td>Période, service, statut, équivalent temps plein</td>
+        </tr>
+        <tr>
+          <td>Mouvements</td>
+          <td>Une ligne par événement</td>
+          <td>Date, identifiant, nature du mouvement</td>
+        </tr>
+        <tr>
+          <td>Absences</td>
+          <td>Une ligne par événement ou période ventilée</td>
+          <td>Identifiant, période, durée, catégorie autorisée</td>
+        </tr>
+        <tr>
+          <td>Paie</td>
+          <td>Une ligne par contrat et par période de paie, après consolidation</td>
+          <td>Période, rémunération brute, éléments nécessaires au pilotage</td>
+        </tr>
+        <tr>
+          <td>Calendrier</td>
+          <td>Une ligne par date</td>
+          <td>Date, mois, trimestre, année</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    Cette structure doit être adaptée aux systèmes disponibles,
+    aux règles de gestion de l'entreprise et aux analyses
+    envisagées. Les historiques organisationnels doivent
+    notamment permettre de rattacher les événements au bon
+    service et à la bonne période.
+  </p>
+
+  <div class="tdb-note">
+    <strong>Le piège du fichier unique :</strong>
+    joindre directement les lignes de paie, les absences
+    et les mouvements du personnel peut multiplier les
+    enregistrements et fausser les agrégations. Il faut
+    maîtriser la granularité et les relations entre les tables.
+  </div>
+
+  <p>
+    La préparation des données s'inscrit dans une démarche
+    plus large de
+    <a href="https://competencesrh.fr/data-rh.html">stratégie data RH</a>
+    et de
+    <a href="https://competencesrh.fr/data-rh/qualite-et-gouvernance-donnees-rh.html">qualité et gouvernance des données RH</a>.
+  </p>
+</section>
+
+<section class="section" id="outils">
+  <div class="section-label">// 07 · Choix technologique</div>
+
+  <h2 class="section-title">
+    Excel, Power BI ou Python :<br>
+    <em>quel outil choisir pour votre tableau de bord RH ?</em>
+  </h2>
+
+  <p>
+    Le choix de l'outil dépend des sources disponibles,
+    des compétences internes, du niveau d'automatisation
+    attendu, des contraintes de sécurité et des besoins
+    de diffusion.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-icon">01</div>
+      <h3>Excel et Power Query</h3>
+
+      <p>
+        Une solution adaptée lorsque les données proviennent
+        principalement de fichiers et que l'équipe RH souhaite
+        conserver un environnement familier.
+      </p>
+
+      <p>
+        Power Query permet de consolider les exports,
+        d'appliquer des transformations reproductibles et
+        de réduire les manipulations mensuelles.
+      </p>
+
+      <p>
+        <strong>Usages :</strong> suivi des effectifs,
+        absentéisme, masse salariale et reporting mensuel.
+      </p>
+
+      <a class="tdb-tool-link"
+         href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-excel-powerquery.html">
+        Construire un tableau de bord RH avec Excel →
+      </a>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">02</div>
+      <h3>Power BI</h3>
+
+      <p>
+        Une solution pertinente pour consolider plusieurs
+        sources, structurer un modèle de données et diffuser
+        des rapports interactifs auprès de différents utilisateurs.
+      </p>
+
+      <p>
+        Les mesures DAX et les mécanismes de gestion des accès
+        permettent de construire des analyses adaptées
+        aux différents périmètres organisationnels.
+      </p>
+
+      <p>
+        <strong>Usages :</strong> pilotage multisite,
+        rapports partagés, analyses historiques et filtres dynamiques.
+      </p>
+
+      <a class="tdb-tool-link"
+         href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-power-bi.html">
+        Construire un tableau de bord RH avec Power BI →
+      </a>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">03</div>
+      <h3>Python</h3>
+
+      <p>
+        Une solution adaptée aux traitements spécifiques,
+        aux analyses statistiques avancées et aux applications
+        nécessitant une personnalisation importante.
+      </p>
+
+      <p>
+        Pandas, Plotly et Streamlit permettent notamment
+        de construire des applications de pilotage sur mesure.
+      </p>
+
+      <p>
+        <strong>Usages :</strong> traitements complexes,
+        simulations, analyses statistiques et applications
+        analytiques personnalisées.
+      </p>
+
+      <a class="tdb-tool-link"
+         href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-python.html">
+        Construire un tableau de bord RH avec Python →
+      </a>
+    </div>
+
+  </div>
+
+  <div class="tdb-table-wrap" tabindex="0" role="region"
+       aria-label="Comparatif des outils de tableau de bord RH">
+    <table class="tdb-table">
+      <caption>Comparaison indicative des trois approches.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Critère</th>
+          <th scope="col">Excel + Power Query</th>
+          <th scope="col">Power BI</th>
+          <th scope="col">Python</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Prise en main</td>
+          <td>Accessible aux utilisateurs d'Excel</td>
+          <td>Apprentissage de la modélisation et de DAX</td>
+          <td>Compétences en programmation</td>
+        </tr>
+        <tr>
+          <td>Automatisation</td>
+          <td>Requêtes et transformations reproductibles</td>
+          <td>Flux et actualisations planifiées selon configuration</td>
+          <td>Scripts et traitements personnalisés</td>
+        </tr>
+        <tr>
+          <td>Partage</td>
+          <td>Fichiers et espaces collaboratifs</td>
+          <td>Rapports et espaces de travail</td>
+          <td>Application ou infrastructure dédiée</td>
+        </tr>
+        <tr>
+          <td>Gestion des accès</td>
+          <td>Principalement au niveau du fichier</td>
+          <td>Rôles et permissions selon configuration</td>
+          <td>À concevoir dans l'architecture</td>
+        </tr>
+        <tr>
+          <td>Analyse avancée</td>
+          <td>Possible selon les outils complémentaires</td>
+          <td>Modélisation et intégrations analytiques</td>
+          <td>Large choix de bibliothèques statistiques</td>
+        </tr>
+        <tr>
+          <td>Coût</td>
+          <td>Licences existantes et maintenance</td>
+          <td>Licences ou capacités et maintenance</td>
+          <td>Développement, hébergement et maintenance</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tdb-note">
+    <strong>Notre approche :</strong>
+    ne pas imposer un outil avant d'avoir compris le besoin.
+    Un tableau de bord Excel bien conçu peut être plus utile
+    qu'une application complexe mal adaptée aux utilisateurs.
+    Les trois solutions peuvent également être complémentaires.
+  </div>
+</section>
+
+<section class="section" id="reporting">
+  <div class="section-label">// 08 · Maturité analytique</div>
+
+  <h2 class="section-title">
+    Tableau de bord RH, reporting<br>
+    <em>et people analytics : quelles différences ?</em>
+  </h2>
+
+  <div class="tdb-table-wrap" tabindex="0" role="region"
+       aria-label="Différences entre reporting et analyse RH">
+    <table class="tdb-table">
+      <thead>
+        <tr>
+          <th scope="col">Démarche</th>
+          <th scope="col">Question principale</th>
+          <th scope="col">Exemple</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Reporting RH</td>
+          <td>Que faut-il restituer ?</td>
+          <td>Effectifs et absences du mois</td>
+        </tr>
+        <tr>
+          <td>Tableau de bord RH</td>
+          <td>Que faut-il surveiller et piloter ?</td>
+          <td>Évolution des absences par service</td>
+        </tr>
+        <tr>
+          <td>Analyse diagnostique</td>
+          <td>Quels facteurs peuvent expliquer l'évolution ?</td>
+          <td>Exploration des différences entre populations</td>
+        </tr>
+        <tr>
+          <td>Analyse inférentielle</td>
+          <td>Que permettent de conclure les données, compte tenu de l'incertitude ?</td>
+          <td>Estimation d'un écart entre groupes comparables</td>
+        </tr>
+        <tr>
+          <td>Analyse prédictive</td>
+          <td>Que pourrait-il se produire ?</td>
+          <td>Projection des besoins en effectifs</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    Ces démarches ne sont pas mutuellement exclusives.
+    Un tableau de bord peut intégrer des éléments de reporting,
+    des analyses statistiques ou des projections.
+  </p>
+
+  <p>
+    Le
+    <a href="https://competencesrh.fr/data-rh/people-analytics.html">people analytics</a>
+    désigne une démarche plus large d'exploitation des données
+    relatives au travail et aux ressources humaines pour
+    éclairer les décisions organisationnelles.
+  </p>
+
+  <p>
+    Le tableau de bord constitue souvent un point d'entrée
+    vers cette démarche, avant d'engager des travaux
+    d'<a href="https://competencesrh.fr/analyse-donnees-rh/analyse-inferentielle-rh.html">analyse inférentielle</a>
+    ou d'<a href="https://competencesrh.fr/analyse-donnees-rh/analyse-predictive-rh.html">analyse prédictive RH</a>,
+    lorsque les données et les objectifs le justifient.
+  </p>
+
+  <a class="tdb-tool-link"
+     href="https://competencesrh.fr/analyse-donnees-rh/reporting-vs-analyse-avancee.html">
+    Comprendre la différence entre reporting et analyse avancée →
+  </a>
+</section>
+
+<section class="section" id="gouvernance">
+  <div class="section-label">// 09 · Fiabilité et confidentialité</div>
+
+  <h2 class="section-title">
+    Les erreurs à éviter<br>
+    <em>dans la construction d'un tableau de bord RH</em>
+  </h2>
+
+  <div class="services-list">
+
+    <div class="service-item">
+      <div class="service-num">09.01</div>
+      <div class="service-body">
+        <h3>Multiplier les indicateurs sans objectif</h3>
+        <p>
+          Chaque indicateur doit répondre à une question
+          identifiable. Un KPI sans utilisateur, sans décision
+          associée ou sans règle d'interprétation risque
+          d'encombrer le tableau de bord.
+        </p>
+      </div>
+      <div class="service-accent">✕</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">09.02</div>
+      <div class="service-body">
+        <h3>Comparer des périodes ou des périmètres différents</h3>
+        <p>
+          Une variation peut résulter d'un changement
+          d'organisation, d'une acquisition, d'une modification
+          des règles de calcul ou d'une évolution du périmètre.
+          Ces événements doivent être documentés.
+        </p>
+      </div>
+      <div class="service-accent">✕</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">09.03</div>
+      <div class="service-body">
+        <h3>Automatiser des données non fiabilisées</h3>
+        <p>
+          L'automatisation accélère la production des résultats,
+          mais elle peut également reproduire des erreurs
+          de calcul ou de consolidation. Des contrôles
+          doivent précéder chaque publication.
+        </p>
+      </div>
+      <div class="service-accent">✕</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">09.04</div>
+      <div class="service-body">
+        <h3>Confondre un signal avec une explication</h3>
+        <p>
+          Une hausse du turnover ou de l'absentéisme ne démontre
+          pas automatiquement un problème managérial.
+          Le tableau de bord signale une évolution qui doit
+          être contextualisée.
+        </p>
+      </div>
+      <div class="service-accent">✕</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">09.05</div>
+      <div class="service-body">
+        <h3>Négliger la protection des données des salariés</h3>
+        <p>
+          Les informations accessibles doivent être limitées
+          aux finalités du tableau de bord et aux habilitations
+          de chaque utilisateur.
+        </p>
+        <p>
+          Les analyses de petits groupes peuvent permettre
+          une réidentification, même en l'absence de noms.
+          La pseudonymisation ne constitue pas nécessairement
+          une anonymisation.
+        </p>
+        <p>
+          La protection des données suppose notamment
+          une base juridique appropriée, des règles de conservation,
+          une information des personnes et des mesures de sécurité
+          adaptées.
+        </p>
+        <a class="tdb-tool-link"
+           href="https://competencesrh.fr/conformite/rgpd-donnees-salaries.html">
+          Comprendre le RGPD appliqué aux données des salariés →
+        </a>
+      </div>
+      <div class="service-accent">✕</div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-label">// 10 · Applications métier</div>
+
+  <h2 class="section-title">
+    Aller au-delà du tableau de bord généraliste
+  </h2>
+
+  <p>
+    Une fois les données structurées et les indicateurs
+    fiabilisés, le même socle peut alimenter des analyses
+    répondant à des enjeux RH et financiers spécifiques.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>Turnover et fidélisation</h3>
+      <p>
+        Étudier les mouvements du personnel, comparer les
+        populations et identifier les situations nécessitant
+        une investigation complémentaire.
+      </p>
+      <a class="tdb-tool-link"
+         href="https://competencesrh.fr/turnover.html">
+        Analyser le turnover →
+      </a>
+    </div>
+
+    <div class="card">
+      <h3>Pilotage de la masse salariale</h3>
+      <p>
+        Suivre les évolutions de rémunération et distinguer
+        les effets liés aux effectifs, aux mouvements et
+        aux modifications salariales.
+      </p>
+      <a class="tdb-tool-link"
+         href="https://competencesrh.fr/analyse-donnees-rh/pilotage-masse-salariale.html">
+        Piloter la masse salariale →
+      </a>
+    </div>
+
+    <div class="card">
+      <h3>Équité salariale</h3>
+      <p>
+        Examiner les distributions de rémunération et
+        les écarts entre populations comparables, en tenant
+        compte des limites des méthodes statistiques.
+      </p>
+      <a class="tdb-tool-link"
+         href="https://competencesrh.fr/analyse-donnees-rh/equite-salariale.html">
+        Analyser l'équité salariale →
+      </a>
+    </div>
+
+    <div class="card">
+      <h3>Planification des effectifs</h3>
+      <p>
+        Relier les effectifs actuels, les besoins futurs
+        et les compétences disponibles pour préparer
+        les arbitrages organisationnels.
+      </p>
+      <a class="tdb-tool-link"
+         href="https://competencesrh.fr/data-rh/workforce-planning.html">
+        Découvrir le workforce planning →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="accompagnement">
+  <div class="section-label">// 11 · Accompagnement</div>
+
+  <h2 class="section-title">
+    Faire construire votre tableau de bord RH<br>
+    <em>sans repartir de zéro</em>
+  </h2>
+
+  <p>
+    Vous disposez déjà d'un logiciel de paie, d'un SIRH
+    ou de fichiers Excel, mais la production de vos
+    indicateurs reste manuelle, chronophage ou difficile
+    à fiabiliser ?
+  </p>
+
+  <p>
+    CompétencesRH accompagne les PME et ETI dans la
+    structuration de leurs données, la construction
+    de tableaux de bord et l'automatisation des processus
+    de pilotage RH.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-icon">01</div>
+      <h3>Diagnostic de vos données</h3>
+      <p>
+        Identification des sources, contrôle de leur qualité,
+        analyse des besoins et définition du périmètre
+        du futur tableau de bord.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">02</div>
+      <h3>Construction du tableau de bord</h3>
+      <p>
+        Consolidation des données, formalisation des
+        indicateurs, développement des visualisations
+        et validation des résultats avec les équipes RH.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">03</div>
+      <h3>Transmission et autonomie</h3>
+      <p>
+        Documentation des règles de calcul, des sources
+        et du processus d'actualisation, puis prise en
+        main de l'outil par les utilisateurs.
+      </p>
+    </div>
+
+  </div>
+
+  <p style="margin-top:2rem;">
+    L'objectif n'est pas de remplacer systématiquement
+    vos outils existants, mais de construire un dispositif
+    de pilotage adapté à votre organisation, maintenable
+    et compréhensible par vos équipes.
+  </p>
+
+  <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem;">
+    <a href="https://competencesrh.fr/contact.html" class="btn-primary">
+      Échanger sur votre projet →
+    </a>
+    <a href="https://competencesrh.fr/services.html" class="btn-ghost">
+      Découvrir les prestations de conseil data RH
+    </a>
+    <a href="https://competencesrh.fr/realisations.html" class="btn-ghost">
+      Consulter les réalisations
+    </a>
+  </div>
+</section>
+
+<section class="section tdb-faq">
+  <div class="section-label">// 12 · Questions fréquentes</div>
+
+  <h2 class="section-title">
+    FAQ : tableau de bord RH
+  </h2>
+
+  <details>
+    <summary>Quels sont les indicateurs indispensables dans un tableau de bord RH ?</summary>
+    <p>
+      Les effectifs, le turnover, l'absentéisme et la masse
+      salariale constituent un point de départ fréquent.
+      Le recrutement, la formation, les compétences et les
+      rémunérations peuvent compléter cette sélection selon
+      les priorités de l'entreprise.
+    </p>
+  </details>
+
+  <details>
+    <summary>Comment créer un tableau de bord RH sur Excel ?</summary>
+    <p>
+      Commencez par structurer vos sources de données sous
+      forme de tables. Utilisez Power Query pour consolider
+      et nettoyer les fichiers, puis des formules, des
+      tableaux croisés dynamiques ou le modèle de données
+      pour calculer les indicateurs et produire les graphiques.
+    </p>
+    <p>
+      Consultez notre
+      <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-excel-powerquery.html">guide Excel et Power Query appliqué aux RH</a>.
+    </p>
+  </details>
+
+  <details>
+    <summary>Combien d'indicateurs faut-il suivre ?</summary>
+    <p>
+      Il n'existe pas de nombre universel. Une page de synthèse
+      peut commencer avec quatre à huit indicateurs prioritaires.
+      Des vues complémentaires permettent ensuite d'approfondir
+      les sujets qui nécessitent davantage de détails.
+    </p>
+  </details>
+
+  <details>
+    <summary>À quelle fréquence actualiser un tableau de bord RH ?</summary>
+    <p>
+      Une actualisation mensuelle est souvent adaptée aux
+      indicateurs issus de la paie. Le recrutement, la gestion
+      des temps ou certains besoins opérationnels peuvent
+      nécessiter une fréquence différente. La fraîcheur des
+      données doit correspondre aux décisions à prendre.
+    </p>
+  </details>
+
+  <details>
+    <summary>Quelle différence entre un tableau de bord RH et un reporting RH ?</summary>
+    <p>
+      Le reporting restitue des informations selon un périmètre
+      et une fréquence définis. Le tableau de bord sélectionne
+      et organise des indicateurs pour suivre les évolutions,
+      repérer les écarts et orienter les décisions.
+      Les deux démarches peuvent être complémentaires.
+    </p>
+  </details>
+
+  <details>
+    <summary>Peut-on automatiser un tableau de bord RH sans changer de SIRH ?</summary>
+    <p>
+      Oui, lorsque les données nécessaires sont accessibles
+      sous une forme exploitable. Des exports réguliers,
+      des connexions aux bases de données ou des interfaces
+      de programmation peuvent alimenter un tableau de bord
+      indépendant du SIRH existant.
+    </p>
+  </details>
+
+  <details>
+    <summary>Combien coûte la construction d'un tableau de bord RH ?</summary>
+    <p>
+      Le coût dépend du nombre de sources, de leur qualité,
+      des indicateurs attendus, du niveau d'automatisation,
+      des modalités de partage et de la maintenance.
+      Un diagnostic initial permet de définir un périmètre
+      réaliste avant d'estimer la charge de réalisation.
+    </p>
+  </details>
+
+  <details>
+    <summary>Un tableau de bord RH peut-il intégrer de l'intelligence artificielle ?</summary>
+    <p>
+      Oui, notamment pour certains traitements de données,
+      la détection d'anomalies ou les projections d'effectifs.
+      Ces fonctionnalités nécessitent toutefois des données
+      adaptées, une validation des résultats et un encadrement
+      des usages.
+    </p>
+    <p>
+      L'intelligence artificielle ne compense pas une mauvaise
+      qualité des données ni des indicateurs mal définis.
+    </p>
+  </details>
 </section>
 
 <div class="cta-band">
   <div class="cta-band-inner">
-    <div class="cta-band-text">Pilotez votre capital humain avec des données fiables et centralisées.<br><em>De l'extraction des données au déploiement de vos KPI stratégiques.</em></div>
-    <a href="https://competencesrh.fr/contact.html" class="btn-primary">Lancer votre projet de Business Intelligence →</a>
+    <div class="cta-band-text">
+      Transformez vos données RH en décisions opérationnelles.<br>
+      <em>Un tableau de bord fiable, adapté à votre organisation et transmissible à vos équipes.</em>
+    </div>
+    <a href="https://competencesrh.fr/contact.html" class="btn-primary">
+      Parlons de votre projet →
+    </a>
   </div>
 </div>
 
-<section class="section fade-in" style="text-align: center; padding-bottom: 3rem;">
-  <div class="section-label" style="justify-content: center;">// Conclusion</div>
-  <h2 class="section-title" style="max-width: 760px; margin: 0 auto 1.5rem;">
-    Le tableau de bord RH est bien plus qu’un outil de suivi :<br>il structure la réflexion et objective la décision.
-  </h2>
-  <p style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted); max-width: 650px; margin: 0 auto 2.5rem; line-height: 1.9;">
-    Il constitue la première étape essentielle d'une culture de la donnée réussie. Une fois vos indicateurs fiabilisés et suivis dans le temps, vous pourrez sereinement évoluer vers des démarches de People Analytics plus avancées, telles que l'<strong><a href="https://competencesrh.fr/analyse-donnees-rh/analyse-inferentielle-rh.html">analyse inférentielle RH</a></strong> pour valider scientifiquement vos hypothèses, ou l'<strong><a href="https://competencesrh.fr/analyse-donnees-rh/analyse-predictive-rh.html">analyse prédictive RH</a></strong> pour anticiper les risques futurs.
-  </p>
-  <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-    <a href="https://competencesrh.fr/contact.html" class="btn-primary">Construire notre tableau de bord →</a>
-    <a href="https://competencesrh.fr/services.html" class="btn-ghost">Faire appel à un consultant data RH</a>
-  </div>
-</section>
-
-<section class="section fade-in" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 4rem;">
-  <div class="section-label">// 10 · FAQ – Tableau de bord RH</div>
-  <div style="max-width: 800px; margin: 2rem auto 0; text-align: left;">
-    <h4 style="color: #fff; font-family: var(--font-syne); font-size: 1.2rem; margin-top: 1.5rem; margin-bottom: 0.5rem;">Quels sont les KPI indispensables ?</h4>
-    <p style="color: var(--text-muted); line-height: 1.6; margin-bottom: 1.5rem;">Les indicateurs de base incluent généralement les effectifs, le taux de turnover, le taux d’absentéisme, les indicateurs de recrutement, de formation et le suivi de la masse salariale.</p>
-
-    <h4 style="color: #fff; font-family: var(--font-syne); font-size: 1.2rem; margin-top: 1.5rem; margin-bottom: 0.5rem;">Quelle fréquence de mise à jour adopter ?</h4>
-    <p style="color: var(--text-muted); line-height: 1.6; margin-bottom: 1.5rem;">La majorité des tableaux de bord stratégiques sont actualisés chaque mois. Cependant, des indicateurs très opérationnels comme le suivi des recrutements peuvent nécessiter un rythme plus régulier.</p>
-
-    <h4 style="color: #fff; font-family: var(--font-syne); font-size: 1.2rem; margin-top: 1.5rem; margin-bottom: 0.5rem;">Combien d'indicateurs faut-il suivre ?</h4>
-    <p style="color: var(--text-muted); line-height: 1.6; margin-bottom: 1.5rem;">Pour préserver la lisibilité de l'outil et l'impact des messages, il est recommandé de se limiter à une sélection d'une dizaine ou d'une vingtaine de KPI majeurs.</p>
-
-    <h4 style="color: #fff; font-family: var(--font-syne); font-size: 1.2rem; margin-top: 1.5rem; margin-bottom: 0.5rem;">Quelle différence entre reporting RH et tableau de bord RH ?</h4>
-    <p style="color: var(--text-muted); line-height: 1.6; margin-bottom: 1.5rem;">Le reporting RH décrit une situation passée de manière statique et souvent réglementaire. Le tableau de bord RH est un outil interactif orienté vers le pilotage, l'analyse des écarts et l'aide immédiate à la décision.</p>
-  </div>
-</section>
+</main>
 
 <footer class="footer">
-  <div class="footer-left">
-    <div class="nav-logo">DATA<span>RH</span></div>
-    <p>L'intelligence RH par la donnée.</p>
-  </div>
-  <div class="footer-links">
-    <a href="https://competencesrh.fr/">Accueil</a>
-    <a href="https://competencesrh.fr/services.html">Services</a>
-    <a href="https://competencesrh.fr/lexique.html">Lexique IA</a>
-    <a href="https://competencesrh.fr/contact.html">Contact</a>
-  </div>
-  <div class="footer-copy">© 2026 DataRH. Tous droits réservés.</div>
-</footer>
+  <div class="footer-inner">
 
-<script>
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.08 });
-  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-</script>
+    <div>
+      <a class="nav-logo" href="https://competencesrh.fr/">
+        DATA<span>RH</span>
+      </a>
+      <p>
+        CompétencesRH — Conseil en data RH,
+        people analytics, automatisation et intelligence artificielle.
+      </p>
+    </div>
+
+    <div class="footer-links">
+      <a href="https://competencesrh.fr/services.html">Prestations</a>
+      <a href="https://competencesrh.fr/methodologie.html">Méthodologie</a>
+      <a href="https://competencesrh.fr/realisations.html">Réalisations</a>
+      <a href="https://competencesrh.fr/lexique.html">Lexique RH</a>
+      <a href="https://competencesrh.fr/contact.html">Contact</a>
+    </div>
+
+    <p>© 2026 CompétencesRH</p>
+
+  </div>
+</footer>
 
 </body>
 </html>
