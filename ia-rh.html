@@ -1,396 +1,2554 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Découvrez comment associer Data RH et IA pour piloter vos ressources humaines. Guide complet sur les outils prédictifs, le RAG et la structuration des processus en PME." />
-  <title>Data IA RH : Le Guide du Pilotage Intelligent en PME | CompétencesRH</title>
-  <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "ymacclcqrb");
-</script>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-3ZT1R1H6RV"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  gtag('config', 'G-3ZT1R1H6RV');
-</script>
-  <link rel="stylesheet" href="style.css"/>
+  <title>Data IA RH : Le Guide du Pilotage Intelligent en PME | CompétencesRH</title>
+
+  <meta name="description" content="Comment associer Data RH et IA en PME ? Découvrez 10 cas d'usage, les méthodes de pilotage RH, les technologies adaptées et testez votre maturité Data RH et IA.">
+
+  <link rel="canonical" href="https://competencesrh.fr/ia-rh.html">
+  <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="canonical" href="https://competencesrh.fr/ia-rh.html"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Article",
-      "@id": "https://competencesrh.fr/ia-rh.html#article",
-      "isPartOf": {
-        "@type": "WebPage",
-        "@id": "https://competencesrh.fr/ia-rh.html"
-      },
-      "headline": "La convergence de la Data RH et de l'IA au service des PME",
-      "description": "Analyse approfondie et guide pratique sur l'impact de l'intelligence artificielle appliquée aux ressources humaines et l'importance cruciale de la structuration des données.",
-      "image": "https://competencesrh.fr/assets/ia-rh-hero.jpg",
-      "inLanguage": "fr",
-      "mainEntityOfPage": "https://competencesrh.fr/ia-rh.html",
-      "datePublished": "2026-08-25",
-      "dateModified": "2026-08-25",
-      "author": {
-        "@type": "Organization",
-        "name": "DataRH",
-        "url": "https://competencesrh.fr"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "DataRH",
-        "url": "https://competencesrh.fr",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://competencesrh.fr/assets/logo.png"
-        }
-      }
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://competencesrh.fr/ia-rh.html#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Pourquoi de nombreux projets d'IA RH échouent-ils en entreprise ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "L'échec ne vient pas de la technologie, mais d'un socle organisationnel fragile. Déployer des solutions avancées sans avoir préalablement structuré ses flux RH, ses règles métier et ses circuits de décision conduit à exploiter des données incomplètes ou incohérentes."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "L'intelligence artificielle peut-elle corriger un fonctionnement RH désorganisé ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Non. L'IA ne crée pas la donnée et ne corrige pas les dysfonctionnements. Elle se contente d'exploiter et d'amplifier ce qui existe déjà. Si le fonctionnement de départ est flou, l'outil reproduira et accélérera ces biais ou erreurs à grande échelle."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Quelle est la progression logique pour intégrer l'IA dans sa gestion RH ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "La démarche suit trois étapes : 1. Comprendre comment fonctionnent réellement les RH (flux d'informations, critères décisionnels). 2. Structurer et formaliser ce fonctionnement pour fiabiliser la donnée. 3. Déployer l'IA pour enrichir et éclairer la lecture de cette organisation."
-          }
-        }
-      ]
+  <style>
+    .dai-intro {
+      max-width: 850px;
+      line-height: 1.9;
+      margin-bottom: 1.8rem;
     }
-  ]
-}
-</script>
+
+    .dai-table-wrap {
+      overflow-x: auto;
+      margin: 2rem 0;
+    }
+
+    .dai-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .88rem;
+      line-height: 1.7;
+    }
+
+    .dai-table th,
+    .dai-table td {
+      padding: 1rem;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid rgba(128,128,128,.3);
+    }
+
+    .dai-table th {
+      background: rgba(128,128,128,.12);
+    }
+
+    .dai-note {
+      border-left: 3px solid #2dd4bf;
+      background: rgba(45,212,191,.06);
+      padding: 1.4rem;
+      margin: 2rem 0;
+      line-height: 1.8;
+    }
+
+    .dai-toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .8rem 1.5rem;
+      margin: 1.5rem 0;
+      line-height: 1.8;
+    }
+
+    .dai-toc a,
+    .dai-table a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .dai-flow {
+      display: grid;
+      grid-template-columns: repeat(4,minmax(0,1fr));
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .dai-flow-item {
+      position: relative;
+      border: 1px solid rgba(128,128,128,.35);
+      padding: 1.4rem;
+      border-radius: 6px;
+      line-height: 1.7;
+    }
+
+    .dai-flow-item strong {
+      display: block;
+      color: #2dd4bf;
+      margin-bottom: .6rem;
+    }
+
+    .dai-flow-item:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -.85rem;
+      top: 45%;
+      color: #2dd4bf;
+    }
+
+    .dai-diagnostic {
+      border: 1px solid rgba(128,128,128,.35);
+      background: rgba(128,128,128,.04);
+      padding: clamp(1rem,4vw,2.5rem);
+      border-radius: 10px;
+      margin: 2rem 0;
+    }
+
+    .dai-question {
+      border: 0;
+      border-bottom: 1px solid rgba(128,128,128,.25);
+      padding: 1.3rem 0;
+      margin: 0;
+      min-width: 0;
+    }
+
+    .dai-question legend {
+      font-weight: 700;
+      padding-top: 1rem;
+      line-height: 1.7;
+    }
+
+    .dai-question p {
+      font-size: .85rem;
+      opacity: .8;
+      line-height: 1.7;
+      margin: .6rem 0;
+    }
+
+    .dai-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin: .8rem 0;
+    }
+
+    .dai-options label {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      border: 1px solid rgba(128,128,128,.4);
+      padding: .7rem 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: .85rem;
+    }
+
+    .dai-options label:has(input:checked) {
+      border-color: #2dd4bf;
+      background: rgba(45,212,191,.12);
+    }
+
+    .dai-options input {
+      accent-color: #2dd4bf;
+    }
+
+    .dai-result {
+      border: 1px solid rgba(128,128,128,.3);
+      padding: 1.5rem;
+      margin-top: 2rem;
+      border-radius: 6px;
+      line-height: 1.8;
+    }
+
+    .dai-score {
+      font-size: clamp(2rem,6vw,3.5rem);
+      font-weight: 800;
+      font-family: var(--font-mono,monospace);
+      color: #2dd4bf;
+      margin: .8rem 0;
+    }
+
+    .dai-track {
+      height: 12px;
+      background: rgba(128,128,128,.2);
+      border-radius: 6px;
+      overflow: hidden;
+      margin: 1rem 0;
+    }
+
+    .dai-fill {
+      height: 100%;
+      width: 0;
+      background: #2dd4bf;
+      transition: width .3s ease;
+    }
+
+    .dai-list {
+      padding-left: 1.4rem;
+      line-height: 1.9;
+      margin: 1rem 0;
+    }
+
+    .dai-list li {
+      margin-bottom: .6rem;
+    }
+
+    .dai-small {
+      font-size: .8rem;
+      opacity: .8;
+      line-height: 1.8;
+    }
+
+    .dai-breadcrumb {
+      max-width: 1200px;
+      margin: auto;
+      padding: 1rem 2rem 0;
+      font-size: .75rem;
+      font-family: monospace;
+    }
+
+    .dai-breadcrumb a {
+      color: inherit;
+    }
+
+    .dai-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .dai-actions button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .dai-diagnostic input:focus-visible,
+    .dai-diagnostic button:focus-visible {
+      outline: 2px solid #2dd4bf;
+      outline-offset: 4px;
+    }
+
+    .dai-faq details {
+      padding: 1.4rem 0;
+      border-bottom: 1px solid rgba(128,128,128,.3);
+    }
+
+    .dai-faq summary {
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1.7;
+    }
+
+    .dai-faq details p {
+      margin-top: 1rem;
+      line-height: 1.9;
+    }
+
+    section[id] {
+      scroll-margin-top: 100px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media(max-width:800px) {
+      .dai-flow {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+      }
+
+      .dai-flow-item::after {
+        display: none;
+      }
+    }
+
+    @media(max-width:500px) {
+      .dai-flow {
+        grid-template-columns: 1fr;
+      }
+
+      .dai-table th,
+      .dai-table td {
+        min-width: 120px;
+        padding: .75rem;
+      }
+
+      .dai-breadcrumb {
+        padding: 1rem;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .dai-fill {
+        transition: none;
+      }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://competencesrh.fr/#organisation",
+        "name": "CompétencesRH",
+        "url": "https://competencesrh.fr/"
+      },
+      {
+        "@type": "Article",
+        "@id": "https://competencesrh.fr/ia-rh.html#article",
+        "headline": "Data IA RH : Le guide du pilotage intelligent",
+        "description": "Guide opérationnel sur la convergence de la Data RH et de l'intelligence artificielle en PME : usages, méthodes, maturité, technologies et gouvernance.",
+        "inLanguage": "fr-FR",
+        "datePublished": "2026-08-25",
+        "dateModified": "2026-12-11",
+        "author": {
+          "@id": "https://competencesrh.fr/#organisation"
+        },
+        "publisher": {
+          "@id": "https://competencesrh.fr/#organisation"
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://competencesrh.fr/ia-rh.html"
+        },
+        "about": [
+          {"@type": "Thing", "name": "Data RH"},
+          {"@type": "Thing", "name": "Intelligence artificielle appliquée aux RH"},
+          {"@type": "Thing", "name": "People Analytics"},
+          {"@type": "Thing", "name": "Automatisation RH"},
+          {"@type": "Thing", "name": "Gouvernance des données"}
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Accueil",
+            "item": "https://competencesrh.fr/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Data RH et IA",
+            "item": "https://competencesrh.fr/ia-rh.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://competencesrh.fr/ia-rh.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Qu'est-ce que la Data IA RH ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "La Data IA RH désigne l'association de la gestion des données RH, des méthodes d'analyse et de l'intelligence artificielle pour éclairer les décisions, améliorer les processus et faciliter l'accès à l'information."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quelle est la différence entre Data RH et IA RH ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "La Data RH concerne la collecte, la structuration, la qualité et l'exploitation des données RH. L'IA RH mobilise des modèles algorithmiques pour réaliser certaines tâches d'analyse, de prédiction, de recherche ou de génération de contenu."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Une PME peut-elle utiliser l'IA RH sans changer de SIRH ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Oui. Une PME peut commencer avec ses exports de paie, ses fichiers existants et sa documentation interne, sous réserve de disposer de données adaptées, de droits d'accès appropriés et d'un environnement technique maîtrisé."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Pourquoi de nombreux projets d'IA RH rencontrent-ils des difficultés ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Les difficultés peuvent provenir de données insuffisantes, de règles métier mal définies, d'objectifs imprécis, de contraintes techniques ou réglementaires et d'un accompagnement insuffisant des utilisateurs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "L'IA peut-elle corriger un fonctionnement RH désorganisé ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "L'IA peut aider à détecter des incohérences et à structurer certaines informations, mais elle ne garantit pas la correction des dysfonctionnements organisationnels. Les règles métier et les responsabilités doivent rester explicites."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Par quel projet Data RH et IA commencer ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Il est préférable de sélectionner un besoin opérationnel précis, de vérifier les données disponibles et de commencer par une solution proportionnée. Un tableau de bord fiable, un workflow simple ou un assistant documentaire limité peuvent constituer de premiers projets."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Comment intégrer progressivement l'IA dans les RH ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "La démarche consiste à définir le besoin, cartographier les processus, fiabiliser les données, choisir la technologie adaptée, expérimenter sur un périmètre maîtrisé et évaluer les résultats avant un éventuel déploiement."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "L'utilisation de l'IA RH est-elle compatible avec le RGPD ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Elle peut l'être sous réserve de respecter les obligations applicables au traitement des données personnelles, notamment la finalité, la base juridique, la minimisation, la sécurité, l'information des personnes et leurs droits. Les exigences de l'AI Act doivent également être examinées selon le système et son usage."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
+
 <body>
 
-  <nav class="nav">
-    <a href="https://competencesrh.fr" class="nav-logo">DATA<span>RH</span></a>
-    <ul class="nav-links">
-      <li><a href="https://competencesrh.fr/">Accueil</a></li>
-      <li><a href="https://competencesrh.fr/services.html">Consultant data RH</a></li>
-      <li><a href="https://competencesrh.fr/conseil-implementation-ia-rh.html">Conseil IA RH</a></li>
-      <li><a href="https://competencesrh.fr/data-rh.html">Data RH</a></li>
-      <li><a href="https://competencesrh.fr/automatisation.html">Automatisation</a></li>
-      <li><a href="https://competencesrh.fr/ia-rh.html" class="active" aria-current="page">IA RH</a></li>
-      <li><a href="https://competencesrh.fr/realisations.html">Réalisations</a></li>
-      <li><a href="https://competencesrh.fr/blog.html">Blog</a></li>
-    </ul>
-    <a href="https://competencesrh.fr/contact.html" class="nav-cta">Réserver un appel →</a>
+<!-- NAVIGATION -->
+
+<nav class="nav" aria-label="Navigation principale">
+  <a href="https://competencesrh.fr/" class="nav-logo">
+    DATA<span>RH</span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="https://competencesrh.fr/">Accueil</a></li>
+    <li><a href="https://competencesrh.fr/services.html">Consultant data RH</a></li>
+    <li><a href="https://competencesrh.fr/conseil-implementation-ia-rh.html">Conseil IA RH</a></li>
+    <li><a href="https://competencesrh.fr/data-rh.html">Data RH</a></li>
+    <li><a href="https://competencesrh.fr/automatisation.html">Automatisation</a></li>
+    <li><a href="https://competencesrh.fr/ia-rh.html" class="active" aria-current="page">IA RH</a></li>
+    <li><a href="https://competencesrh.fr/realisations.html">Réalisations</a></li>
+    <li><a href="https://competencesrh.fr/blog.html">Blog</a></li>
+  </ul>
+
+  <a href="https://competencesrh.fr/contact.html" class="nav-cta">
+    Réserver un appel →
+  </a>
+</nav>
+
+<nav class="dai-breadcrumb" aria-label="Fil d'Ariane">
+  <a href="https://competencesrh.fr/">Accueil</a>
+  <span aria-hidden="true"> › </span>
+  <span aria-current="page">Data RH et IA</span>
+</nav>
+
+<!-- HERO -->
+
+<header class="page-hero">
+
+  <div class="section-label">
+    // Pilotage RH · Science des données · Intelligence artificielle
+  </div>
+
+  <h1 class="page-title">
+    Data IA RH :<br>
+    Le guide du <em>pilotage intelligent</em>
+  </h1>
+
+  <p class="page-sub">
+    Comment transformer vos données RH en décisions opérationnelles
+    et intégrer l'intelligence artificielle dans vos processus ?
+    L'association de la <strong>Data RH et de l'IA</strong>
+    permet aux PME de mieux comprendre leurs effectifs,
+    anticiper leurs besoins, automatiser certaines tâches
+    et faciliter l'accès à leurs connaissances internes.
+  </p>
+
+  <p class="page-sub">
+    Découvrez les usages concrets, les technologies adaptées,
+    les conditions de réussite et la démarche permettant de passer
+    d'un ensemble de données dispersées à un système de pilotage
+    RH structuré.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#diagnostic" class="btn-primary">
+      Évaluer votre maturité Data RH et IA →
+    </a>
+    <a href="#cas-usages" class="btn-ghost">
+      Découvrir les cas d'usage
+    </a>
+  </div>
+
+  <div class="hero-actions" style="margin-top:1.5rem;">
+    <a href="https://competencesrh.fr/ia.html" class="link-white-underline">
+      Tester le chatbot IA RH →
+    </a>
+    <a href="https://competencesrh.fr/semantic-search.html" class="link-white-underline">
+      Moteur sémantique →
+    </a>
+    <a href="https://competencesrh.fr/semantic-search/rag.html" class="link-white-underline">
+      Architecture RAG →
+    </a>
+  </div>
+
+  <p class="dai-small" style="margin-top:2rem;">
+    Deux parcours complémentaires :
+    <a href="https://competencesrh.fr/ia-rh/ia-rh-pour-pme.html">
+      l'IA RH pour les PME
+    </a>
+    et
+    <a href="https://competencesrh.fr/ia-rh/ia-rh-pour-responsable-rh.html">
+      l'IA RH pour les responsables RH
+    </a>.
+  </p>
+
+</header>
+
+<main>
+
+<!-- SOMMAIRE -->
+
+<section class="section" style="padding-bottom:0;">
+  <div class="section-label">// Dans ce guide</div>
+
+  <nav class="dai-toc" aria-label="Sommaire">
+    <a href="#definition">Définition</a>
+    <a href="#cas-usages">10 cas d'usage</a>
+    <a href="#organisation">Socle organisationnel</a>
+    <a href="#maturite">Maturité analytique</a>
+    <a href="#diagnostic">Autodiagnostic</a>
+    <a href="#turnover">Cas pratique</a>
+    <a href="#technologies">Technologies</a>
+    <a href="#deploiement">Déploiement</a>
+    <a href="#applications">Démonstrateurs</a>
+    <a href="#ressources">Ressources techniques</a>
+    <a href="#gouvernance">Gouvernance</a>
+    <a href="#faq">FAQ</a>
   </nav>
- 
-  <header class="page-hero">
-    <div class="section-label">// Pilotage, Science des Données & Performance</div>
-    <h1 class="page-title">Data IA RH :<br/>Le guide du <em>pilotage intelligent</em></h1>
-    <p class="page-sub">
-        La <strong>Data RH et l'intelligence artificielle</strong> permettent aux PME
-  de mieux structurer leurs données, suivre leurs indicateurs sociaux et éclairer
-  leurs décisions. Ce guide présente les principaux cas d'usage : analyse du
-  turnover, People Analytics, automatisation RH, recherche sémantique et
-  architecture RAG. Il aborde également le
-  <a href="https://competencesrh.fr/ia/machine-learning-rh.html"
-     class="link-white-underline">
-    machine learning appliqué aux ressources humaines
-  </a>,
-  la qualité des données, le RGPD et la gouvernance de l'IA. Deux parcours selon votre rôle : <a href="https://competencesrh.fr/ia-rh/ia-rh-pour-pme.html" class="link-white-underline">l'IA RH pour les PME</a> et <a href="https://competencesrh.fr/ia-rh/ia-rh-pour-responsable-rh.html" class="link-white-underline">l'IA RH pour les responsables RH</a>.
-    </p>
-    <div class="hero-actions">
-      <a href="https://competencesrh.fr/ia.html" class="btn-primary">Chatbot IA RH →</a>
-      <a href="https://competencesrh.fr/semantic-search.html" class="btn-primary">Moteur Sémantique</a>
-      <a href="https://competencesrh.fr/semantic-search/rag.html" class="btn-primary">Architecture RAG</a>
-    </div>
-  </header>
- 
-  <main>
-    <section class="section">
-      <div class="blog-article" style="max-width: 800px; margin: 0 auto;">
-        <h2 class="article-title">Pourquoi associer la Data RH et l'IA dans votre organisation ?</h2>
-        <p class="article-text">
-          L'intelligence artificielle en RH est souvent présentée comme une révolution. Dans les discours, elle promet d'optimiser le recrutement, de prédire les départs, d'automatiser les tâches administratives et d'améliorer la prise de décision. Dans la réalité, la situation est plus contrastée.
-        </p>
-
-        <blockquote>
-          Beaucoup d'entreprises parlent d'<a href="https://competencesrh.fr/ia-rh-principes.html" class="link-white-underline" style="color:inherit;">IA RH</a>.
-          <strong>Peu sont réellement en capacité de l'utiliser.</strong>   
-        </blockquote>
-
-        <p class="article-text">
-          Ce décalage ne vient pas de la technologie. Il vient du fonctionnement. Sur le terrain, le constat est récurrent. Lorsqu'on interroge <a href="https://competencesrh.fr/organisation-ia.html" class="link-white-underline"> une organisation </a> sur ses usages de l'intelligence artificielle, elle évoque des outils, des expérimentations, parfois des projets pilotes. Mais dès que l'on creuse, une question simple bloque rapidement la discussion : sur quelles données repose votre IA ?
-        </p>
-        <p class="article-text">
-          Et là, le flou apparaît. Les données existent, mais elles sont dispersées. Les informations sont stockées, mais rarement structurées. Les outils produisent des résultats, mais leur logique reste difficile à expliquer. L'IA est là… mais elle repose sur un socle fragile. Ce constat apparaît presque systématiquement lors des phases de cadrage.
-        </p>
-
-        <blockquote>
-          Car l'intelligence artificielle ne crée pas la donnée.<br>
-          <strong>Elle exploite ce qui existe déjà.</strong>
-        </blockquote>
-
-        <p class="article-text">
-          Et c'est précisément là que se situe le problème. Beaucoup d'entreprises abordent l'IA RH comme un sujet technologique, alors qu'il s'agit avant tout d'un sujet organisationnel. Elles cherchent à déployer des solutions avancées sans avoir structuré leurs flux RH, leurs règles métier ou leurs circuits de décision. Résultat : des projets prometteurs sur le papier, mais difficiles à concrétiser.
-        </p>
-
-        <blockquote>
-          L'IA ne corrige pas un fonctionnement désorganisé.<br>
-          <strong>Elle en amplifie les limites.</strong>
-        </blockquote>
-
-        <h2>L'analyse du cas concret : <a href="https://competencesrh.fr/turnover.html" class="link-white-underline" style="color:inherit;">La prédiction du turnover</a></h2>
-        <p class="article-text">
-          Prenons un exemple concret. Une entreprise souhaite mettre en place un modèle de prédiction du turnover. L'objectif est clair : identifier les collaborateurs à risque et anticiper les départs. Sur le principe, la démarche est pertinente.
-        </p>
-        <p class="article-text">
-          Mais dans les faits, les données nécessaires sont souvent incomplètes ou incohérentes. Les évaluations sont hétérogènes, les historiques de mobilité mal tracés, les informations sur les <a href="https://competencesrh.fr/blog/reguler-charge-travail-transformation-rh.html" class="link-white-underline">conditions de travail</a> ou le <a href="https://competencesrh.fr/competences/metiers.html" class="link-white-underline">référentiel des métiers</a> absentes. Le modèle produit alors des résultats… mais leur fiabilité reste discutable. Le problème n'est pas l'algorithme. C'est le socle.
-        </p>
-        <p class="article-text">
-          Ce phénomène s'explique par une confusion fréquente. Beaucoup d'organisations pensent que l'intelligence artificielle est une couche supplémentaire que l'on peut ajouter à un système existant. En réalité, elle repose sur un enchaînement logique : structuration des flux, qualité des données, capacité d'analyse. Sans cette base, l'IA reste superficielle.
-        </p>
-
-        <h2>La trajectoire de maturité : De la structure à l'algorithme</h2>
-        <p class="article-text">
-          C'est pourquoi la progression doit être claire. D'abord, comprendre comment fonctionnent réellement les RH. Comment circulent les informations ? Comment sont prises les décisions ? Quelles règles sont appliquées ? Dans de nombreuses entreprises, ces éléments ne sont pas formalisés. Ils reposent sur des pratiques implicites.
-        </p>
-        <p class="article-text">
-          Ensuite, structurer ce fonctionnement. Clarifier les circuits de décision, harmoniser les pratiques, fiabiliser les données. Ce travail est souvent sous-estimé, car il est moins visible que le déploiement d'un outil. Pourtant, il constitue la condition de réussite. Ce n'est qu'à ce moment que l'IA devient pertinente. Elle s'inscrit dans un flux existant. Elle exploite des données fiables. Elle vient enrichir la lecture de l'organisation.
-        </p>
-
-        <blockquote>
-          Chaque interaction RH produit une information. Chaque décision laisse une trace. Chaque parcours raconte une histoire.<br>
-          <strong>Pris isolément, ces éléments semblent anodins. Mais une fois agrégés, ils dessinent des tendances et des signaux faibles.</strong>
-        </blockquote>
-
-        <p class="article-text">
-          C'est précisément ce que l'intelligence artificielle permet d'exploiter. Dans le recrutement, par exemple, elle peut analyser des volumes importants de candidatures et identifier des profils pertinents. Mais là encore, la qualité du résultat dépend des critères définis en amont. Si les règles de sélection sont floues ou biaisées, l'outil reproduit ces biais à grande échelle.
-        </p>
-        <p class="article-text">
-          Dans la gestion des talents, elle peut aider à identifier des trajectoires possibles, à détecter des besoins en compétences ou à anticiper des mobilités. Mais ces analyses reposent sur des données issues des entretiens, des formations, des parcours. Si ces données sont incohérentes, les conclusions le seront aussi.
-        </p>
-
-        <blockquote>
-          Deux organisations peuvent utiliser le même outil… et obtenir des résultats très différents.<br>
-          <strong>Non parce que la technologie varie. Mais parce que leur fonctionnement diffère.</strong>
-        </blockquote>
-
-        <h2>L'impact de l'alignement sur les différents acteurs</h2>
-        <p class="article-text">
-          L'intelligence artificielle n'est pas un avantage en soi. Elle devient un avantage lorsque l'organisation est prête. Dans les entreprises les plus matures, l'IA s'intègre dans une logique de pilotage. Elle ne remplace pas la décision. Elle l'éclaire. Elle permet de mieux comprendre, d'anticiper, d'ajuster. Elle ne décide pas. Elle révèle.
-        </p>
-        <p class="article-text">
-          Pour la fonction RH, cela change profondément la posture. Le rôle ne consiste plus seulement à gérer des processus ou à administrer des outils. Il s'agit de comprendre les dynamiques, d'interpréter les données via des <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-rh.html" class="link-white-underline">tableaux de bord RH</a>, et d'accompagner les décisions. Cette évolution s'inscrit dans une démarche globale de <a href="https://competencesrh.fr/automatisation.html" class="link-white-underline">automatisation RH</a> et de structuration des flux, où la donnée devient un actif stratégique.
-        </p>
-        <p class="article-text">
-          Pour les managers, l'apport est plus subtil. L'IA ne remplace pas leur jugement. Elle apporte des éléments d'analyse supplémentaires. Elle peut, par exemple, signaler des situations atypiques, suggérer des tendances ou mettre en évidence des incohérences. Mais elle ne supprime pas la complexité. Elle la rend visible.
-        </p>
-        <p class="article-text">
-          Pour les collaborateurs, les effets sont indirects mais réels. Une organisation qui exploite mieux ses données prend des décisions plus cohérentes. Les parcours sont mieux construits, les opportunités plus lisibles, les arbitrages plus compréhensibles. Cela contribue à améliorer l'<a href="https://competencesrh.fr/automatisation/experience-collaborateur.html" class="link-white-underline">expérience collaborateur</a>.
-        </p>
-
-        <h2>Limites technologiques et exigences éthiques</h2>
-        <p class="article-text">
-          Cependant, les limites restent importantes. L'intelligence artificielle repose sur des données passées. Elle apprend à partir de ce qui a été fait. Elle peut difficilement anticiper des ruptures profondes ou des transformations majeures. Elle nécessite également une vigilance particulière sur les <a href="https://competencesrh.fr/conformite/audit-algorithmique-biais.html" class="link-white-underline">biais algorithmiques</a>, la transparence et la <a href="https://competencesrh.fr/conformite/conformite-ethique-rh.html" class="link-white-underline">conformité (AI Act & RGPD)</a>. Ces enjeux ne sont pas techniques. Ils sont organisationnels et éthiques.
-        </p>
-        <p class="article-text">
-          C'est pourquoi les projets d'IA RH qui réussissent partagent souvent un point commun : ils ne commencent pas par la technologie. Ils commencent par une réflexion sur le fonctionnement. Comment les décisions sont-elles prises ? Sur quelles informations reposent-elles ? Comment ces informations sont-elles produites ? Ces questions obligent l'organisation à se regarder fonctionner. Et c'est précisément ce que l'IA met en lumière. Elle ne transforme pas seulement les outils. Elle transforme la manière de penser.
-        </p>
-        <p class="article-text">
-          Les entreprises les plus avancées ne cherchent pas à « faire de l'IA ». Elles cherchent à mieux comprendre leur organisation. Elles rencontrent naturellement une logique de <a href="https://competencesrh.fr/data-rh.html" class="link-white-underline">Data RH</a>
-  et de <a href="https://competencesrh.fr/modelisation-donnees-rh.html" class="link-white-underline">modélisation des données RH </a>, où la qualité des données conditionne la qualité des décisions.
-  </p>
-
-        <blockquote>
-          Le jour où une organisation est capable de comprendre pourquoi une décision RH est prise — et pas seulement comment elle est exécutée — elle change de niveau.<br>
-          <strong>Elle ne se contente plus d'utiliser l'intelligence artificielle. Elle l'intègre dans son pilotage.</strong>
-        </blockquote>
-      </div>
-    </section>
-
-    <section class="section expertise">
-      <div class="section-label">// Écosystème applicatif</div>
-      <h2 class="section-title">Déploiement opérationnel<br/>Data RH & IA pour votre PME.</h2>
-      <div class="cards">
- 
-        <div class="card fade-in">
-          <div class="card-icon">◈</div>
-          <h3>Assistant conversationnel</h3>
-          <p>Notre agent intelligent développé sur-mesure répond instantanément aux questions réglementaires courantes des équipes (congés, mutuelle, accords), en s'interrogeant directement sur vos documentations.</p>
-          <a href="https://competencesrh.fr/ia.html" class="link-white-underline">Tester l'interface →</a>
-          <a href="https://competencesrh.fr/ia.html" class="link-white-underline">En savoir plus →</a>
-        </div>
- 
-        <div class="card fade-in">
-          <div class="card-icon">◉</div>
-          <h3>Moteur de tri sémantique</h3>
-          <p>Comparez vos profils de candidats reçus avec la complexité de vos référentiels métiers grâce aux technologies de vectorisation de texte, sans subir les blocages des filtres de mots-clés classiques.</p>
-          <a href="https://competencesrh.fr/semantic-search.html" class="link-white-underline">Analyser un CV →</a>
-          <a href="https://competencesrh.fr/semantic-search/embeddings-rh.html" class="link-white-underline">Découvrir les Embeddings →</a>
-        </div>
-
-        <div class="card fade-in">
-          <div class="card-icon">◎</div>
-          <h3>Base de connaissances (RAG)</h3>
-          <p>Interrogez l'ensemble de votre patrimoine textuel (conventions collectives, livrets d'accueil) de manière fluide, centralisée et totalement sécurisée en local, dans le respect des règles RGPD.</p>
-          <a href="https://competencesrh.fr/semantic-search/rag.html" class="link-white-underline">Explorer le RAG →</a>
-          <a href="https://competencesrh.fr/semantic-search/vector-database-rh.html" class="link-white-underline">Bases de vecteurs RH →</a>
-        </div>
- 
-      </div>
-    </section>
-
-    <section class="section" style="max-width: 800px; margin: 0 auto; padding-top: 2rem; padding-bottom: 2rem;">
-      <div class="section-label">// Méthodologie et Apprentissage</div>
-      <h2 class="section-title">Construire un cadre d'analyse robuste</h2>
-      
-      <p class="article-text" style="margin-bottom: 1.5rem;">
-        Le déploiement réussi de l'intelligence artificielle au sein des ressources humaines repose d'abord sur la maîtrise de ses briques théoriques et pratiques. Pour franchir le pas sans écueil, il est indispensable de s'approprier les <a href="https://competencesrh.fr/ia/fondamentaux.html" class="link-white-underline">fondamentaux de l'IA RH</a> afin de comprendre comment les algorithmes modélisent les comportements organisationnels. Cette transition vers le pilotage prédictif se concrétise à travers l'usage du <a href="https://competencesrh.fr/ia/machine-learning-rh.html" class="link-white-underline">machine learning appliqué aux RH</a>, une discipline capable de cartographier les trajectoires professionnelles et d'anticiper les besoins en compétences. Pour les équipes désireuses d'explorer la dimension technique de ces modèles, l'utilisation de scripts personnalisés et de l'écosystème <a href="https://competencesrh.fr/ia/python-rh.html" class="link-white-underline">Python pour les RH</a> offre l'autonomie nécessaire pour industrialiser vos analyses de données de manière sécurisée.
-      </p>
-
-      <p class="article-text">
-        Sur le plan opérationnel, la fiabilité de ces outils prédictifs dépend directement de la qualité de la matière première informationnelle. Avant d'étudier nos différents <a href="https://competencesrh.fr/ia/ia-rh-cas-pratiques.html" class="link-white-underline">cas pratiques d'IA RH</a>, une phase rigoureuse de traitement des bases SIRH est obligatoire ; notre guide sur le <a href="https://competencesrh.fr/ia/nettoyage-donnees-rh.html" class="link-white-underline">nettoyage des données RH</a> détaille comment éliminer les anomalies de saisie qui faussent les calculs. Une fois ces variables stabilisées, les entreprises peuvent déployer des modèles statistiques standard, à l'image de la <a href="https://competencesrh.fr/ia/regression-lineaire.html" class="link-white-underline">régression linéaire en RH</a>, pour projeter les courbes de départs ou simuler l'évolution de la masse salariale avec une précision mathématique.
-      </p>
-    </section>
-
-    <section class="section services-list">
-      <div class="section-label">// Projets Techniques & Open Source</div>
-      <h2 class="section-title">Maîtriser la science de la donnée<br/>sans compétences de code.</h2>
-      <p style="max-width:600px; opacity:0.7; margin-bottom: 3rem;">
-        Trois frameworks d'apprentissage et cas pratiques documentés pour vous approprier notre méthodologie de <a href="https://competencesrh.fr/modelisation-donnees-rh.html" style="color: inherit; text-decoration: underline;">modélisation des données RH</a> et du machine learning en entreprise.
-      </p>
- 
-      <div class="service-item fade-in">
-        <div class="service-num">01</div>
-        <div class="service-body">
-          <h2>Analyse de corrélations croisées</h2>
-          <p>Identifiez et quantifiez précisément le lien mathématique caché entre deux variables de vos bases sociales (comme l'impact de la charge de travail sur les taux d'absentéisme). Un guide visuel idéal pour vos présentations de fin d'année.</p>
-          <ul class="service-tags">
-            <li>Indice de Pearson</li>
-            <li>Python Data Science</li>
-            <li>KPI Décisionnels</li>
-          </ul>
-          <p style="margin-top:1rem;">
-            <a href="https://github.com/CompetencesRH/Correlation" class="link-white-underline">Accéder au dépôt GitHub →</a>
-          </p>
-        </div>
-        <div class="service-accent">◈</div>
-      </div>
- 
-      <div class="service-item fade-in">
-        <div class="service-num">02</div>
-        <div class="service-body">
-          <h2>Méthodologie d'exploration</h2>
-          <p>Bâtissez un plan d'analyse rigoureux : de la collecte saine de vos indicateurs à la détection d'anomalies de saisie manuelle (doublons, formats altérés), apprenez à stabiliser vos rapports SIRH avant leur modélisation.</p>
-          <ul class="service-tags">
-            <li><a href="https://competencesrh.fr/ia/nettoyage-donnees-rh.html" style="color:inherit; text-decoration:underline;">Nettoyage de données</a></li>
-            <li><a href="https://competencesrh.fr/modelisation-donnees-rh/feature-engineering-rh.html" style="color:inherit; text-decoration:underline;">Ingénierie des caractéristiques</a></li>
-            <li>Reporting Stratégique</li>
-          </ul>
-          <p style="margin-top:1rem;">
-            <a href="https://github.com/CompetencesRH/AnalyseSituation" class="link-white-underline">Accéder au dépôt GitHub →</a>
-          </p>
-          <p style="margin-top:0.5rem;">
-            <a href="https://competencesrh.fr/modelisation-donnees-rh/variables-rh-machine-learning.html" class="link-white-underline">Découvrir notre guide complet sur les Variables RH & Machine Learning →</a>
-          </p>
-        </div>
-        <div class="service-accent">◉</div>
-      </div>
- 
-      <div class="service-item fade-in">
-        <div class="service-num">03</div>
-        <div class="service-body">
-          <h2>Modèles de prédictions linéaires</h2>
-          <p>Anticipez les tendances futures au lieu de simplement constater le passé. Comprenez pas à pas le déploiement d'une régression linéaire pour projeter vos courbes de départs et adapter vos plans de recrutement.</p>
-          <ul class="service-tags">
-            <li>Machine Learning Pratique</li>
-            <li>Algorithmes Prédictifs</li>
-            <li>Modélisation de Courbes</li>
-          </ul>
-          <p style="margin-top:1rem;">
-            <a href="https://github.com/CompetencesRH/LinearReg" class="link-white-underline">Accéder au dépôt GitHub →</a>
-          </p>
-          <p style="margin-top:0.5rem;">
-            <a href="https://competencesrh.fr/modelisation-donnees-rh/variables-rh-machine-learning.html" class="link-white-underline">Comprendre les variables clés pour le Machine Learning →</a>
-          </p>
-        </div>
-        <div class="service-accent">◫</div>
-      </div>
- 
-    </section>
-
-    <section class="section faq">
-  <div class="section-label">// Questions fréquentes</div>
-  <h2 class="section-title">Questions sur la Data RH et l'IA</h2>
-
-  <h3>Pourquoi de nombreux projets d'IA RH échouent-ils en entreprise ?</h3>
-  <p>
-    L'échec vient souvent d'un socle organisationnel fragile : données incomplètes,
-    règles métier non formalisées et circuits de décision peu documentés.
-  </p>
-
-  <h3>L'IA peut-elle corriger un fonctionnement RH désorganisé ?</h3>
-  <p>
-    Non. Elle exploite les données et les règles disponibles. Si le fonctionnement
-    initial est incohérent, elle risque d'en reproduire ou d'en amplifier les limites.
-  </p>
-
-  <h3>Quelle est la progression logique pour intégrer l'IA dans les RH ?</h3>
-  <p>
-    Il faut d'abord comprendre les flux RH, puis structurer les données et les règles
-    métier, avant de déployer un outil d'intelligence artificielle.
-  </p>
 </section>
-  </main>
- 
-  <section class="cta-band">
-    <div class="cta-band-inner">
-      <p class="cta-band-text">Prêt à exploiter tout le potentiel de la Data IA RH dans votre structure ?</p>
-      <a href="https://competencesrh.fr/conseil-implementation-ia-rh.html" class="btn-primary">Conseil en implémentation IA RH →</a>
+
+<!-- 01 DEFINITION -->
+
+<section class="section" id="definition">
+
+  <div class="section-label">// 01 · Définition</div>
+
+  <h2 class="section-title">
+    Qu'est-ce que la<br>
+    <em>Data RH associée à l'IA ?</em>
+  </h2>
+
+  <p class="dai-intro">
+    La Data IA RH désigne l'association de la gestion des
+    données RH, des méthodes d'analyse et de l'intelligence
+    artificielle pour éclairer les décisions, améliorer les
+    processus et faciliter l'accès à l'information.
+  </p>
+
+  <p class="dai-intro">
+    Elle ne correspond pas à un logiciel unique.
+    Elle repose sur un ensemble de pratiques complémentaires :
+    structuration des données, statistiques, automatisation,
+    machine learning, traitement du langage naturel et
+    intelligence artificielle générative.
+  </p>
+
+  <div class="dai-flow">
+
+    <div class="dai-flow-item">
+      <strong>01 · Données</strong>
+      Paie, SIRH, fichiers Excel, référentiels métiers,
+      historiques et documentation interne.
     </div>
-  </section>
- 
-  <footer class="footer">
-    <div class="footer-left">
-      <span class="nav-logo">DATA<span>RH</span></span>
-      <p>L'intelligence RH par la donnée.</p>
+
+    <div class="dai-flow-item">
+      <strong>02 · Structuration</strong>
+      Nettoyage, règles métier, rapprochement des sources,
+      qualité et gouvernance.
     </div>
-    <div class="footer-links">
-      <a href="https://competencesrh.fr/">Accueil</a>
-      <a href="https://competencesrh.fr/services.html">Services</a>
-      <a href="https://competencesrh.fr/lexique.html">Lexique IA</a> 
-      <a href="https://competencesrh.fr/contact.html">Contact</a>
+
+    <div class="dai-flow-item">
+      <strong>03 · Analyse et IA</strong>
+      Statistiques, modèles prédictifs, recherche sémantique,
+      assistants et automatisation.
     </div>
-    <div class="footer-copy">© 2026 DataRH. Tous droits réservés.</div>
-  </footer>
- 
-  <script src="main.js"></script>
+
+    <div class="dai-flow-item">
+      <strong>04 · Décision</strong>
+      Interprétation, validation humaine, actions RH
+      et évaluation des résultats.
+    </div>
+
+  </div>
+
+  <h3>Quatre disciplines complémentaires</h3>
+
+  <div class="dai-table-wrap">
+    <table class="dai-table">
+      <thead>
+        <tr>
+          <th scope="col">Discipline</th>
+          <th scope="col">Finalité</th>
+          <th scope="col">Exemple</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <a href="https://competencesrh.fr/data-rh.html">Data RH</a>
+          </td>
+          <td>Organiser et fiabiliser le patrimoine de données RH.</td>
+          <td>Consolider les données de paie et du SIRH.</td>
+        </tr>
+        <tr>
+          <td>
+            <a href="https://competencesrh.fr/data-rh/people-analytics.html">People Analytics</a>
+          </td>
+          <td>Comprendre les phénomènes humains et organisationnels.</td>
+          <td>Étudier les facteurs associés aux départs.</td>
+        </tr>
+        <tr>
+          <td>
+            <a href="https://competencesrh.fr/automatisation.html">Automatisation RH</a>
+          </td>
+          <td>Exécuter des tâches et workflows selon des règles définies.</td>
+          <td>Déclencher les étapes d'un onboarding.</td>
+        </tr>
+        <tr>
+          <td>
+            <a href="https://competencesrh.fr/ia-rh-principes.html">Intelligence artificielle RH</a>
+          </td>
+          <td>Mobiliser des modèles pour analyser, rechercher, estimer ou générer.</td>
+          <td>Interroger une base documentaire RH en langage naturel.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="dai-note">
+    <strong>Tout projet Data RH ne nécessite pas de l'IA.</strong>
+    Un indicateur correctement calculé, une base de données
+    fiable ou un workflow déterministe peuvent résoudre
+    un problème plus simplement qu'un modèle complexe.
+  </div>
+
+</section>
+
+<!-- 02 CAS D'USAGE -->
+
+<section class="section" id="cas-usages">
+
+  <div class="section-label">// 02 · Applications opérationnelles</div>
+
+  <h2 class="section-title">
+    10 cas d'usage de la Data RH<br>
+    <em>et de l'IA en PME</em>
+  </h2>
+
+  <p class="dai-intro">
+    Le choix d'une technologie doit partir d'une question
+    opérationnelle. Les données nécessaires et la méthode
+    appropriée diffèrent selon que l'on souhaite comprendre
+    un phénomène, automatiser une tâche ou accéder à une
+    connaissance.
+  </p>
+
+  <div class="dai-table-wrap">
+    <table class="dai-table">
+      <thead>
+        <tr>
+          <th scope="col">Besoin RH</th>
+          <th scope="col">Données nécessaires</th>
+          <th scope="col">Approche</th>
+          <th scope="col">Application</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Comprendre les départs</td>
+          <td>Historique, ancienneté, métiers, mouvements</td>
+          <td>Segmentation et analyse diagnostique</td>
+          <td>
+            <a href="https://competencesrh.fr/turnover.html">
+              Analyse du turnover
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td>Anticiper les effectifs</td>
+          <td>Effectifs, recrutements, départs, activité</td>
+          <td>Projection et scénarios</td>
+          <td>
+            <a href="https://competencesrh.fr/data-rh/workforce-planning.html">
+              Workforce planning
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td>Piloter la masse salariale</td>
+          <td>Paie, rémunérations, effectifs</td>
+          <td>Statistiques et simulation budgétaire</td>
+          <td>
+            <a href="https://competencesrh.fr/analyse-donnees-rh/pilotage-masse-salariale.html">
+              Pilotage de la masse salariale
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td>Répondre aux questions des salariés</td>
+          <td>Procédures et documentation RH</td>
+          <td>LLM et RAG</td>
+          <td>
+            <a href="https://competencesrh.fr/ia.html">
+              Chatbot RH
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td>Rapprocher profils et compétences</td>
+          <td>CV, référentiels, descriptions de postes</td>
+          <td>Embeddings et recherche sémantique</td>
+          <td>
+            <a href="https://competencesrh.fr/semantic-search.html">
+              Recherche sémantique RH
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td>Organiser l'intégration des salariés</td>
+          <td>Dates d'arrivée, postes, règles métier</td>
+          <td>Workflows et automatisation</td>
+          <td>
+            <a href="https://competencesrh.fr/automatisation/processus-rh-onboarding.html">
+              Onboarding automatisé
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td>Comprendre les écarts de rémunération</td>
+          <td>Salaires, classifications, caractéristiques professionnelles</td>
+          <td>Analyse statistique comparative</td>
+          <td>
+            <a href="https://competencesrh.fr/analyse-donnees-rh/equite-salariale.html">
+              Équité salariale
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td>Exploiter les informations textuelles</td>
+          <td>Documents, comptes rendus autorisés</td>
+          <td>NLP et extraction structurée</td>
+          <td>
+            <a href="https://competencesrh.fr/ia/nlp-donnees-non-structurees.html">
+              Traitement du langage naturel
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td>Détecter des anomalies de données</td>
+          <td>Historique et règles de gestion</td>
+          <td>Contrôles déterministes et modèles statistiques</td>
+          <td>
+            <a href="https://competencesrh.fr/ia/nettoyage-donnees-rh.html">
+              Qualité des données RH
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td>Anticiper les besoins en compétences</td>
+          <td>Référentiels, parcours, besoins futurs</td>
+          <td>Cartographie et planification</td>
+          <td>
+            <a href="https://competencesrh.fr/competences.html">
+              Gestion des compétences
+            </a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="dai-intro">
+    Ces applications n'ont ni les mêmes exigences techniques,
+    ni les mêmes risques. Un assistant documentaire et un
+    système intervenant dans la sélection des candidats
+    nécessitent notamment des évaluations réglementaires
+    différentes.
+  </p>
+
+  <p>
+    Retrouvez d'autres
+    <a href="https://competencesrh.fr/ia/ia-rh-cas-pratiques.html">
+      cas pratiques d'intelligence artificielle appliquée aux RH
+    </a>.
+  </p>
+
+</section>
+
+<!-- 03 ORGANISATION -->
+
+<section class="section" id="organisation">
+
+  <div class="section-label">// 03 · Socle organisationnel</div>
+
+  <h2 class="section-title">
+    Pourquoi la structuration<br>
+    <em>précède l'algorithme</em>
+  </h2>
+
+  <div class="blog-article" style="max-width:850px;margin:0 auto;">
+
+    <p class="article-text">
+      L'intelligence artificielle en RH est souvent abordée
+      comme un sujet technologique. Pourtant, la pertinence
+      d'un système dépend aussi du fonctionnement dans lequel
+      il s'inscrit.
+    </p>
+
+    <p class="article-text">
+      Lorsqu'une organisation souhaite déployer un outil
+      prédictif ou un assistant intelligent, une question
+      préalable s'impose : sur quelles données, quelles
+      règles et quelles responsabilités repose ce système ?
+    </p>
+
+    <blockquote>
+      La performance d'un projet d'IA RH ne dépend pas
+      uniquement de l'algorithme.<br>
+      <strong>
+        Elle dépend également de la qualité du système
+        organisationnel qui produit et utilise les données.
+      </strong>
+    </blockquote>
+
+    <p class="article-text">
+      Des évaluations hétérogènes, des référentiels métiers
+      incomplets ou des règles de calcul différentes entre
+      établissements peuvent rendre les résultats difficiles
+      à interpréter.
+    </p>
+
+    <p class="article-text">
+      L'IA peut contribuer à détecter ces incohérences,
+      extraire des informations ou assister leur structuration.
+      Elle ne garantit toutefois pas la validité des données
+      sources ni la correction des dysfonctionnements.
+    </p>
+
+    <p class="article-text">
+      C'est pourquoi la démarche doit commencer par une
+      compréhension de
+      <a href="https://competencesrh.fr/organisation-ia.html"
+         class="link-white-underline">
+        l'organisation et de ses processus
+      </a>,
+      avant de sélectionner les outils adaptés.
+    </p>
+
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-icon">01</div>
+      <h3>Comprendre les flux RH</h3>
+      <p>
+        Identifier les événements, les sources d'information,
+        les circuits de validation et les personnes responsables.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">02</div>
+      <h3>Formaliser les règles métier</h3>
+      <p>
+        Documenter les définitions, les conditions d'application
+        et les exceptions afin de limiter les interprétations
+        divergentes.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">03</div>
+      <h3>Fiabiliser les données</h3>
+      <p>
+        Contrôler les sources, les identifiants, les historiques,
+        les valeurs manquantes et la cohérence des informations.
+      </p>
+      <a href="https://competencesrh.fr/data-rh/qualite-et-gouvernance-donnees-rh.html"
+         class="link-white-underline">
+        Qualité et gouvernance des données RH →
+      </a>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- 04 MATURITE -->
+
+<section class="section" id="maturite">
+
+  <div class="section-label">// 04 · Trajectoire de maturité</div>
+
+  <h2 class="section-title">
+    Du reporting RH<br>
+    <em>au pilotage intelligent</em>
+  </h2>
+
+  <p class="dai-intro">
+    La maturité Data RH et IA ne se mesure pas au nombre
+    d'outils déployés. Elle dépend de la capacité à produire
+    des informations fiables, à les interpréter et à les
+    intégrer dans les décisions.
+  </p>
+
+  <div class="services-list">
+
+    <div class="service-item">
+      <div class="service-num">01</div>
+      <div class="service-body">
+        <h3>Structuration des données</h3>
+        <p>
+          Cartographier les sources, harmoniser les définitions
+          et construire une base RH adaptée aux besoins.
+        </p>
+        <a href="https://competencesrh.fr/data-rh.html"
+           class="link-white-underline">
+          Construire une stratégie Data RH →
+        </a>
+      </div>
+      <div class="service-accent">01</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">02</div>
+      <div class="service-body">
+        <h3>Reporting et pilotage</h3>
+        <p>
+          Produire des indicateurs documentés et des tableaux
+          de bord permettant de suivre les évolutions.
+        </p>
+        <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-rh.html"
+           class="link-white-underline">
+          Construire un tableau de bord RH →
+        </a>
+      </div>
+      <div class="service-accent">02</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">03</div>
+      <div class="service-body">
+        <h3>Analyse descriptive et diagnostique</h3>
+        <p>
+          Décrire les phénomènes, segmenter les populations
+          et rechercher les facteurs associés aux résultats.
+        </p>
+        <a href="https://competencesrh.fr/analyse-donnees-rh.html"
+           class="link-white-underline">
+          Analyser les données RH →
+        </a>
+      </div>
+      <div class="service-accent">03</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">04</div>
+      <div class="service-body">
+        <h3>Modélisation et anticipation</h3>
+        <p>
+          Construire des scénarios ou des modèles prédictifs
+          lorsque la question et les données le justifient.
+          Évaluer leur fiabilité et leurs limites.
+        </p>
+        <a href="https://competencesrh.fr/modelisation-donnees-rh.html"
+           class="link-white-underline">
+          Modélisation des données RH →
+        </a>
+      </div>
+      <div class="service-accent">04</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">05</div>
+      <div class="service-body">
+        <h3>Intégration opérationnelle de l'IA</h3>
+        <p>
+          Inscrire les modèles, assistants et automatisations
+          dans des processus maîtrisés, avec supervision,
+          validation et suivi des résultats.
+        </p>
+        <a href="https://competencesrh.fr/conseil-implementation-ia-rh.html"
+           class="link-white-underline">
+          Accompagnement en implémentation IA RH →
+        </a>
+      </div>
+      <div class="service-accent">05</div>
+    </div>
+
+  </div>
+
+  <div class="dai-note">
+    Cette trajectoire est une grille de lecture pédagogique.
+    Une PME peut expérimenter un assistant documentaire
+    sur un périmètre limité sans disposer préalablement
+    d'une plateforme analytique avancée. Les prérequis
+    doivent être évalués pour chaque usage.
+  </div>
+
+</section>
+
+<!-- 05 AUTODIAGNOSTIC -->
+
+<section class="section" id="diagnostic">
+
+  <div class="section-label">// 05 · Autodiagnostic interactif</div>
+
+  <h2 class="section-title">
+    Votre PME est-elle prête<br>
+    <em>pour la Data RH et l'IA ?</em>
+  </h2>
+
+  <p class="dai-intro">
+    Évaluez six dimensions de votre fonctionnement RH.
+    Ce questionnaire permet d'identifier les premiers
+    chantiers à examiner avant de sélectionner un projet
+    d'intelligence artificielle.
+  </p>
+
+  <div class="dai-diagnostic">
+
+    <form id="dai-form">
+
+      <fieldset class="dai-question">
+        <legend>01. Accessibilité des données RH</legend>
+        <p>
+          Les données utiles sont-elles identifiées,
+          accessibles aux personnes habilitées et
+          rapprochables entre les différentes sources ?
+        </p>
+        <div class="dai-options">
+          <label><input type="radio" name="q0" value="0" required> Non</label>
+          <label><input type="radio" name="q0" value="1"> Partiellement</label>
+          <label><input type="radio" name="q0" value="2"> Oui</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="dai-question">
+        <legend>02. Fiabilité des indicateurs</legend>
+        <p>
+          Vos indicateurs RH disposent-ils de définitions,
+          de périmètres et de règles de calcul documentés ?
+        </p>
+        <div class="dai-options">
+          <label><input type="radio" name="q1" value="0" required> Non</label>
+          <label><input type="radio" name="q1" value="1"> Partiellement</label>
+          <label><input type="radio" name="q1" value="2"> Oui</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="dai-question">
+        <legend>03. Formalisation des processus</legend>
+        <p>
+          Les processus, responsabilités et circuits de
+          validation RH sont-ils clairement définis ?
+        </p>
+        <div class="dai-options">
+          <label><input type="radio" name="q2" value="0" required> Non</label>
+          <label><input type="radio" name="q2" value="1"> Partiellement</label>
+          <label><input type="radio" name="q2" value="2"> Oui</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="dai-question">
+        <legend>04. Qualité des données</legend>
+        <p>
+          Disposez-vous de contrôles réguliers sur les
+          doublons, les anomalies, les données manquantes
+          et la cohérence des historiques ?
+        </p>
+        <div class="dai-options">
+          <label><input type="radio" name="q3" value="0" required> Non</label>
+          <label><input type="radio" name="q3" value="1"> Partiellement</label>
+          <label><input type="radio" name="q3" value="2"> Oui</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="dai-question">
+        <legend>05. Patrimoine documentaire</legend>
+        <p>
+          Vos procédures, accords et documents internes
+          sont-ils identifiés, actualisés et accessibles
+          selon des droits définis ?
+        </p>
+        <div class="dai-options">
+          <label><input type="radio" name="q4" value="0" required> Non</label>
+          <label><input type="radio" name="q4" value="1"> Partiellement</label>
+          <label><input type="radio" name="q4" value="2"> Oui</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="dai-question">
+        <legend>06. Gouvernance et confidentialité</legend>
+        <p>
+          Avez-vous défini les finalités, les habilitations,
+          les responsabilités et les règles de protection
+          applicables aux données et aux projets d'IA ?
+        </p>
+        <div class="dai-options">
+          <label><input type="radio" name="q5" value="0" required> Non</label>
+          <label><input type="radio" name="q5" value="1"> Partiellement</label>
+          <label><input type="radio" name="q5" value="2"> Oui</label>
+        </div>
+      </fieldset>
+
+      <p id="dai-progress" class="dai-small" aria-live="polite">
+        0 question renseignée sur 6
+      </p>
+
+      <div class="dai-actions">
+        <button type="submit" class="btn-primary">
+          Afficher mon diagnostic →
+        </button>
+        <button type="reset" class="btn-ghost">
+          Recommencer
+        </button>
+      </div>
+
+    </form>
+
+    <div class="dai-result" id="dai-result" hidden>
+
+      <div class="section-label">// Votre résultat indicatif</div>
+
+      <div class="dai-score" id="dai-score">0/12</div>
+
+      <div class="dai-track"
+           id="dai-meter"
+           role="meter"
+           aria-label="Score indicatif de maturité"
+           aria-valuemin="0"
+           aria-valuemax="12"
+           aria-valuenow="0">
+        <div class="dai-fill" id="dai-fill"></div>
+      </div>
+
+      <h3 id="dai-level" tabindex="-1"></h3>
+      <p id="dai-advice"></p>
+
+      <h4 style="margin-top:1.5rem;">
+        Vos dimensions à examiner
+      </h4>
+
+      <ul class="dai-list" id="dai-priorities"></ul>
+
+      <div class="dai-note" id="dai-warning" hidden>
+        <strong>Point de vigilance prioritaire :</strong>
+        votre réponse concernant la gouvernance indique
+        un besoin de clarification. Aucun score global
+        ne dispense de vérifier les obligations juridiques,
+        les risques et les conditions de sécurité avant
+        d'utiliser des données réelles.
+      </div>
+
+      <div class="dai-actions">
+        <a href="https://competencesrh.fr/conseil-implementation-ia-rh.html"
+           class="btn-primary">
+          Structurer votre projet IA RH →
+        </a>
+        <a href="https://competencesrh.fr/contact.html"
+           class="btn-ghost">
+          Échanger sur votre diagnostic
+        </a>
+      </div>
+
+    </div>
+
+    <p class="dai-small" style="margin-top:1.5rem;">
+      Chaque dimension est évaluée de 0 à 2 points.
+      Le score total varie de 0 à 12. Les réponses sont
+      traitées localement dans votre navigateur et ne
+      sont ni envoyées ni enregistrées par ce questionnaire.
+      Cette grille pédagogique n'est pas une méthode
+      scientifiquement validée, une certification de
+      maturité ou un audit de conformité.
+    </p>
+
+    <noscript>
+      <p>
+        JavaScript est nécessaire pour calculer le résultat
+        interactif. Les niveaux indicatifs sont présentés
+        dans le tableau suivant.
+      </p>
+    </noscript>
+
+  </div>
+
+  <div class="dai-table-wrap">
+    <table class="dai-table">
+      <thead>
+        <tr>
+          <th scope="col">Score</th>
+          <th scope="col">Niveau indicatif</th>
+          <th scope="col">Orientation proposée</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>0 à 3</td>
+          <td>Socle à construire</td>
+          <td>Cartographier les données et les processus.</td>
+        </tr>
+        <tr>
+          <td>4 à 6</td>
+          <td>Structuration</td>
+          <td>Documenter les règles et fiabiliser les indicateurs.</td>
+        </tr>
+        <tr>
+          <td>7 à 9</td>
+          <td>Expérimentation ciblée</td>
+          <td>Étudier un premier cas d'usage sur un périmètre maîtrisé.</td>
+        </tr>
+        <tr>
+          <td>10 à 12</td>
+          <td>Socle avancé</td>
+          <td>Examiner des usages plus avancés et leurs risques.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</section>
+
+<!-- 06 CAS PRATIQUE TURNOVER -->
+
+<section class="section" id="turnover">
+
+  <div class="section-label">// 06 · Cas pratique</div>
+
+  <h2 class="section-title">
+    De la Data RH à l'IA :<br>
+    <em>l'exemple du turnover</em>
+  </h2>
+
+  <p class="dai-intro">
+    Prenons une PME fictive de 200 collaborateurs.
+    Parmi les salariés présents au début de l'année,
+    36 quittent l'entreprise durant les douze mois suivants.
+    Le taux de départ de cette cohorte atteint 18 %.
+  </p>
+
+  <p class="dai-intro">
+    La direction souhaite comprendre les départs et mieux
+    anticiper les besoins de recrutement. Faut-il immédiatement
+    construire un modèle de machine learning ?
+  </p>
+
+  <div class="dai-table-wrap">
+    <table class="dai-table">
+      <caption>
+        Départs selon l'ancienneté initiale — données fictives
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Ancienneté</th>
+          <th scope="col">Effectif initial</th>
+          <th scope="col">Départs</th>
+          <th scope="col">Taux de départ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Moins d'un an</td>
+          <td>60</td>
+          <td>24</td>
+          <td><strong>40 %</strong></td>
+        </tr>
+        <tr>
+          <td>Un an et plus</td>
+          <td>140</td>
+          <td>12</td>
+          <td>8,6 %</td>
+        </tr>
+        <tr>
+          <td><strong>Ensemble</strong></td>
+          <td>200</td>
+          <td>36</td>
+          <td><strong>18 %</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="dai-small">
+    Le taux présenté correspond aux départs de la cohorte
+    initiale divisés par son effectif initial. Il ne doit
+    pas être confondu avec les conventions de turnover
+    utilisant l'effectif moyen.
+  </p>
+
+  <div class="services-list">
+
+    <div class="service-item">
+      <div class="service-num">01</div>
+      <div class="service-body">
+        <h3>La Data RH construit le socle</h3>
+        <p>
+          Rapprocher les historiques de paie, les mouvements,
+          les dates d'entrée et les référentiels métiers.
+          Vérifier les définitions et les données manquantes.
+        </p>
+      </div>
+      <div class="service-accent">◈</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">02</div>
+      <div class="service-body">
+        <h3>L'analyse descriptive révèle une concentration</h3>
+        <p>
+          Les collaborateurs ayant moins d'un an d'ancienneté
+          représentent 30 % de la cohorte initiale et environ
+          67 % des départs.
+        </p>
+        <a href="https://competencesrh.fr/analyse-donnees-rh/analyse-descriptive-rh.html"
+           class="link-white-underline">
+          Analyse descriptive RH →
+        </a>
+      </div>
+      <div class="service-accent">∑</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">03</div>
+      <div class="service-body">
+        <h3>L'analyse diagnostique explore les hypothèses</h3>
+        <p>
+          Examiner les différences de métiers, les parcours
+          d'intégration, les conditions de travail et les
+          pratiques de recrutement. La concentration des
+          départs ne démontre pas à elle seule leur cause.
+        </p>
+        <a href="https://competencesrh.fr/analyse-donnees-rh/analyse-diagnostique-rh.html"
+           class="link-white-underline">
+          Analyse diagnostique RH →
+        </a>
+      </div>
+      <div class="service-accent">◎</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">04</div>
+      <div class="service-body">
+        <h3>La modélisation peut éclairer les scénarios futurs</h3>
+        <p>
+          Si des historiques suffisants et adaptés sont
+          disponibles, construire des projections de départs
+          à l'échelle collective. Comparer les modèles à des
+          références simples et mesurer leur incertitude.
+        </p>
+        <a href="https://competencesrh.fr/analyse-donnees-rh/analyse-predictive-rh.html"
+           class="link-white-underline">
+          Analyse prédictive RH →
+        </a>
+      </div>
+      <div class="service-accent">↗</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">05</div>
+      <div class="service-body">
+        <h3>Les processus transforment le diagnostic en action</h3>
+        <p>
+          Expérimenter un parcours d'intégration renforcé,
+          formaliser les étapes et suivre les cohortes
+          suivantes pour évaluer les résultats.
+        </p>
+        <a href="https://competencesrh.fr/automatisation/processus-rh-onboarding.html"
+           class="link-white-underline">
+          Structurer l'onboarding RH →
+        </a>
+      </div>
+      <div class="service-accent">→</div>
+    </div>
+
+  </div>
+
+  <div class="dai-note">
+    <strong>La valeur ne vient pas nécessairement de l'IA.</strong>
+    Dans cet exemple, une analyse statistique relativement
+    simple permet déjà d'orienter l'investigation. Les modèles
+    prédictifs ne deviennent pertinents que s'ils apportent
+    une information supplémentaire suffisamment fiable
+    et utile à la décision.
+  </div>
+
+  <p class="dai-intro">
+    L'investigation peut également nécessiter une meilleure
+    compréhension des
+    <a href="https://competencesrh.fr/blog/reguler-charge-travail-transformation-rh.html">
+      conditions et de la charge de travail
+    </a>
+    ainsi qu'un
+    <a href="https://competencesrh.fr/competences/metiers.html">
+      référentiel des métiers
+    </a>
+    suffisamment structuré.
+  </p>
+
+</section>
+
+<!-- 07 TECHNOLOGIES -->
+
+<section class="section" id="technologies">
+
+  <div class="section-label">// 07 · Choix technologiques</div>
+
+  <h2 class="section-title">
+    Statistiques, machine learning,<br>
+    <em>LLM ou RAG : que choisir ?</em>
+  </h2>
+
+  <p class="dai-intro">
+    Toutes les technologies d'analyse ne répondent pas
+    aux mêmes besoins. Une régression, un moteur de recherche
+    sémantique et un assistant génératif ont des objectifs,
+    des données d'entrée et des critères d'évaluation différents.
+  </p>
+
+  <div class="dai-table-wrap">
+    <table class="dai-table">
+      <thead>
+        <tr>
+          <th scope="col">Technologie</th>
+          <th scope="col">Utilisation RH</th>
+          <th scope="col">Limite principale</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <a href="https://competencesrh.fr/analyse-donnees-rh/statistiques-descriptives-rh.html">
+              Statistiques descriptives
+            </a>
+          </td>
+          <td>Décrire les populations et leurs distributions.</td>
+          <td>Ne démontrent pas les causes d'un phénomène.</td>
+        </tr>
+        <tr>
+          <td>
+            <a href="https://competencesrh.fr/analyse-donnees-rh/analyse-inferentielle-rh.html">
+              Statistiques inférentielles
+            </a>
+          </td>
+          <td>Quantifier l'incertitude et tester des hypothèses.</td>
+          <td>Dépendent du protocole et des hypothèses statistiques.</td>
+        </tr>
+        <tr>
+          <td>
+            <a href="https://competencesrh.fr/ia/machine-learning-rh.html">
+              Machine learning
+            </a>
+          </td>
+          <td>Estimer des résultats ou détecter des structures.</td>
+          <td>Qualité des données, généralisation et biais.</td>
+        </tr>
+        <tr>
+          <td>
+            <a href="https://competencesrh.fr/ia/ia-generative-rh.html">
+              IA générative
+            </a>
+          </td>
+          <td>Assister la rédaction, la synthèse et l'extraction.</td>
+          <td>Possibilité d'erreurs et d'informations inventées.</td>
+        </tr>
+        <tr>
+          <td>
+            <a href="https://competencesrh.fr/semantic-search/embeddings-rh.html">
+              Embeddings
+            </a>
+          </td>
+          <td>Rechercher des proximités sémantiques entre textes.</td>
+          <td>La similarité ne démontre pas une adéquation métier.</td>
+        </tr>
+        <tr>
+          <td>
+            <a href="https://competencesrh.fr/semantic-search/rag.html">
+              RAG
+            </a>
+          </td>
+          <td>Fournir au modèle des documents utiles à sa réponse.</td>
+          <td>Qualité de la recherche, des sources et de la génération.</td>
+        </tr>
+        <tr>
+          <td>
+            <a href="https://competencesrh.fr/automatisation.html">
+              Workflows
+            </a>
+          </td>
+          <td>Exécuter des étapes selon des règles définies.</td>
+          <td>Gestion des exceptions et des erreurs d'exécution.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="dai-intro">
+    Pour approfondir les mécanismes de ces technologies,
+    consultez les
+    <a href="https://competencesrh.fr/ia/fondamentaux.html">
+      fondamentaux de l'IA RH
+    </a>
+    et notre guide sur le
+    <a href="https://competencesrh.fr/ia/llm-rh-fonctionnement.html">
+      fonctionnement des grands modèles de langage
+    </a>.
+  </p>
+
+</section>
+
+<!-- 08 DEPLOIEMENT -->
+
+<section class="section" id="deploiement">
+
+  <div class="section-label">// 08 · Méthodologie</div>
+
+  <h2 class="section-title">
+    Comment déployer un projet<br>
+    <em>Data RH et IA en six étapes ?</em>
+  </h2>
+
+  <div class="services-list">
+
+    <div class="service-item">
+      <div class="service-num">01</div>
+      <div class="service-body">
+        <h3>Définir le besoin opérationnel</h3>
+        <p>
+          Identifier le problème à résoudre, les utilisateurs
+          concernés, les décisions attendues et les critères
+          permettant d'évaluer le projet.
+        </p>
+      </div>
+      <div class="service-accent">01</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">02</div>
+      <div class="service-body">
+        <h3>Cartographier les processus et les risques</h3>
+        <p>
+          Examiner les flux d'information, les règles métier,
+          les responsabilités, les exceptions et les contraintes
+          juridiques applicables.
+        </p>
+      </div>
+      <div class="service-accent">02</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">03</div>
+      <div class="service-body">
+        <h3>Préparer les données</h3>
+        <p>
+          Sélectionner les informations nécessaires,
+          contrôler leur qualité et documenter leur provenance,
+          leur périmètre et leurs limites.
+        </p>
+      </div>
+      <div class="service-accent">03</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">04</div>
+      <div class="service-body">
+        <h3>Choisir la solution proportionnée</h3>
+        <p>
+          Comparer une approche statistique, un workflow,
+          un modèle prédictif ou un assistant documentaire.
+          Privilégier la solution la plus simple répondant
+          effectivement au besoin.
+        </p>
+        <a href="https://competencesrh.fr/ia/choisir-assistant-ia-rh.html"
+           class="link-white-underline">
+          Choisir un assistant IA RH →
+        </a>
+      </div>
+      <div class="service-accent">04</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">05</div>
+      <div class="service-body">
+        <h3>Expérimenter et valider</h3>
+        <p>
+          Tester la solution sur un périmètre maîtrisé.
+          Évaluer les erreurs, les résultats, la sécurité,
+          les biais et les modalités de supervision humaine.
+        </p>
+      </div>
+      <div class="service-accent">05</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">06</div>
+      <div class="service-body">
+        <h3>Déployer, transmettre et mesurer</h3>
+        <p>
+          Former les utilisateurs, documenter le système,
+          organiser sa maintenance et suivre ses résultats
+          dans le temps. Prévoir des procédures de correction
+          et d'arrêt en cas de problème.
+        </p>
+      </div>
+      <div class="service-accent">06</div>
+    </div>
+
+  </div>
+
+  <h3 style="margin-top:2rem;">
+    Comment mesurer la réussite d'un projet IA RH ?
+  </h3>
+
+  <div class="dai-table-wrap">
+    <table class="dai-table">
+      <thead>
+        <tr>
+          <th scope="col">Dimension</th>
+          <th scope="col">Exemples de mesures</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Performance opérationnelle</td>
+          <td>Temps de traitement, délais, tâches manuelles évitées.</td>
+        </tr>
+        <tr>
+          <td>Qualité</td>
+          <td>Taux d'erreur, corrections nécessaires, réponses vérifiées.</td>
+        </tr>
+        <tr>
+          <td>Adoption</td>
+          <td>Utilisation effective, satisfaction, difficultés signalées.</td>
+        </tr>
+        <tr>
+          <td>Maîtrise des risques</td>
+          <td>Incidents, anomalies, contrôles et demandes de correction.</td>
+        </tr>
+        <tr>
+          <td>Coût complet</td>
+          <td>Développement, licences, maintenance, formation et supervision.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="dai-intro">
+    Les gains doivent être évalués par rapport à une situation
+    de référence documentée. Une amélioration observée après
+    le déploiement ne suffit pas, à elle seule, à démontrer
+    que l'IA en est la cause.
+  </p>
+
+  <a href="https://competencesrh.fr/methodologie.html"
+     class="link-white-underline">
+    Découvrir notre méthodologie d'accompagnement →
+  </a>
+
+</section>
+
+<!-- 09 APPLICATIONS -->
+
+<section class="section expertise" id="applications">
+
+  <div class="section-label">// 09 · Écosystème applicatif</div>
+
+  <h2 class="section-title">
+    Explorer les technologies<br>
+    <em>Data RH et IA en pratique</em>
+  </h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-icon">◈</div>
+      <h3>Assistant conversationnel RH</h3>
+      <p>
+        Découvrez comment un assistant conversationnel
+        peut répondre à des questions RH en langage naturel.
+        La démonstration actuelle repose sur des connaissances
+        générales et non sur vos documents internes.
+      </p>
+      <p>
+        Une version d'entreprise peut être reliée à une base
+        documentaire contrôlée, avec des règles d'accès,
+        de validation et d'actualisation adaptées.
+      </p>
+      <a href="https://competencesrh.fr/ia.html"
+         class="link-white-underline">
+        Tester le chatbot RH →
+      </a>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">◉</div>
+      <h3>Moteur de recherche sémantique</h3>
+      <p>
+        Explorez le rapprochement entre descriptions de postes,
+        compétences et profils à partir de représentations
+        vectorielles du langage.
+      </p>
+      <p>
+        La proximité sémantique constitue une aide à
+        l'exploration, et non une validation automatique
+        de la qualification d'un candidat.
+      </p>
+      <a href="https://competencesrh.fr/semantic-search.html"
+         class="link-white-underline">
+        Explorer le moteur sémantique →
+      </a>
+      <br>
+      <a href="https://competencesrh.fr/semantic-search/embeddings-rh.html"
+         class="link-white-underline">
+        Comprendre les embeddings →
+      </a>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">◎</div>
+      <h3>Base de connaissances RH et RAG</h3>
+      <p>
+        Une architecture RAG permet de rechercher des
+        documents pertinents et de les fournir à un modèle
+        de langage pour contextualiser ses réponses.
+      </p>
+      <p>
+        Un déploiement local peut répondre à certains besoins
+        de maîtrise des données, mais la sécurité dépend
+        également de l'architecture et des habilitations.
+      </p>
+      <a href="https://competencesrh.fr/semantic-search/rag.html"
+         class="link-white-underline">
+        Explorer le RAG →
+      </a>
+      <br>
+      <a href="https://competencesrh.fr/semantic-search/vector-database-rh.html"
+         class="link-white-underline">
+        Comprendre les bases vectorielles →
+      </a>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- 10 ACTEURS -->
+
+<section class="section">
+
+  <div class="section-label">// 10 · Transformation organisationnelle</div>
+
+  <h2 class="section-title">
+    Comment la Data RH et l'IA<br>
+    <em>transforment les pratiques RH</em>
+  </h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-icon">01</div>
+      <h3>Pour les responsables RH</h3>
+      <p>
+        Passer de la production d'indicateurs à leur
+        interprétation, mieux comprendre les phénomènes
+        organisationnels et consacrer davantage de temps
+        aux décisions et à leur accompagnement.
+      </p>
+      <a href="https://competencesrh.fr/analyse-donnees-rh/indicateurs-rh.html"
+         class="link-white-underline">
+        Comprendre les indicateurs RH →
+      </a>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">02</div>
+      <h3>Pour les managers</h3>
+      <p>
+        Disposer d'informations contextualisées sur les
+        effectifs, les besoins en compétences et les
+        évolutions de leur activité, sans déléguer
+        automatiquement les décisions humaines aux modèles.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">03</div>
+      <h3>Pour les collaborateurs</h3>
+      <p>
+        Faciliter l'accès aux informations RH, améliorer
+        la lisibilité des démarches et réduire certaines
+        tâches administratives, sous réserve d'une
+        conception adaptée aux besoins réels.
+      </p>
+      <a href="https://competencesrh.fr/automatisation/experience-collaborateur.html"
+         class="link-white-underline">
+        Expérience collaborateur →
+      </a>
+    </div>
+
+  </div>
+
+  <div class="dai-note">
+    La transformation ne consiste pas uniquement à introduire
+    de nouveaux outils. Elle implique aussi une évolution
+    des compétences, des responsabilités, des méthodes
+    de travail et des circuits de décision.
+  </div>
+
+</section>
+
+<!-- 11 RESSOURCES TECHNIQUES -->
+
+<section class="section" id="ressources">
+
+  <div class="section-label">// 11 · Méthodologie et open source</div>
+
+  <h2 class="section-title">
+    Comprendre les méthodes<br>
+    <em>de la science des données RH</em>
+  </h2>
+
+  <p class="dai-intro">
+    La maîtrise des méthodes analytiques permet de mieux
+    comprendre les résultats produits par les outils.
+    Les ressources suivantes présentent différentes
+    briques techniques de la Data RH et du machine learning.
+  </p>
+
+  <p class="dai-intro">
+    L'utilisation de
+    <a href="https://competencesrh.fr/ia/python-rh.html">
+      Python pour les RH
+    </a>
+    peut notamment faciliter la reproductibilité des analyses,
+    le traitement des données et la construction de modèles.
+    Elle nécessite toutefois des compétences techniques
+    et des conditions de déploiement adaptées.
+  </p>
+
+  <div class="services-list">
+
+    <div class="service-item">
+      <div class="service-num">01</div>
+      <div class="service-body">
+        <h3>Analyse de corrélations croisées</h3>
+        <p>
+          Explorer les associations statistiques entre
+          variables RH, par exemple entre la charge de travail
+          et l'absentéisme. Comprendre les limites de la
+          corrélation et la distinction avec la causalité.
+        </p>
+        <ul class="service-tags">
+          <li>Corrélation de Pearson</li>
+          <li>Python</li>
+          <li>Analyse exploratoire</li>
+        </ul>
+        <p style="margin-top:1rem;">
+          <a href="https://github.com/CompetencesRH/Correlation"
+             class="link-white-underline">
+            Accéder au dépôt GitHub →
+          </a>
+        </p>
+      </div>
+      <div class="service-accent">◈</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">02</div>
+      <div class="service-body">
+        <h3>Méthodologie d'exploration des données</h3>
+        <p>
+          Construire une démarche d'analyse reproductible,
+          contrôler les données manquantes, identifier
+          les anomalies et préparer les variables utiles
+          à une question de gestion.
+        </p>
+        <ul class="service-tags">
+          <li>
+            <a href="https://competencesrh.fr/ia/nettoyage-donnees-rh.html">
+              Nettoyage des données
+            </a>
+          </li>
+          <li>
+            <a href="https://competencesrh.fr/modelisation-donnees-rh/feature-engineering-rh.html">
+              Feature engineering
+            </a>
+          </li>
+          <li>Analyse exploratoire</li>
+        </ul>
+        <p style="margin-top:1rem;">
+          <a href="https://github.com/CompetencesRH/AnalyseSituation"
+             class="link-white-underline">
+            Accéder au dépôt GitHub →
+          </a>
+        </p>
+        <p>
+          <a href="https://competencesrh.fr/modelisation-donnees-rh/variables-rh-machine-learning.html"
+             class="link-white-underline">
+            Comprendre les variables RH et le machine learning →
+          </a>
+        </p>
+      </div>
+      <div class="service-accent">◉</div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-num">03</div>
+      <div class="service-body">
+        <h3>Modèles de régression linéaire</h3>
+        <p>
+          Étudier les relations entre variables quantitatives
+          et construire des estimations lorsque les hypothèses
+          du modèle sont adaptées aux données. Examiner les
+          erreurs, les limites et l'incertitude des projections.
+        </p>
+        <ul class="service-tags">
+          <li>Régression linéaire</li>
+          <li>Modélisation statistique</li>
+          <li>Évaluation des modèles</li>
+        </ul>
+        <p style="margin-top:1rem;">
+          <a href="https://github.com/CompetencesRH/LinearReg"
+             class="link-white-underline">
+            Accéder au dépôt GitHub →
+          </a>
+        </p>
+        <p>
+          <a href="https://competencesrh.fr/ia/regression-lineaire.html"
+             class="link-white-underline">
+            Comprendre la régression linéaire en RH →
+          </a>
+        </p>
+      </div>
+      <div class="service-accent">◫</div>
+    </div>
+
+  </div>
+
+  <h3 style="margin-top:2rem;">
+    Mettre les analyses à disposition des équipes RH
+  </h3>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>Excel et Power Query</h3>
+      <p>
+        Consolider les sources et automatiser les traitements
+        récurrents dans un environnement familier.
+      </p>
+      <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-excel-powerquery.html"
+         class="link-white-underline">
+        Tableau de bord RH Excel →
+      </a>
+    </div>
+
+    <div class="card">
+      <h3>Power BI</h3>
+      <p>
+        Structurer les modèles de données et diffuser
+        des tableaux de bord interactifs.
+      </p>
+      <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-power-bi.html"
+         class="link-white-underline">
+        Tableau de bord RH Power BI →
+      </a>
+    </div>
+
+    <div class="card">
+      <h3>Python</h3>
+      <p>
+        Construire des analyses personnalisées, des modèles
+        statistiques et des applications analytiques.
+      </p>
+      <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-python.html"
+         class="link-white-underline">
+        Tableau de bord RH Python →
+      </a>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- 12 GOUVERNANCE -->
+
+<section class="section" id="gouvernance">
+
+  <div class="section-label">// 12 · Gouvernance et conformité</div>
+
+  <h2 class="section-title">
+    Les conditions d'une utilisation<br>
+    <em>responsable de l'IA RH</em>
+  </h2>
+
+  <p class="dai-intro">
+    Les données RH concernent directement les personnes.
+    Leur exploitation nécessite une vigilance particulière
+    concernant la confidentialité, la proportionnalité
+    des traitements et les conséquences des décisions.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-icon">§</div>
+      <h3>Protection des données personnelles</h3>
+      <p>
+        Définir les finalités, les bases juridiques,
+        les habilitations, les durées de conservation
+        et les modalités d'information des personnes.
+        Examiner la nécessité d'une analyse d'impact
+        selon les risques du traitement.
+      </p>
+      <a href="https://competencesrh.fr/conformite/rgpd-donnees-salaries.html"
+         class="link-white-underline">
+        RGPD et données des salariés →
+      </a>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">≠</div>
+      <h3>Biais algorithmiques</h3>
+      <p>
+        Examiner les données historiques, les variables,
+        les critères d'évaluation et les différences de
+        résultats entre populations pertinentes.
+        Les modèles peuvent reproduire ou amplifier
+        des biais existants.
+      </p>
+      <a href="https://competencesrh.fr/conformite/audit-algorithmique-biais.html"
+         class="link-white-underline">
+        Audit des biais algorithmiques →
+      </a>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">◎</div>
+      <h3>Supervision et AI Act</h3>
+      <p>
+        Identifier les obligations applicables selon
+        la finalité du système et le rôle de l'entreprise.
+        Certains usages liés au recrutement ou à la gestion
+        des travailleurs peuvent relever des systèmes
+        d'IA à haut risque.
+      </p>
+      <a href="https://competencesrh.fr/conformite/conformite-ethique-rh.html"
+         class="link-white-underline">
+        Conformité et éthique RH →
+      </a>
+      <br>
+      <a href="https://competencesrh.fr/conformite/ai-act-pme-guide.html"
+         class="link-white-underline">
+        Guide AI Act pour les PME →
+      </a>
+    </div>
+
+  </div>
+
+  <div class="dai-note">
+    <strong>Une décision RH ne doit pas être considérée
+    comme fiable uniquement parce qu'elle repose sur
+    un algorithme.</strong>
+    La supervision humaine doit être effective.
+    Les personnes chargées de la validation doivent
+    pouvoir comprendre les limites du système,
+    contester ses résultats et intervenir lorsque
+    cela est nécessaire.
+  </div>
+
+  <p>
+    Pour approfondir ces enjeux :
+    <a href="https://competencesrh.fr/ia/limites-ia-rh.html">
+      les limites de l'intelligence artificielle en RH
+    </a>
+    et
+    <a href="https://competencesrh.fr/data-rh/people-analytics-limites.html">
+      les limites du People Analytics
+    </a>.
+  </p>
+
+</section>
+
+<!-- 13 ACCOMPAGNEMENT -->
+
+<section class="section">
+
+  <div class="section-label">// 13 · Accompagnement</div>
+
+  <h2 class="section-title">
+    Construire votre trajectoire<br>
+    <em>Data RH et IA</em>
+  </h2>
+
+  <p class="dai-intro">
+    Vous disposez déjà d'un SIRH, de données de paie,
+    de fichiers Excel ou d'une documentation interne,
+    mais vous ne savez pas comment les exploiter pour
+    améliorer votre pilotage RH ?
+  </p>
+
+  <p class="dai-intro">
+    L'accompagnement proposé par CompétencesRH associe
+    compréhension des problématiques RH, structuration
+    des données, analyse statistique et intégration
+    de technologies adaptées aux besoins de votre organisation.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-icon">01</div>
+      <h3>Diagnostic Data RH</h3>
+      <p>
+        Cartographie des sources, analyse de la qualité
+        des données, identification des besoins et
+        hiérarchisation des chantiers.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">02</div>
+      <h3>Pilotage et People Analytics</h3>
+      <p>
+        Construction d'indicateurs, tableaux de bord,
+        analyses diagnostiques et outils d'aide à la
+        décision adaptés aux questions de gestion.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">03</div>
+      <h3>Implémentation IA RH</h3>
+      <p>
+        Cadrage des usages, sélection des technologies,
+        expérimentation, intégration dans les processus
+        et transmission des méthodes aux équipes.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="dai-actions">
+    <a href="https://competencesrh.fr/conseil-implementation-ia-rh.html"
+       class="btn-primary">
+      Conseil en implémentation IA RH →
+    </a>
+    <a href="https://competencesrh.fr/services.html"
+       class="btn-ghost">
+      Découvrir les services Data RH
+    </a>
+    <a href="https://competencesrh.fr/realisations.html"
+       class="link-white-underline">
+      Consulter les réalisations →
+    </a>
+  </div>
+
+</section>
+
+<!-- 14 FAQ -->
+
+<section class="section faq dai-faq" id="faq">
+
+  <div class="section-label">// 14 · Questions fréquentes</div>
+
+  <h2 class="section-title">
+    Questions sur<br>
+    <em>la Data RH et l'IA</em>
+  </h2>
+
+  <details>
+    <summary>Qu'est-ce que la Data IA RH ?</summary>
+    <p>
+      La Data IA RH désigne l'association de la gestion
+      des données RH, des méthodes d'analyse et de
+      l'intelligence artificielle pour éclairer les
+      décisions, améliorer les processus et faciliter
+      l'accès à l'information.
+    </p>
+  </details>
+
+  <details>
+    <summary>Quelle est la différence entre Data RH et IA RH ?</summary>
+    <p>
+      La Data RH concerne la collecte, la structuration,
+      la qualité et l'exploitation des données RH.
+      L'IA RH mobilise des modèles algorithmiques pour
+      réaliser certaines tâches d'analyse, de prédiction,
+      de recherche ou de génération de contenu.
+    </p>
+  </details>
+
+  <details>
+    <summary>Une PME peut-elle utiliser l'IA RH sans changer de SIRH ?</summary>
+    <p>
+      Oui. Une PME peut commencer avec ses exports de paie,
+      ses fichiers existants et sa documentation interne,
+      sous réserve de disposer de données adaptées,
+      de droits d'accès appropriés et d'un environnement
+      technique maîtrisé.
+    </p>
+  </details>
+
+  <details>
+    <summary>Pourquoi de nombreux projets d'IA RH rencontrent-ils des difficultés ?</summary>
+    <p>
+      Les difficultés peuvent provenir de données
+      insuffisantes, de règles métier mal définies,
+      d'objectifs imprécis, de contraintes techniques
+      ou réglementaires et d'un accompagnement insuffisant
+      des utilisateurs.
+    </p>
+  </details>
+
+  <details>
+    <summary>L'IA peut-elle corriger un fonctionnement RH désorganisé ?</summary>
+    <p>
+      L'IA peut aider à détecter des incohérences et à
+      structurer certaines informations, mais elle ne
+      garantit pas la correction des dysfonctionnements
+      organisationnels. Les règles métier et les
+      responsabilités doivent rester explicites.
+    </p>
+  </details>
+
+  <details>
+    <summary>Par quel projet Data RH et IA commencer ?</summary>
+    <p>
+      Il est préférable de sélectionner un besoin
+      opérationnel précis, de vérifier les données
+      disponibles et de commencer par une solution
+      proportionnée. Un tableau de bord fiable,
+      un workflow simple ou un assistant documentaire
+      limité peuvent constituer de premiers projets.
+    </p>
+  </details>
+
+  <details>
+    <summary>Comment intégrer progressivement l'IA dans les RH ?</summary>
+    <p>
+      La démarche consiste à définir le besoin,
+      cartographier les processus, fiabiliser les données,
+      choisir la technologie adaptée, expérimenter sur
+      un périmètre maîtrisé et évaluer les résultats
+      avant un éventuel déploiement.
+    </p>
+  </details>
+
+  <details>
+    <summary>L'utilisation de l'IA RH est-elle compatible avec le RGPD ?</summary>
+    <p>
+      Elle peut l'être sous réserve de respecter les
+      obligations applicables au traitement des données
+      personnelles, notamment la finalité, la base juridique,
+      la minimisation, la sécurité, l'information des
+      personnes et leurs droits. Les exigences de l'AI Act
+      doivent également être examinées selon le système
+      et son usage.
+    </p>
+  </details>
+
+</section>
+
+<!-- CONCLUSION -->
+
+<section class="section" style="text-align:center;">
+
+  <div class="section-label" style="justify-content:center;">
+    // Conclusion
+  </div>
+
+  <h2 class="section-title"
+      style="max-width:850px;margin:0 auto 2rem;">
+    La donnée éclaire.<br>
+    L'organisation structure.<br>
+    <em>L'intelligence artificielle enrichit.</em>
+  </h2>
+
+  <p style="max-width:750px;margin:0 auto;line-height:1.9;">
+    La réussite d'un projet Data RH et IA ne se résume
+    pas au choix d'une technologie. Elle repose sur
+    l'articulation entre expertise RH, qualité des données,
+    méthodes analytiques, gouvernance et compréhension
+    des processus de décision.
+  </p>
+
+</section>
+
+</main>
+
+<!-- CTA -->
+
+<section class="cta-band">
+  <div class="cta-band-inner">
+    <p class="cta-band-text">
+      Prêt à transformer vos données RH
+      en décisions opérationnelles ?
+    </p>
+    <a href="https://competencesrh.fr/conseil-implementation-ia-rh.html"
+       class="btn-primary">
+      Conseil en implémentation IA RH →
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+  <div class="footer-left">
+    <span class="nav-logo">DATA<span>RH</span></span>
+    <p>L'intelligence RH par la donnée.</p>
+  </div>
+
+  <div class="footer-links">
+    <a href="https://competencesrh.fr/">Accueil</a>
+    <a href="https://competencesrh.fr/services.html">Services</a>
+    <a href="https://competencesrh.fr/lexique.html">Lexique IA</a>
+    <a href="https://competencesrh.fr/contact.html">Contact</a>
+  </div>
+
+  <div class="footer-copy">
+    © 2026 CompétencesRH. Tous droits réservés.
+  </div>
+
+</footer>
+
+<!-- AUTODIAGNOSTIC DATA RH ET IA -->
+
+<script>
+(function () {
+  "use strict";
+
+  const form = document.getElementById("dai-form");
+  const result = document.getElementById("dai-result");
+  const progress = document.getElementById("dai-progress");
+
+  const dimensions = [
+    {
+      name: "Accessibilité des données",
+      action: "Cartographier les sources et définir les accès.",
+      url: "https://competencesrh.fr/data-rh.html"
+    },
+    {
+      name: "Fiabilité des indicateurs",
+      action: "Documenter les règles de calcul et les périmètres.",
+      url: "https://competencesrh.fr/analyse-donnees-rh/indicateurs-rh.html"
+    },
+    {
+      name: "Formalisation des processus",
+      action: "Décrire les étapes, responsabilités et validations.",
+      url: "https://competencesrh.fr/automatisation.html"
+    },
+    {
+      name: "Qualité des données",
+      action: "Mettre en place des contrôles de cohérence.",
+      url: "https://competencesrh.fr/data-rh/qualite-et-gouvernance-donnees-rh.html"
+    },
+    {
+      name: "Patrimoine documentaire",
+      action: "Inventorier et actualiser les documents autorisés.",
+      url: "https://competencesrh.fr/semantic-search/rag.html"
+    },
+    {
+      name: "Gouvernance et confidentialité",
+      action: "Examiner les obligations, les accès et les risques.",
+      url: "https://competencesrh.fr/conformite/rgpd-donnees-salaries.html"
+    }
+  ];
+
+  const levels = [
+    {
+      max: 3,
+      title: "Socle à construire",
+      advice:
+        "Commencez par identifier les sources de données, " +
+        "les responsabilités et les processus RH prioritaires. " +
+        "La fiabilisation du socle constitue votre premier chantier."
+    },
+    {
+      max: 6,
+      title: "Structuration",
+      advice:
+        "Consolidez les données utiles, documentez les règles " +
+        "de gestion et construisez des indicateurs fiables. " +
+        "Étudiez des automatisations simples et maîtrisées."
+    },
+    {
+      max: 9,
+      title: "Expérimentation ciblée",
+      advice:
+        "Votre organisation déclare disposer de plusieurs " +
+        "prérequis. Sélectionnez un cas d'usage précis et " +
+        "évaluez sa faisabilité, ses risques et ses résultats."
+    },
+    {
+      max: 12,
+      title: "Socle avancé",
+      advice:
+        "Vous déclarez disposer d'un socle relativement " +
+        "structuré. Des usages plus avancés peuvent être " +
+        "étudiés, sous réserve d'une validation technique, " +
+        "métier et réglementaire propre à chaque projet."
+    }
+  ];
+
+  function getAnswers() {
+    return dimensions.map(function (_, index) {
+      const selected = form.querySelector(
+        'input[name="q' + index + '"]:checked'
+      );
+
+      return selected ? Number(selected.value) : null;
+    });
+  }
+
+  function updateProgress() {
+    const count = getAnswers().filter(function (value) {
+      return value !== null;
+    }).length;
+
+    progress.textContent =
+      count + (count > 1
+        ? " questions renseignées"
+        : " question renseignée") +
+      " sur 6";
+  }
+
+  form.addEventListener("change", function () {
+    updateProgress();
+    result.hidden = true;
+  });
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const answers = getAnswers();
+
+    if (answers.some(function (value) {
+      return value === null;
+    })) {
+      form.reportValidity();
+      return;
+    }
+
+    const score = answers.reduce(function (sum, value) {
+      return sum + value;
+    }, 0);
+
+    const level = levels.find(function (item) {
+      return score <= item.max;
+    });
+
+    document.getElementById("dai-score").textContent =
+      score + "/12";
+
+    document.getElementById("dai-fill").style.width =
+      (score / 12 * 100) + "%";
+
+    document.getElementById("dai-meter")
+      .setAttribute("aria-valuenow", String(score));
+
+    document.getElementById("dai-level").textContent =
+      level.title;
+
+    document.getElementById("dai-advice").textContent =
+      level.advice;
+
+    const priorities =
+      document.getElementById("dai-priorities");
+
+    priorities.replaceChildren();
+
+    const weakDimensions = dimensions
+      .map(function (dimension, index) {
+        return {
+          name: dimension.name,
+          action: dimension.action,
+          url: dimension.url,
+          value: answers[index],
+          index: index
+        };
+      })
+      .filter(function (dimension) {
+        return dimension.value < 2;
+      })
+      .sort(function (a, b) {
+        if (a.index === 5) return -1;
+        if (b.index === 5) return 1;
+        return a.value - b.value;
+      });
+
+    if (weakDimensions.length === 0) {
+      const li = document.createElement("li");
+
+      li.textContent =
+        "Toutes les dimensions sont déclarées maîtrisées. " +
+        "Vérifiez ces réponses à partir de documents, " +
+        "de contrôles et d'éléments observables.";
+
+      priorities.appendChild(li);
+    }
+
+    weakDimensions.forEach(function (dimension) {
+      const li = document.createElement("li");
+      const strong = document.createElement("strong");
+      const link = document.createElement("a");
+
+      strong.textContent =
+        dimension.name +
+        (dimension.value === 0
+          ? " — à structurer : "
+          : " — à consolider : ");
+
+      link.href = dimension.url;
+      link.textContent = "Approfondir →";
+
+      li.appendChild(strong);
+      li.appendChild(
+        document.createTextNode(dimension.action + " ")
+      );
+      li.appendChild(link);
+
+      priorities.appendChild(li);
+    });
+
+    document.getElementById("dai-warning").hidden =
+      answers[5] === 2;
+
+    result.hidden = false;
+
+    document.getElementById("dai-level").focus();
+  });
+
+  form.addEventListener("reset", function () {
+    result.hidden = true;
+    progress.textContent = "0 question renseignée sur 6";
+  });
+
+  updateProgress();
+})();
+</script>
+
+<script src="main.js"></script>
+
 </body>
 </html>
+
