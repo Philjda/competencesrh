@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://competencesrh.fr/</loc><lastmod>2026-11-26</lastmod><priority>1.0</priority></url>
+  <url><loc>https://competencesrh.fr/</loc><lastmod>2026-12-15</lastmod><priority>1.0</priority></url>
   <url><loc>https://competencesrh.fr/services.html</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://competencesrh.fr/conseil-implementation-ia-rh.html</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://competencesrh.fr/realisations.html</loc><lastmod>2026-08-04</lastmod><priority>0.8</priority></url>
@@ -54,32 +54,32 @@
   <url><loc>https://competencesrh.fr/data-rh.html</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
   <url><loc>https://competencesrh.fr/data-rh/workforce-planning.html</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
   <url><loc>https://competencesrh.fr/data-rh/people-analytics.html</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
-  <url><loc>https://competencesrh.fr/data-rh/people-analytics-limites.html</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
+  <url><loc>https://competencesrh.fr/data-rh/people-analytics-limites.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://competencesrh.fr/data-rh/qualite-et-gouvernance-donnees-rh.html</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
   <url><loc>https://competencesrh.fr/data-rh/culture-data-convaincre-direction.html</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
 
   <url><loc>https://competencesrh.fr/ia-rh-principes.html</loc><lastmod>2026-10-02</lastmod><priority>0.9</priority></url>
-  <url><loc>https://competencesrh.fr/ia-rh.html</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority></url>
+  <url><loc>https://competencesrh.fr/ia-rh.html</loc><lastmod>2026-12-15</lastmod><priority>0.9</priority></url>
   <url><loc>https://competencesrh.fr/ia-rh/ia-rh-pour-pme.html</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://competencesrh.fr/ia-rh/ia-rh-pour-responsable-rh.html</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://competencesrh.fr/ia.html</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://competencesrh.fr/ia/fondamentaux.html</loc><lastmod>2026-08-04</lastmod><priority>0.7</priority></url>
   <url><loc>https://competencesrh.fr/ia/ia-rh-cas-pratiques.html</loc><lastmod>2026-08-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://competencesrh.fr/ia/machine-learning-rh.html</loc><lastmod>2026-08-04</lastmod><priority>0.7</priority></url>
+  <url><loc>https://competencesrh.fr/ia/machine-learning-rh.html</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://competencesrh.fr/ia/python-rh.html</loc><lastmod>2026-08-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://competencesrh.fr/ia/recrutement-predictif.html</loc><lastmod>2026-09-10</lastmod><priority>0.7</priority></url>
+  <url><loc>https://competencesrh.fr/ia/recrutement-predictif.html</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://competencesrh.fr/ia/nettoyage-donnees-rh.html</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://competencesrh.fr/ia/nlp-donnees-non-structurees.html</loc><lastmod>2026-08-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://competencesrh.fr/ia/regression-lineaire.html</loc><lastmod>2026-08-04</lastmod><priority>0.7</priority></url>
+  <url><loc>https://competencesrh.fr/ia/regression-lineaire.html</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://competencesrh.fr/ia/processus-validation-rh.html</loc><lastmod>2026-08-04</lastmod><priority>0.7</priority></url>
   <url><loc>https://competencesrh.fr/ia/regles-validation-rh.html</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://competencesrh.fr/ia/fondations-ia-rh.html</loc><lastmod>2026-08-04</lastmod><priority>0.7</priority></url>
   <url><loc>https://competencesrh.fr/ia/limites-ia-rh.html</loc><lastmod>2026-08-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://competencesrh.fr/ia/ia-generative-rh.html</loc><lastmod>2026-08-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://competencesrh.fr/ia/llm-rh-fonctionnement.html</loc><lastmod>2026-08-14</lastmod><priority>0.7</priority></url>
-  <url><loc>https://competencesrh.fr/ia/ia-predictive-rh.html</loc><lastmod>2026-08-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://competencesrh.fr/ia/prompt-engineering-rh.html</loc><lastmod>2026-11-15</lastmod><priority>0.7</priority></url>
-  <url><loc>https://competencesrh.fr/ia/choisir-assistant-ia-rh.html</loc><lastmod>2026-11-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://competencesrh.fr/ia/ia-generative-rh.html</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://competencesrh.fr/ia/llm-rh-fonctionnement.html</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://competencesrh.fr/ia/ia-predictive-rh.html</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://competencesrh.fr/ia/prompt-engineering-rh.html</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://competencesrh.fr/ia/choisir-assistant-ia-rh.html</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   
   <url><loc>https://competencesrh.fr/semantic-search.html</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://competencesrh.fr/semantic-search/embeddings-rh.html</loc><lastmod>2026-08-04</lastmod><priority>0.7</priority></url>
@@ -97,8 +97,8 @@
   <url><loc>https://competencesrh.fr/automatisation/recrutement-automatise.html</loc><lastmod>2026-08-06</lastmod><priority>0.7</priority></url>
   <url><loc>https://competencesrh.fr/automatisation/cas-pratiques-pme.html</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://competencesrh.fr/automatisation/workflow-rh-pme.html</loc><lastmod>2026-08-04</lastmod><priority>0.6</priority></url>
-  <url><loc>https://competencesrh.fr/automatisation/processus-rh-formation.html</loc><lastmod>2026-08-04</lastmod><priority>0.6</priority></url>
-  <url><loc>https://competencesrh.fr/automatisation/entretiens-annuels-data.html</loc><lastmod>2026-08-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://competencesrh.fr/automatisation/processus-rh-formation.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://competencesrh.fr/automatisation/entretiens-annuels-data.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://competencesrh.fr/automatisation/automatisation-paie-pme.html</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://competencesrh.fr/automatisation/processus-rh-onboarding.html</loc><lastmod>2026-11-15</lastmod><priority>0.6</priority></url>
   
@@ -110,8 +110,8 @@
   <url><loc>https://competencesrh.fr/analyse-donnees-rh/statistiques-descriptives-rh.html</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
   <url><loc>https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-rh.html</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
   <url><loc>https://competencesrh.fr/analyse-donnees-rh/dataviz.html</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
-  <url><loc>https://competencesrh.fr/analyse-donnees-rh/reporting-vs-analyse-avancee.html</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url>
-  <url><loc>https://competencesrh.fr/analyse-donnees-rh/erreurs-analyse-rh.html</loc><lastmod>2026-10-08</lastmod><priority>0.6</priority></url>
+  <url><loc>https://competencesrh.fr/analyse-donnees-rh/reporting-vs-analyse-avancee.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://competencesrh.fr/analyse-donnees-rh/erreurs-analyse-rh.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://competencesrh.fr/analyse-donnees-rh/indicateurs-rh.html</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
   <url><loc>https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-excel-powerquery.html</loc><lastmod>2026-08-04</lastmod><priority>0.6</priority></url>
   <url><loc>https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-power-bi.html</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
