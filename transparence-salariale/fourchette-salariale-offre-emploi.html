@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fourchette salariale dans les offres d’emploi : obligations et méthode</title>
+  <meta name="description" content="Fourchette salariale dans une offre d’emploi : ce que dit la loi, comment fixer le minimum et le maximum, vérifier les salaires en place et rédiger l’annonce." />
+
+  <link rel="canonical" href="https://competencesrh.fr/transparence-salariale/fourchette-salariale-offre-emploi.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="CompétencesRH" />
+  <meta property="og:title" content="Fourchette salariale dans les offres d’emploi : obligations et méthode" />
+  <meta property="og:description" content="Fourchette salariale dans une offre d’emploi : ce que dit la loi, comment fixer le minimum et le maximum, vérifier les salaires en place et rédiger l’annonce." />
+  <meta property="og:url" content="https://competencesrh.fr/transparence-salariale/fourchette-salariale-offre-emploi.html" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Fourchette salariale dans les offres d’emploi : obligations et méthode" />
+  <meta name="twitter:description" content="Fourchette salariale dans une offre d’emploi : ce que dit la loi, comment fixer le minimum et le maximum, vérifier les salaires en place et rédiger l’annonce." />
+
+  <link rel="stylesheet" href="https://competencesrh.fr/style.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    .table-wrap {
+      overflow-x: auto;
+      margin: 2rem 0;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .92rem;
+      line-height: 1.55;
+      min-width: 640px;
+    }
+
+    .data-table caption {
+      text-align: left;
+      font-family: var(--font-head, 'Syne', sans-serif);
+      font-weight: 700;
+      margin-bottom: .75rem;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: .75rem .9rem;
+      border-bottom: 1px solid rgba(128, 128, 128, .25);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .data-table th {
+      font-family: var(--font-head, 'Syne', sans-serif);
+      font-weight: 700;
+    }
+
+    .data-example {
+      margin: 2rem 0;
+      padding: clamp(1.25rem, 4vw, 2.5rem);
+      border: 1px solid rgba(128, 128, 128, .35);
+      background: rgba(128, 128, 128, .06);
+    }
+
+    .data-example h3 {
+      margin-bottom: 1rem;
+    }
+
+    .data-example ul,
+    .data-content-list {
+      padding-left: 1.25rem;
+      line-height: 1.8;
+    }
+
+    .data-example li,
+    .data-content-list li {
+      margin-bottom: .65rem;
+    }
+
+    .data-note {
+      font-size: .9rem;
+      line-height: 1.7;
+      opacity: .8;
+    }
+
+    .data-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem 1.25rem;
+      margin-top: 1.5rem;
+      font-size: .9rem;
+      line-height: 1.7;
+    }
+
+    .data-summary a {
+      text-underline-offset: .2em;
+    }
+
+    .offer-details {
+      margin-top: 1rem;
+      line-height: 1.7;
+    }
+
+    .offer-details p + p {
+      margin-top: .65rem;
+    }
+
+    .data-faq-item {
+      margin-bottom: 2rem;
+    }
+
+    .data-faq-item h3 {
+      margin-bottom: .75rem;
+    }
+
+    section[id] {
+      scroll-margin-top: 6rem;
+    }
+
+    .breadcrumb {
+      font-size: .85rem;
+      opacity: .8;
+      margin-bottom: 1rem;
+    }
+
+    .breadcrumb a {
+      color: inherit;
+      text-underline-offset: .2em;
+    }
+
+    .data-steps {
+      counter-reset: etape;
+      list-style: none;
+      padding-left: 0;
+      margin: 2rem 0;
+    }
+
+    .data-steps > li {
+      counter-increment: etape;
+      position: relative;
+      padding: 1.25rem 0 1.25rem 3.5rem;
+      border-bottom: 1px solid rgba(128, 128, 128, .25);
+      line-height: 1.75;
+    }
+
+    .data-steps > li::before {
+      content: counter(etape, decimal-leading-zero);
+      position: absolute;
+      left: 0;
+      top: 1.25rem;
+      font-family: var(--font-head, 'Syne', sans-serif);
+      font-weight: 800;
+      opacity: .6;
+    }
+
+    .data-steps h3 {
+      margin-bottom: .5rem;
+    }
+
+    /* Bandeau de consentement */
+
+    #consent-banner {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 9999;
+      background: #000;
+      color: #fff;
+      padding: 1rem 1.5rem;
+      display: none;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+    }
+
+    #consent-banner a {
+      color: #ff6b35;
+    }
+
+    #consent-banner button {
+      font-family: inherit;
+      padding: 8px 16px;
+      cursor: pointer;
+      border: 1px solid #fff;
+      background: transparent;
+      color: #fff;
+    }
+
+    #consent-banner button#consent-accept {
+      background: #ff6b35;
+      border-color: #ff6b35;
+    }
+  </style>
+
+  <!-- DONNEES STRUCTUREES -->
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://competencesrh.fr/transparence-salariale/fourchette-salariale-offre-emploi.html#article",
+      "mainEntityOfPage": "https://competencesrh.fr/transparence-salariale/fourchette-salariale-offre-emploi.html",
+      "headline": "Comment définir et communiquer une fourchette salariale ?",
+      "description": "Fourchette salariale dans une offre d’emploi : ce que dit la loi, comment fixer le minimum et le maximum, vérifier les salaires en place et rédiger l’annonce.",
+      "inLanguage": "fr",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "author": {
+        "@type": "Organization",
+        "name": "CompétencesRH",
+        "url": "https://competencesrh.fr/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "CompétencesRH",
+        "url": "https://competencesrh.fr/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://competencesrh.fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Transparence salariale",
+          "item": "https://competencesrh.fr/transparence-salariale.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Fourchette salariale",
+          "item": "https://competencesrh.fr/transparence-salariale/fourchette-salariale-offre-emploi.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+</head>
+
+<body>
+
+  <!-- NAVIGATION PRINCIPALE -->
+
+  <nav class="nav" aria-label="Navigation principale">
+
+    <a href="https://competencesrh.fr/" class="nav-logo">
+      DATA<span>RH</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="https://competencesrh.fr/">Accueil</a></li>
+      <li><a href="https://competencesrh.fr/services.html">Consultant data RH</a></li>
+      <li><a href="https://competencesrh.fr/conseil-implementation-ia-rh.html">Conseil IA RH</a></li>
+      <li><a href="https://competencesrh.fr/data-rh.html">Data RH</a></li>
+      <li><a href="https://competencesrh.fr/automatisation.html">Automatisation</a></li>
+      <li><a href="https://competencesrh.fr/ia-rh.html">IA RH</a></li>
+      <li><a href="https://competencesrh.fr/realisations.html">Réalisations</a></li>
+      <li><a href="https://competencesrh.fr/blog.html">Blog</a></li>
+    </ul>
+
+    <a href="https://competencesrh.fr/contact.html" class="nav-cta">
+      Réserver un appel →
+    </a>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <header class="page-hero">
+
+    <nav class="breadcrumb" aria-label="Fil d’Ariane">
+      <a href="https://competencesrh.fr/">Accueil</a> ›
+      <a href="https://competencesrh.fr/transparence-salariale.html">
+        Transparence salariale
+      </a> ›
+      <span aria-current="page">Fourchette salariale</span>
+    </nav>
+
+    <div class="section-label">
+      // Guide pratique · Recrutement en PME · Mis à jour :
+      <time datetime="2026-12-28">28 décembre 2026</time>
+    </div>
+
+    <h1 class="page-title">
+      Comment définir et communiquer une fourchette salariale ?
+    </h1>
+
+    <p class="page-sub">
+      Une fourchette salariale dans une offre d’emploi s’adresse
+      à deux publics : les candidats, et vos salariés, qui la liront
+      aussi. Une bonne plage part donc du poste, se vérifie sur les
+      salaires en place, puis se défend en entretien.
+      Voici la règle actuelle, la méthode et des formulations
+      prêtes à adapter.
+    </p>
+
+  </header>
+
+  <main>
+
+    <!-- OBLIGATIONS REGLEMENTAIRES -->
+
+    <section class="section" id="obligation">
+      <div class="blog-article">
+
+        <h2 class="section-title">
+          Faut-il afficher le salaire dans une offre d’emploi ?
+        </h2>
+
+        <p class="article-text">
+          <strong>Aujourd’hui, non.</strong>
+          En France, l’affichage du salaire n’est pas une obligation
+          générale. Mais si vous annoncez une rémunération,
+          elle ne doit être ni fausse ni trompeuse.
+        </p>
+
+        <p class="article-text">
+          <strong>Le projet de loi n° 944 changerait la règle.</strong>
+          Déposé au Sénat le 10 septembre 2026, il n’est pas
+          encore adopté. Il prévoit :
+        </p>
+
+        <ul class="data-content-list">
+
+          <li>
+            une fourchette de rémunération dans toute offre diffusée
+            au public, avec les dispositions conventionnelles applicables ;
+          </li>
+
+          <li>
+            en l’absence d’offre d’emploi, par exemple lors d’une
+            cooptation sans annonce, une information écrite avant
+            ou pendant l’entretien ;
+          </li>
+
+          <li>
+            l’interdiction de demander au candidat sa rémunération
+            actuelle ou passée.
+          </li>
+
+        </ul>
+
+        <p class="article-text">
+          L’usage devance la loi : 68 % des offres cadres publiées
+          sur apec.fr au premier semestre 2026 affichaient une
+          rémunération, contre 47 % en 2019.
+          Pour replacer cette mesure parmi les autres, consultez
+          le guide de la
+          <a
+            href="https://competencesrh.fr/transparence-salariale.html"
+            class="link-white-underline"
+          >transparence salariale en PME</a>.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- METHODE DE CONSTRUCTION -->
+
+    <section class="section" id="methode">
+      <div class="blog-article">
+
+        <h2 class="section-title">
+          Définir la fourchette en cinq étapes
+        </h2>
+
+        <ol class="data-steps">
+
+          <li>
+
+            <h3>Partir du poste, pas du candidat idéal</h3>
+
+            <p class="article-text">
+              Listez les compétences indispensables, les responsabilités
+              et les contraintes. Un poste qui accepte « de deux à dix
+              ans d’expérience » cache souvent deux niveaux de recrutement,
+              donc deux offres.
+            </p>
+
+          </li>
+
+          <li>
+
+            <h3>Fixer le plancher</h3>
+
+            <p class="article-text">
+              Il doit respecter le Smic et le minimum conventionnel
+              du poste. Prenez ensuite le salaire que vous proposeriez
+              à une personne qui remplit tout juste les exigences.
+            </p>
+
+          </li>
+
+          <li>
+
+            <h3>Fixer le plafond</h3>
+
+            <p class="article-text">
+              C’est le montant maximal que vous accepteriez vraiment
+              de signer à l’embauche, pour un profil immédiatement
+              autonome. Ce n’est pas le salaire de fin de carrière
+              sur le poste.
+            </p>
+
+          </li>
+
+          <li>
+
+            <h3>Comparer la fourchette aux données du marché</h3>
+
+            <p class="article-text">
+              Vérifiez les rémunérations proposées pour des postes
+              comparables, en tenant compte du secteur, de la localisation,
+              du niveau de responsabilité et des compétences recherchées.
+              Croisez plusieurs sources : une annonce indique un salaire
+              proposé, pas forcément le salaire signé.
+            </p>
+
+          </li>
+
+          <li>
+
+            <h3>Écrire ce qui sépare le plancher du plafond</h3>
+
+            <p class="article-text">
+              Deux ou trois critères suffisent : maîtrise d’un outil,
+              expérience du secteur, autonomie. Sans critère écrit,
+              la position dans la fourchette dépendra du talent de
+              négociateur du candidat.
+            </p>
+
+          </li>
+
+        </ol>
+
+        <h3>Quelle largeur retenir ?</h3>
+
+        <p class="article-text">
+          La réglementation ne fixe pas d’amplitude standard.
+          Distinguez deux notions souvent confondues.
+          La <strong>bande salariale</strong> couvre toute la progression
+          dans un emploi : elle peut être large.
+          La <strong>fourchette d’embauche</strong> n’en est qu’une partie :
+          elle doit rester plus étroite.
+        </p>
+
+        <p class="article-text">
+          <strong>
+            Largeur (%) = (maximum − minimum) ÷ minimum × 100
+          </strong>
+        </p>
+
+        <p class="article-text">
+          À titre de repère méthodologique, une largeur supérieure
+          à 20 % peut justifier de vérifier si l’annonce ne couvre
+          pas plusieurs niveaux de responsabilité.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- COHERENCE SALARIALE INTERNE -->
+
+    <section class="section" id="coherence">
+      <div class="blog-article">
+
+        <h2 class="section-title">
+          Vérifier la cohérence avec les salariés en poste
+        </h2>
+
+        <p class="article-text">
+          C’est l’étape la plus souvent repoussée, et la plus délicate.
+          Avant de publier, placez les titulaires du poste et des emplois
+          comparables sur la fourchette envisagée.
+        </p>
+
+        <div class="data-example">
+
+          <p class="data-note">
+            Exemple fictif. Salaires de base bruts annuels, à temps plein.
+            Simulation d’ajustement hors cotisations patronales :
+            elle ne constitue pas un calcul de rattrapage juridiquement
+            obligatoire.
+          </p>
+
+          <p class="article-text">
+            Une PME de 90 salariés recrute un gestionnaire
+            administration des ventes. Quatre personnes occupent
+            déjà ce poste, à 27 400 €, 28 600 €, 29 500 € et 31 200 €.
+            Les candidats demandent davantage, et la direction
+            envisage d’annoncer 30 000 à 34 000 €.
+          </p>
+
+          <div class="table-wrap">
+
+            <table class="data-table">
+
+              <caption>
+                Deux fourchettes comparées aux salaires en place
+              </caption>
+
+              <thead>
+                <tr>
+                  <th scope="col">Fourchette annoncée</th>
+                  <th scope="col">Largeur</th>
+                  <th scope="col">Salariés sous le plancher</th>
+                  <th scope="col">
+                    Hausse de brut pour les amener au plancher
+                  </th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                <tr>
+                  <td>30 000 – 34 000 €</td>
+                  <td>13 %</td>
+                  <td>3 sur 4</td>
+                  <td>4 500 € brut par an</td>
+                </tr>
+
+                <tr>
+                  <td>28 500 – 32 000 €</td>
+                  <td>12 %</td>
+                  <td>1 sur 4</td>
+                  <td>1 100 € brut par an</td>
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <p class="article-text">
+            La première option peut être la bonne si le marché
+            l’impose, mais son coût dépasse le seul recrutement.
+            Relever les salariés au plancher ne suffit d’ailleurs pas :
+            une personne expérimentée se retrouverait payée comme
+            un débutant. La décision porte donc sur les cinq salaires,
+            pas sur un seul.
+          </p>
+
+        </div>
+
+        <p class="article-text">
+          Trois réponses sont possibles quand la fourchette
+          dépasse les salaires en place :
+        </p>
+
+        <ul class="data-content-list">
+
+          <li>
+            <strong>Corriger avant de publier</strong>,
+            si l’écart n’a pas de raison objective.
+          </li>
+
+          <li>
+            <strong>Programmer un rééquilibrage</strong>
+            lorsque les écarts sont licites, et en informer les personnes
+            concernées avant la parution de l’offre.
+            Une inégalité contraire au droit doit être traitée
+            sans attendre.
+          </li>
+
+          <li>
+            <strong>Expliquer la différence</strong>,
+            si le poste ouvert comporte réellement d’autres
+            exigences. Elles doivent alors figurer dans l’annonce.
+          </li>
+
+        </ul>
+
+        <p class="article-text">
+          Vérifiez aussi l’effet sur l’égalité entre les femmes
+          et les hommes. Des embauches négociées au cas par cas
+          creusent les différences au fil des années : le
+          <a
+            href="https://competencesrh.fr/analyse-donnees-rh/ecart-remuneration-categorie.html"
+            class="link-white-underline"
+          >calcul de l’écart de rémunération par catégorie</a>
+          permet de les repérer.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- REDACTION DE L'OFFRE D'EMPLOI -->
+
+    <section class="section" id="rediger">
+      <div class="blog-article">
+
+        <h2 class="section-title">
+          Rédiger la rémunération dans l’annonce
+        </h2>
+
+        <p class="article-text">
+          Le candidat doit pouvoir répondre à trois questions :
+          combien, pour quel temps de travail, et avec quoi en plus.
+          Annoncez le salaire de base en brut annuel,
+          et séparez toujours le variable.
+        </p>
+
+        <div class="table-wrap">
+
+          <table class="data-table">
+
+            <caption>Formulations à adapter</caption>
+
+            <thead>
+              <tr>
+                <th scope="col">Situation</th>
+                <th scope="col">Exemple de formulation</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td>Fixe seul</td>
+
+                <td>
+                  « 28 500 à 32 000 € brut par an, temps plein,
+                  selon l’expérience en administration des ventes
+                  et la maîtrise de l’ERP. »
+                </td>
+              </tr>
+
+              <tr>
+                <td>Fixe et variable</td>
+
+                <td>
+                  « Fixe de 34 000 à 38 000 € brut par an.
+                  Variable de 4 000 € à objectifs atteints,
+                  non garanti. »
+                </td>
+              </tr>
+
+              <tr>
+                <td>Temps partiel</td>
+
+                <td>
+                  « 22 800 à 25 600 € brut par an pour
+                  28 heures par semaine (28 500 à 32 000 €
+                  en équivalent temps plein sur une base
+                  de 35 heures). »
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+        <p class="article-text">
+          Évitez « selon profil » sans montant,
+          « jusqu’à 45 000 € » sans plancher, et le total qui
+          additionne fixe, prime exceptionnelle et mutuelle.
+          Mentionnez la convention collective et la classification
+          du poste : le projet de loi demanderait les dispositions
+          conventionnelles applicables.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- NEGOCIATION EN ENTRETIEN -->
+
+    <section class="section" id="entretien">
+      <div class="blog-article">
+
+        <h2 class="section-title">
+          Tenir la fourchette en entretien
+        </h2>
+
+        <h3>Le candidat demande plus que le maximum</h3>
+
+        <p class="article-text">
+          Dans une enquête de l’Apec de 2025 auprès de
+          600 entreprises ayant recruté des cadres
+          (hors entreprises de moins de 10 salariés),
+          76 % des entreprises interrogées déclaraient que les
+          candidats cadres pouvaient négocier au-delà de la
+          fourchette affichée. Si c’est systématique,
+          votre fourchette est mal calibrée.
+          Trois issues restent défendables : maintenir le plafond,
+          proposer un poste de niveau supérieur s’il existe vraiment,
+          ou réviser la fourchette pour tous les candidats.
+        </p>
+
+        <h3>Le candidat ne donne pas ses prétentions</h3>
+
+        <p class="article-text">
+          Ce n’est pas un motif d’écart. Présentez la fourchette
+          et demandez simplement : « Cette rémunération vous
+          convient-elle pour poursuivre ? »
+          Placez ensuite la personne selon vos critères,
+          pas selon son assurance.
+        </p>
+
+        <h3>La question du salaire actuel</h3>
+
+        <p class="article-text">
+          Supprimez-la dès maintenant des formulaires,
+          de l’outil de recrutement et des trames d’entretien.
+          Le Code du travail exige déjà que les questions aient
+          un lien direct et nécessaire avec l’emploi.
+          Les prétentions du candidat restent une question possible ;
+          ses anciens bulletins de paie n’ont pas à servir de référence.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- CONSIGNES AUX RECRUTEURS -->
+
+    <section class="section" id="consignes">
+      <div class="blog-article">
+
+        <h2 class="section-title">
+          Donner la même consigne à tous les recruteurs
+        </h2>
+
+        <p class="article-text">
+          Managers, cabinets et salariés qui cooptent doivent
+          donner la même information. Une fiche d’une page par
+          recrutement suffit :
+        </p>
+
+        <ul class="data-content-list">
+
+          <li>
+            la fourchette, le variable et les avantages,
+            dans les termes de l’annonce ;
+          </li>
+
+          <li>
+            les critères qui placent un candidat en bas,
+            au milieu ou en haut ;
+          </li>
+
+          <li>
+            les questions à proscrire pour préparer les futures
+            obligations, notamment celles qui portent sur
+            l’historique salarial ;
+          </li>
+
+          <li>
+            la personne qui autorise une exception,
+            et la raison écrite à conserver.
+          </li>
+
+        </ul>
+
+        <p class="article-text">
+          Joignez cette fiche au contrat avec le cabinet.
+          Pour une cooptation sans annonce, envoyez la
+          fourchette par écrit au candidat avant l’entretien.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- CHECKLIST AVANT PUBLICATION -->
+
+    <section class="section" id="controle">
+      <div class="blog-article">
+
+        <h2 class="section-title">
+          À contrôler avant de publier
+        </h2>
+
+        <ol class="data-content-list">
+
+          <li>
+            Le plancher respecte le Smic et le minimum conventionnel.
+          </li>
+
+          <li>
+            Vous signeriez réellement au plafond.
+          </li>
+
+          <li>
+            Les salaires en place ont été comparés,
+            et les cas sous le plancher sont traités.
+          </li>
+
+          <li>
+            Les critères de positionnement sont écrits.
+          </li>
+
+          <li>
+            Le fixe, le variable et le temps de travail sont distincts.
+          </li>
+
+          <li>
+            Managers et cabinets ont reçu la même fiche.
+          </li>
+
+        </ol>
+
+        <p class="article-text">
+          Si le troisième point révèle plusieurs écarts,
+          le sujet n’est plus l’annonce mais la politique salariale.
+          Nous pouvons
+          <a
+            href="https://competencesrh.fr/contact.html"
+            class="link-white-underline"
+          >examiner vos données de rémunération lors d’un échange de cadrage</a>.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- FAQ -->
+
+    <section class="section faq" id="faq">
+      <div class="blog-article">
+
+        <h2 class="section-title">
+          Questions fréquentes
+        </h2>
+
+        <div class="data-faq-item">
+
+          <h3>
+            Peut-on annoncer un salaire fixe au lieu d’une fourchette ?
+          </h3>
+
+          <p class="article-text">
+            Oui aujourd’hui. La directive européenne admet
+            la rémunération initiale ou sa fourchette ;
+            le projet français parle, lui, d’une fourchette.
+            Le texte définitif tranchera.
+          </p>
+
+        </div>
+
+        <div class="data-faq-item">
+
+          <h3>
+            Les petites entreprises seront-elles concernées ?
+          </h3>
+
+          <p class="article-text">
+            Le projet de loi, dans sa version déposée,
+            ne lie pas cette mesure à un effectif minimal.
+            À confirmer lors du vote.
+          </p>
+
+        </div>
+
+        <div class="data-faq-item">
+
+          <h3>
+            Un salarié en poste peut-il réclamer le salaire de l’annonce ?
+          </h3>
+
+          <p class="article-text">
+            L’annonce ne lui donne pas un droit automatique à ce
+            montant. Elle peut en revanche l’amener à demander
+            une explication, voire à contester une différence
+            avec un travail de valeur égale.
+            Préparez votre réponse avant la publication.
+          </p>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SOURCES -->
+
+    <section class="section" id="sources">
+      <div class="blog-article">
+
+        <h2 class="section-title">
+          Sources
+        </h2>
+
+        <ul class="data-content-list data-note">
+
+          <li>
+            <a
+              href="https://www.senat.fr/leg/pjl25-944.html"
+              class="link-white-underline"
+              rel="noopener"
+            >Sénat, projet de loi n° 944</a>,
+            article 4 ·
+            <a
+              href="https://www.senat.fr/dossier-legislatif/pjl25-944.html"
+              class="link-white-underline"
+            >suivi du dossier législatif</a>
+          </li>
+
+          <li>
+            <a
+              href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32023L0970"
+              class="link-white-underline"
+              rel="noopener"
+            >Directive (UE) 2023/970</a>,
+            article 5
+          </li>
+
+          <li>
+            <a
+              href="https://www.service-public.gouv.fr/entreprendre/vosdroits/F39133"
+              class="link-white-underline"
+              rel="noopener"
+            >Service-Public, préparer et diffuser une offre d’emploi</a>
+          </li>
+
+          <li>
+            Code du travail :
+            <a
+              href="https://code.travail.gouv.fr/code-du-travail/l5331-3"
+              class="link-white-underline"
+              rel="noopener"
+            >article L. 5331-3</a>,
+            annonces trompeuses, et
+            <a
+              href="https://code.travail.gouv.fr/code-du-travail/l1221-6"
+              class="link-white-underline"
+              rel="noopener"
+            >article L. 1221-6</a>,
+            informations demandées aux candidats, et
+            <a
+              href="https://code.travail.gouv.fr/code-du-travail/l3221-2"
+              class="link-white-underline"
+            >article L. 3221-2</a>,
+            égalité de rémunération
+          </li>
+
+          <li>
+            Apec :
+            <a
+              href="https://corporate.apec.fr/files/live/sites/corporate/files/Nos%20etudes/PDF/Transparence%20salariale.pdf"
+              class="link-white-underline"
+              rel="noopener"
+            >étude sur la transparence salariale (2025)</a>
+            et
+            <a
+              href="https://corporate.apec.fr/home/actus-medias/toutes-nos-actualites/barometre-2026-de-la-remuneration-des-cadres-moins-d-augmentation-et-un-pouvoir-d-achat-qui-recule.html"
+              class="link-white-underline"
+              rel="noopener"
+            >baromètre 2026 de la rémunération des cadres</a>
+          </li>
+
+        </ul>
+
+        <p class="data-note">
+          Informations générales, qui ne remplacent pas un conseil juridique.
+        </p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+
+    <div class="footer-left">
+      <span class="nav-logo">DATA<span>RH</span></span>
+      <p>L’intelligence RH par la donnée.</p>
+    </div>
+
+    <div class="footer-links">
+      <a href="https://competencesrh.fr/">Accueil</a>
+      <a href="https://competencesrh.fr/services.html">Services</a>
+      <a href="https://competencesrh.fr/lexique.html">Lexique IA</a>
+      <a href="https://competencesrh.fr/contact.html">Contact</a>
+    </div>
+
+    <div class="footer-copy">
+      © 2026 CompétencesRH. Tous droits réservés.
+    </div>
+
+  </footer>
+
+  <!-- CONSENTEMENT COOKIES -->
+
+  <div
+    id="consent-banner"
+    role="dialog"
+    aria-label="Consentement aux cookies"
+  >
+
+    <span>
+      Ce site utilise des cookies de mesure d'audience
+      (Google Analytics, Microsoft Clarity),
+      déposés uniquement avec votre accord.
+    </span>
+
+    <span>
+      <button id="consent-refuse" type="button">Refuser</button>
+      <button id="consent-accept" type="button">Accepter</button>
+    </span>
+
+  </div>
+
+  <script>
+  (function () {
+
+    var KEY = 'consent_mesure';
+
+    function loadTrackers() {
+
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){
+          (c[a].q=c[a].q||[]).push(arguments)
+        };
+        t=l.createElement(r);
+        t.async=1;
+        t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];
+        y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "ymacclcqrb");
+
+      var g = document.createElement('script');
+
+      g.async = true;
+      g.src = 'https://www.googletagmanager.com/gtag/js?id=G-3ZT1R1H6RV';
+
+      document.head.appendChild(g);
+
+      window.dataLayer = window.dataLayer || [];
+
+      window.gtag = function(){
+        dataLayer.push(arguments);
+      };
+
+      gtag('js', new Date());
+      gtag('config', 'G-3ZT1R1H6RV');
+
+    }
+
+    var banner = document.getElementById('consent-banner');
+    var choice = null;
+
+    try {
+      choice = localStorage.getItem(KEY);
+    } catch (e) {}
+
+    if (choice === 'oui') {
+      loadTrackers();
+    } else if (choice !== 'non') {
+      banner.style.display = 'flex';
+    }
+
+    document.getElementById('consent-accept').onclick = function () {
+
+      try {
+        localStorage.setItem(KEY, 'oui');
+      } catch (e) {}
+
+      banner.style.display = 'none';
+      loadTrackers();
+
+    };
+
+    document.getElementById('consent-refuse').onclick = function () {
+
+      try {
+        localStorage.setItem(KEY, 'non');
+      } catch (e) {}
+
+      banner.style.display = 'none';
+
+    };
+
+  })();
+  </script>
+
+  <script src="https://competencesrh.fr/main.js"></script>
+
+</body>
+</html>
