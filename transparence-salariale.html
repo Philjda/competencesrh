@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Transparence salariale en PME : obligations et préparation</title>
+  <meta name="description" content="Transparence salariale en PME : règles en France, calendrier, classification des emplois et cinq étapes pour préparer vos données RH et vos rémunérations." />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="CompétencesRH" />
+  <meta property="og:title" content="Transparence salariale en PME : obligations et préparation" />
+  <meta property="og:description" content="Transparence salariale en PME : règles en France, calendrier, classification des emplois et cinq étapes pour préparer vos données RH et vos rémunérations." />
+  <meta property="og:url" content="https://competencesrh.fr/transparence-salariale.html" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Transparence salariale en PME : obligations et préparation" />
+  <meta name="twitter:description" content="Transparence salariale en PME : règles en France, calendrier, classification des emplois et cinq étapes pour préparer vos données RH et vos rémunérations." />
+
+  <link rel="canonical" href="https://competencesrh.fr/transparence-salariale.html" />
+  <link rel="stylesheet" href="https://competencesrh.fr/style.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    section[id], h2[id], h3[id], div[id] {
+      scroll-margin-top: 6rem;
+    }
+
+    .breadcrumb {
+      font-size: .85rem;
+      opacity: .8;
+      margin-bottom: 1rem;
+    }
+
+    .breadcrumb a {
+      color: inherit;
+      text-underline-offset: .2em;
+    }
+
+    .data-note {
+      font-size: .9rem;
+      line-height: 1.7;
+      opacity: .8;
+    }
+
+    .page-hero .data-note {
+      margin-top: .9rem;
+    }
+
+    .data-content-list {
+      padding-left: 1.25rem;
+      line-height: 1.8;
+    }
+
+    .data-content-list li {
+      margin-bottom: .65rem;
+    }
+
+    .pillar-toc {
+      border: 1px solid rgba(128,128,128,.35);
+      padding: clamp(1.25rem,3vw,2rem);
+      margin: 0 0 2rem;
+    }
+
+    .pillar-toc h2 {
+      font-size: 1.15rem;
+      margin-bottom: .85rem;
+    }
+
+    .pillar-toc ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr));
+      gap: .55rem 2rem;
+      padding-left: 1.15rem;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .pillar-toc a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: .2em;
+    }
+
+    .legal-note {
+      border-left: 3px solid #ff6b35;
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0;
+      background: rgba(128,128,128,.08);
+      line-height: 1.7;
+    }
+
+    .data-example {
+      margin: 2rem 0;
+      padding: clamp(1.25rem,4vw,2.5rem);
+      border: 1px solid rgba(128,128,128,.35);
+      background: rgba(128,128,128,.06);
+    }
+
+    .data-example h3 {
+      margin-bottom: 1rem;
+    }
+
+    .data-steps {
+      counter-reset: etape;
+      list-style: none;
+      padding-left: 0;
+      margin: 2rem 0;
+    }
+
+    .data-steps > li {
+      counter-increment: etape;
+      position: relative;
+      padding: 1.25rem 0 1.25rem 3.5rem;
+      border-bottom: 1px solid rgba(128,128,128,.25);
+      line-height: 1.75;
+    }
+
+    .data-steps > li::before {
+      content: counter(etape,decimal-leading-zero);
+      position: absolute;
+      left: 0;
+      top: 1.25rem;
+      font-family: var(--font-head,'Syne',sans-serif);
+      font-weight: 800;
+      opacity: .6;
+    }
+
+    .data-steps h3 {
+      margin-bottom: .5rem;
+    }
+
+    .pillar-links {
+      border-top: 1px solid rgba(128,128,128,.25);
+      padding-top: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .pillar-links p {
+      margin: .55rem 0;
+      line-height: 1.65;
+    }
+
+    .data-faq-item {
+      margin-bottom: 2rem;
+    }
+
+    .data-faq-item h3 {
+      margin-bottom: .75rem;
+    }
+
+    .offer-details {
+      margin-top: 1rem;
+      line-height: 1.7;
+    }
+
+    #consent-banner {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 9999;
+      background: #000;
+      color: #fff;
+      padding: 1rem 1.5rem;
+      display: none;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      font-family: 'DM Mono', monospace;
+      font-size: .8rem;
+    }
+
+    #consent-banner a {
+      color: #ff6b35;
+    }
+
+    #consent-banner button {
+      font-family: inherit;
+      padding: 8px 16px;
+      cursor: pointer;
+      border: 1px solid #fff;
+      background: transparent;
+      color: #fff;
+    }
+
+    #consent-banner button#consent-accept {
+      background: #ff6b35;
+      border-color: #ff6b35;
+    }
+  </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://competencesrh.fr/transparence-salariale.html#article",
+      "mainEntityOfPage": "https://competencesrh.fr/transparence-salariale.html",
+      "headline": "Transparence salariale en PME : obligations, méthode et plan d’action",
+      "description": "Transparence salariale en PME : règles en France, calendrier, classification des emplois et cinq étapes pour préparer vos données RH et vos rémunérations.",
+      "inLanguage": "fr",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "author": {
+        "@type": "Organization",
+        "name": "CompétencesRH",
+        "url": "https://competencesrh.fr/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "CompétencesRH",
+        "url": "https://competencesrh.fr/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://competencesrh.fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Transparence salariale",
+          "item": "https://competencesrh.fr/transparence-salariale.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+
+<body>
+
+  <!-- NAVIGATION PRINCIPALE -->
+
+  <nav class="nav" aria-label="Navigation principale">
+
+    <a href="https://competencesrh.fr/" class="nav-logo">
+      DATA<span>RH</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="https://competencesrh.fr/">Accueil</a></li>
+      <li><a href="https://competencesrh.fr/services.html">Consultant data RH</a></li>
+      <li><a href="https://competencesrh.fr/conseil-implementation-ia-rh.html">Conseil IA RH</a></li>
+      <li><a href="https://competencesrh.fr/data-rh.html">Data RH</a></li>
+      <li><a href="https://competencesrh.fr/automatisation.html">Automatisation</a></li>
+      <li><a href="https://competencesrh.fr/ia-rh.html">IA RH</a></li>
+      <li><a href="https://competencesrh.fr/realisations.html">Réalisations</a></li>
+      <li><a href="https://competencesrh.fr/blog.html">Blog</a></li>
+    </ul>
+
+    <a href="https://competencesrh.fr/contact.html" class="nav-cta">
+      Réserver un appel →
+    </a>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <header class="page-hero">
+
+    <nav class="breadcrumb" aria-label="Fil d’Ariane">
+      <a href="https://competencesrh.fr/">Accueil</a>
+      › <span aria-current="page">Transparence salariale</span>
+    </nav>
+
+    <div class="section-label">
+      // Guide · DRH et dirigeants de PME
+    </div>
+
+    <h1 class="page-title">
+      Transparence salariale en PME : obligations, méthode et plan d’action
+    </h1>
+
+    <p class="page-sub">
+      Pour une PME, la transparence salariale ne se résume pas à afficher
+      une fourchette lors d’un recrutement. Il faut pouvoir comparer des
+      postes différents, mesurer les écarts de rémunération et expliquer
+      les décisions salariales. Voici ce qui s’applique en France et
+      comment préparer votre entreprise sans attendre les textes définitifs.
+    </p>
+
+    <p class="data-note">
+      Par CompétencesRH · Vérification réglementaire :
+      <time datetime="2026-12-28">28 décembre 2026</time>
+      · Secteur privé en France.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#preparer" class="btn-primary">
+        Voir le plan d’action RH →
+      </a>
+
+      <a href="#calendrier" class="btn-ghost">
+        Consulter les obligations
+      </a>
+    </div>
+
+  </header>
+
+  <main>
+
+    <!-- SOMMAIRE ET DEFINITION -->
+
+    <section class="section">
+      <div class="blog-article">
+
+        <nav class="pillar-toc" aria-labelledby="sommaire-titre">
+
+          <h2 id="sommaire-titre">Sommaire</h2>
+
+          <ul>
+            <li><a href="#definition">Définition et enjeux</a></li>
+            <li><a href="#calendrier">Obligations et calendrier</a></li>
+            <li><a href="#preparer">Plan d’action en cinq étapes</a></li>
+            <li><a href="#changements">Recrutement et embauche</a></li>
+            <li><a href="#categories">Classification et politique salariale</a></li>
+            <li><a href="#information">Droit à l’information et dialogue social</a></li>
+            <li><a href="#analyse">Reporting et correction des écarts</a></li>
+            <li><a href="#donnees">Données de paie et SIRH</a></li>
+            <li><a href="#agir">Accompagnement</a></li>
+            <li><a href="#faq">Questions fréquentes</a></li>
+          </ul>
+
+        </nav>
+
+        <h2 class="section-title" id="definition">
+          Qu’est-ce que la transparence salariale ?
+        </h2>
+
+        <p class="article-text">
+          La transparence salariale désigne l’ensemble des règles et
+          pratiques permettant de rendre la rémunération et ses critères
+          de fixation compréhensibles pour les salariés et les candidats.
+          Son objectif est notamment de renforcer l’égalité de rémunération
+          entre les femmes et les hommes pour un même travail ou un travail
+          de valeur égale.
+        </p>
+
+        <p class="article-text">
+          Elle n’implique pas de rendre publics les salaires individuels.
+          Dans une PME, le véritable enjeu est de disposer de données
+          fiables, de catégories de postes défendables et de critères
+          permettant d’expliquer les différences de salaire.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- CADRE JURIDIQUE -->
+    <!-- Le calendrier détaillé relève de l'article spécialisé. -->
+
+    <section class="section" id="calendrier">
+      <div class="blog-article">
+
+        <h2 class="section-title">
+          Quelles sont les obligations de transparence salariale en PME ?
+        </h2>
+
+        <p class="article-text">
+          Le droit français impose déjà l’égalité de rémunération pour un
+          même travail ou un travail de valeur égale (articles L. 3221-2
+          et suivants du Code du travail). Ce principe concerne tous les
+          employeurs, y compris les petites entreprises.
+        </p>
+
+        <p class="article-text">
+          La directive européenne (UE) 2023/970 devait être transposée
+          au plus tard le 7 juin 2026. En France, le projet de loi n° 944
+          a été déposé au Sénat le 10 septembre 2026. Au 28 décembre 2026,
+          le dossier législatif indique toujours une première lecture
+          au Sénat. Les nouvelles obligations françaises, leurs modalités
+          et leur calendrier restent donc susceptibles d’évoluer.
+        </p>
+
+        <div class="legal-note">
+
+          <strong>Point de vigilance pour 2027.</strong>
+          Le ministère du Travail confirme sur Egapro que l’Index de
+          l’égalité professionnelle est maintenu en 2027, avec les mêmes
+          modalités de publication et de déclaration. Pour les entreprises
+          concernées, l’échéance habituelle du 1<sup>er</sup> mars
+          reste à préparer.
+
+        </div>
+
+        <h3 id="effectif">
+          Que change l’effectif de votre entreprise ?
+        </h3>
+
+        <ul class="data-content-list">
+
+          <li>
+            <strong>Moins de 50 salariés :</strong>
+            pas d’Index obligatoire à ce seuil ; le principe d’égalité
+            s’applique déjà.
+          </li>
+
+          <li>
+            <strong>50 à 99 salariés :</strong>
+            Index actuel ; le projet français prévoit de nouveaux
+            indicateurs, avec des modalités adaptées.
+          </li>
+
+          <li>
+            <strong>100 salariés et plus :</strong>
+            Index actuel également. La directive prévoit un reporting
+            à des échéances qui varient selon l’effectif
+            (100, 150 et 250 salariés) ; le calendrier français reste
+            à confirmer.
+          </li>
+
+        </ul>
+
+        <p class="article-text">
+          Les futures règles concernant le recrutement et l’information
+          des salariés ne se limitent pas aux entreprises soumises au
+          reporting. Pour connaître les échéances précises et les
+          sanctions envisagées, consultez notre
+          <a
+            href="https://competencesrh.fr/blog/transparence-salariale-septembre-2026.html"
+            class="link-white-underline"
+          >analyse du projet de loi français sur la transparence salariale</a>.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- PLAN D'ACTION -->
+
+    <section class="section" id="preparer">
+      <div class="blog-article">
+
+        <h2 class="section-title">
+          Comment préparer votre PME en cinq étapes ?
+        </h2>
+
+        <p class="article-text">
+          Inutile d’attendre la promulgation pour engager les travaux.
+          Dans une PME, l’ordre des opérations est déterminant :
+          calculer des écarts à partir d’un référentiel de postes
+          incohérent oblige à recommencer toute l’analyse.
+        </p>
+
+        <ol class="data-steps">
+
+          <li>
+
+            <h3>Fiabiliser les données de paie</h3>
+
+            <p class="article-text">
+              Rassemblez les salaires de base, primes, variables,
+              avantages et données de temps de travail. Harmonisez
+              les intitulés de poste et vérifiez les données manquantes.
+            </p>
+
+            <p class="data-note">
+              <strong>Livrable :</strong>
+              un fichier de rémunération contrôlé.
+            </p>
+
+          </li>
+
+          <li>
+
+            <h3>Construire les catégories de postes</h3>
+
+            <p class="article-text">
+              Comparez les exigences des emplois à partir de critères
+              objectifs. Documentez les regroupements et associez
+              les parties prenantes concernées.
+            </p>
+
+            <p class="data-note">
+              <strong>Livrable :</strong>
+              une cartographie des emplois argumentée.
+            </p>
+
+          </li>
+
+          <li>
+
+            <h3>Mesurer les écarts de rémunération</h3>
+
+            <p class="article-text">
+              Comparez les rémunérations sur des bases cohérentes,
+              par catégorie et par composante. Identifiez les
+              situations atypiques avant de conclure.
+            </p>
+
+            <p class="data-note">
+              <strong>Livrable :</strong>
+              un diagnostic chiffré et documenté.
+            </p>
+
+          </li>
+
+          <li>
+
+            <h3>Identifier les justifications et les corrections</h3>
+
+            <p class="article-text">
+              Vérifiez les critères appliqués, examinez les différences
+              inexpliquées, estimez les coûts des corrections nécessaires
+              et définissez les priorités.
+            </p>
+
+            <p class="data-note">
+              <strong>Livrable :</strong>
+              un plan de correction et de suivi.
+            </p>
+
+          </li>
+
+          <li>
+
+            <h3>Préparer les managers et les circuits d’information</h3>
+
+            <p class="article-text">
+              Formalisez les règles de recrutement, les critères de
+              progression des rémunérations et le traitement confidentiel
+              des demandes des salariés.
+            </p>
+
+            <p class="data-note">
+              <strong>Livrable :</strong>
+              des procédures RH et des supports pour les managers.
+            </p>
+
+          </li>
+
+        </ol>
+
+        <h3 id="erreurs">Deux erreurs à éviter</h3>
+
+        <p class="article-text">
+          Ne reprenez pas automatiquement les coefficients conventionnels
+          comme catégories de comparaison. Ne considérez pas un bon score
+          d’Index comme une preuve d’absence d’inégalités dans votre
+          entreprise.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- BRANCHE 1 : RECRUTEMENT -->
+
+    <section class="section" id="changements">
+      <div class="blog-article">
+
+        <h2 class="section-title">
+          Transparence salariale et recrutement
+        </h2>
+
+        <p class="article-text">
+          Le projet français prévoit une fourchette de rémunération
+          dans les annonces publiées et, sans annonce, une information
+          écrite avant ou pendant l’entretien. Il prévoit également
+          de ne plus demander la rémunération actuelle ou passée du
+          candidat. Ces mesures ne sont pas encore applicables en France.
+        </p>
+
+        <p class="article-text">
+          Pour une PME, la difficulté est moins de renseigner une
+          fourchette que de la rendre cohérente avec les salaires
+          existants. Comparez la plage envisagée aux rémunérations
+          des titulaires du poste. Adaptez les formulaires ATS,
+          les guides d’entretien et les consignes données aux
+          cabinets de recrutement, y compris en cas de cooptation.
+          Distinguez enfin les prétentions du candidat de son
+          historique salarial.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- BRANCHE 2 : CLASSIFICATION ET POLITIQUE SALARIALE -->
+
+    <section class="section" id="categories">
+      <div class="blog-article">
+
+        <h2 class="section-title">
+          Classification des emplois et politique salariale
+        </h2>
+
+        <p class="article-text">
+          Deux métiers différents peuvent être de valeur égale.
+          La directive retient quatre dimensions essentielles pour
+          comparer les exigences des emplois : les compétences,
+          les efforts, les responsabilités et les conditions de
+          travail. Il faut évaluer le poste, non la personne qui
+          l’occupe ni sa rémunération actuelle.
+        </p>
+
+        <p class="article-text">
+          Une grille salariale peut ensuite associer des plages de
+          rémunération aux catégories d’emplois. L’expérience utile,
+          l’ancienneté ou la performance peuvent être examinées comme
+          facteurs explicatifs, à condition d’être pertinents,
+          documentés et non discriminatoires. Rien ne garantit qu’un
+          écart est justifié simplement parce qu’il existe depuis
+          longtemps. L’objectif n’est pas d’imposer un salaire
+          identique à tous, mais de pouvoir expliquer les différences.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- BRANCHE 3 : DROIT A L'INFORMATION -->
+
+    <section class="section" id="information">
+      <div class="blog-article">
+
+        <h2 class="section-title">
+          Droit à l’information des salariés et dialogue social
+        </h2>
+
+        <p class="article-text">
+          Le projet français prévoit que les salariés puissent demander
+          leur niveau de rémunération et les moyennes par sexe de leur
+          catégorie. Le délai de réponse ne pourrait excéder deux mois.
+          Le projet prévoit aussi une information annuelle sur ce droit
+          et l’interdiction des clauses empêchant un salarié de communiquer
+          sa propre rémunération.
+        </p>
+
+        <p class="article-text">
+          Dans une petite équipe, publier une moyenne peut révéler
+          indirectement un salaire individuel. Il faut donc préparer
+          un circuit de réponse, vérifier les risques de réidentification
+          et former les managers avant toute communication.
+          Le seuil de confidentialité envisagé reste à définir par décret.
+        </p>
+
+        <p class="article-text">
+          À approfondir :
+          <a
+            href="https://competencesrh.fr/blog/rgpd-salaires-moyennes-anonymes.html"
+            class="link-white-underline"
+          >RGPD et salaires : communiquer des moyennes sans identifier les salariés</a>.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- BRANCHE 4 : REPORTING ET CORRECTION DES ECARTS -->
+
+    <section class="section" id="analyse">
+      <div class="blog-article">
+
+        <h2 class="section-title">
+          Reporting et correction des écarts de rémunération
+        </h2>
+
+        <p class="article-text">
+          La directive prévoit sept indicateurs, dont la comparaison
+          des rémunérations dans les catégories de travail de valeur
+          égale, en distinguant notamment le salaire de base et les
+          composantes variables ou complémentaires. Notre article sur
+          <a
+            href="https://competencesrh.fr/blog/transparence-salariale-7-indicateurs-strategie.html"
+            class="link-white-underline"
+          >les sept indicateurs de transparence salariale</a>
+          détaille leur portée.
+        </p>
+
+        <p class="article-text">
+          <strong>Le seuil de 5 % :</strong>
+          la directive prévoit, pour les employeurs soumis au reporting,
+          une évaluation conjointe lorsque les conditions cumulatives
+          de l’article 10 sont réunies : écart moyen d’au moins 5 %
+          dans une catégorie, absence de justification objective non
+          sexiste et absence de correction dans les six mois suivant
+          la déclaration. Un écart inférieur à 5 % n’est pas pour
+          autant acceptable s’il est discriminatoire ; voici la méthode pour
+          <a
+            href="https://competencesrh.fr/analyse-donnees-rh/ecart-remuneration-categorie.html"
+            class="link-white-underline"
+          >calculer les écarts de rémunération par catégorie</a>.
+        </p>
+
+        <p class="article-text">
+          <strong>Rattrapage salarial :</strong>
+          identifiez les situations qui nécessitent une correction,
+          puis simulez leur impact sur la masse salariale et les charges
+          employeur. Un budget uniforme ne remplace pas l’examen des
+          situations individuelles.
+        </p>
+
+        <p class="article-text">
+          <strong>Risques :</strong>
+          les obligations d’égalité sont déjà applicables, et le projet
+          français prévoit de nouvelles sanctions et des évolutions
+          des règles probatoires. Documentez les décisions et faites
+          examiner les situations litigieuses par un professionnel du droit.
+        </p>
+
+        <!-- CAS CLIENT PUBLIE SUR COMPETENCESRH -->
+
+        <div class="data-example" id="exemple">
+
+          <h3>
+            Un cas client : quand un Index de 87/100 ne suffit pas
+          </h3>
+
+          <p class="article-text">
+            Nous avons documenté sur CompétencesRH le cas d’une ETI
+            de 250 salariés dont l’Index était de 87/100. Lors des
+            négociations annuelles, les représentants du personnel
+            ont pourtant soulevé des différences salariales dans un service.
+          </p>
+
+          <p class="article-text">
+            L’analyse de la distribution des rémunérations a révélé
+            quatre anomalies, dont une concentration des rémunérations
+            variables sur certains profils et un sous-positionnement
+            de salariés comparables. Ce cas illustre un enjeu commun
+            aux PME et aux ETI : une moyenne rassurante peut masquer
+            des situations qui nécessitent un examen plus fin.
+          </p>
+
+          <p class="article-text">
+            <a
+              href="https://competencesrh.fr/analyse-donnees-rh/equite-salariale.html"
+              class="link-white-underline"
+            >Lire le cas client et la méthode d’analyse d’équité salariale</a>.
+          </p>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BRANCHE 5 : DONNEES ET SIRH -->
+
+    <section class="section" id="donnees">
+      <div class="blog-article">
+
+        <h2 class="section-title">
+          Données de paie et SIRH : êtes-vous prêt ?
+        </h2>
+
+        <p class="article-text">
+          La première étape consiste à recenser les composantes
+          de rémunération : fixe, primes, bonus, commissions,
+          avantages en nature et autres éléments éventuels.
+          Leur prise en compte dans les indicateurs réglementaires
+          dépendra des règles définitives.
+        </p>
+
+        <p class="article-text">
+          Ensuite, vérifiez que chaque rémunération est associée
+          à un poste correctement identifié, que les temps de
+          travail sont comparables et que les décisions salariales
+          peuvent être retracées. Dans une PME, ces informations
+          sont souvent réparties entre paie, SIRH et fichiers Excel.
+          Avant d’automatiser le reporting, mettez en place un
+          référentiel commun, des règles de calcul documentées
+          et des contrôles de confidentialité. Ces règles relèvent de la
+          <a
+            href="https://competencesrh.fr/data-rh/qualite-et-gouvernance-donnees-rh.html"
+            class="link-white-underline"
+          >qualité et gouvernance des données RH</a>.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- ACCOMPAGNEMENT ET CONVERSION -->
+
+    <section class="section" id="agir">
+      <div class="blog-article">
+
+        <h2 class="section-title">
+          Accompagnement à la transparence salariale pour les PME
+        </h2>
+
+        <p class="article-text">
+          Notre approche consiste à partir des données et des difficultés
+          concrètes de votre entreprise, plutôt que de proposer immédiatement
+          un nouvel outil. Un diagnostic peut permettre de déterminer
+          si vos catégories sont comparables, si vos rémunérations sont
+          correctement documentées et quelles analyses sont nécessaires.
+        </p>
+
+        <ul class="data-content-list">
+
+          <li>
+            Diagnostic des données de paie et du référentiel des emplois.
+          </li>
+
+          <li>
+            Appui méthodologique à la classification des postes.
+          </li>
+
+          <li>
+            Calcul et analyse des écarts de rémunération.
+          </li>
+
+          <li>
+            Construction d’indicateurs et d’un plan de suivi.
+          </li>
+
+        </ul>
+
+        <p class="data-note">
+          Le périmètre est défini lors d’un échange de cadrage.
+          Notre accompagnement Data RH ne remplace pas une consultation
+          juridique.
+        </p>
+
+        <div class="hero-actions">
+
+          <a
+            href="https://competencesrh.fr/contact.html"
+            class="btn-primary"
+          >
+            Échanger sur votre projet de transparence salariale →
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FAQ : 4 QUESTIONS -->
+
+    <section class="section faq" id="faq">
+      <div class="blog-article">
+
+        <h2 class="section-title">
+          Questions fréquentes
+        </h2>
+
+        <div class="data-faq-item">
+
+          <h3>
+            Une PME de moins de 50 salariés est-elle concernée ?
+          </h3>
+
+          <p class="article-text">
+            Oui pour l’égalité de rémunération, déjà obligatoire.
+            Les futures règles relatives au recrutement et à
+            l’information ne se limitent pas aux entreprises
+            soumises au reporting.
+          </p>
+
+        </div>
+
+        <div class="data-faq-item">
+
+          <h3>
+            L’Index de l’égalité professionnelle disparaît-il en 2027 ?
+          </h3>
+
+          <p class="article-text">
+            Non. Egapro confirme son maintien en 2027, dans les mêmes
+            conditions de publication et de déclaration.
+          </p>
+
+        </div>
+
+        <div class="data-faq-item">
+
+          <h3>
+            Faut-il rendre publics tous les salaires ?
+          </h3>
+
+          <p class="article-text">
+            Non. Il s’agit notamment de rendre les critères accessibles
+            et de fournir des informations comparatives dans le respect
+            de la confidentialité.
+          </p>
+
+        </div>
+
+        <div class="data-faq-item">
+
+          <h3>
+            Faut-il attendre la loi pour commencer ?
+          </h3>
+
+          <p class="article-text">
+            Non. La fiabilisation des données, la comparaison des postes
+            et l’analyse des écarts peuvent commencer dès maintenant.
+            Il faudra adapter les procédures aux textes définitifs.
+          </p>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SOURCES OFFICIELLES -->
+
+    <section class="section" id="sources">
+      <div class="blog-article">
+
+        <h2 class="section-title">
+          Sources officielles
+        </h2>
+
+        <p class="data-note">
+          Vérification du 28 décembre 2026.
+        </p>
+
+        <ul class="data-content-list data-note">
+
+          <li>
+            <a
+              href="https://www.legifrance.gouv.fr/codes/id/LEGIARTI000006902817"
+              class="link-white-underline"
+            >Légifrance — Code du travail, articles L. 3221-1 à L. 3221-10</a>.
+          </li>
+
+          <li>
+            <a
+              href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32023L0970"
+              class="link-white-underline"
+            >Directive (UE) 2023/970 du 10 mai 2023</a>,
+            articles 4 à 10 et 34.
+          </li>
+
+          <li>
+            <a
+              href="https://www.senat.fr/dossier-legislatif/pjl25-944.html"
+              class="link-white-underline"
+            >Sénat — dossier législatif du projet de loi n° 944</a>,
+            déposé le 10 septembre 2026 ;
+            <a
+              href="https://www.senat.fr/leg/pjl25-944.html"
+              class="link-white-underline"
+            >texte déposé au Sénat</a>.
+          </li>
+
+          <li>
+            <a
+              href="https://egapro.travail.gouv.fr/"
+              class="link-white-underline"
+            >Egapro — maintien de l’Index en 2027</a>.
+          </li>
+
+          <li>
+            <a
+              href="https://code.travail.gouv.fr/fiche-ministere-travail/index-de-legalite-professionnelle-calcul-et-questions-reponses"
+              class="link-white-underline"
+            >Code du travail numérique — Index de l’égalité professionnelle</a>,
+            fiche actualisée le 5 novembre 2026.
+          </li>
+
+        </ul>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+
+    <div class="footer-left">
+      <span class="nav-logo">DATA<span>RH</span></span>
+      <p>L’intelligence RH par la donnée.</p>
+    </div>
+
+    <div class="footer-links">
+      <a href="https://competencesrh.fr/">Accueil</a>
+      <a href="https://competencesrh.fr/services.html">Services</a>
+      <a href="https://competencesrh.fr/lexique.html">Lexique IA</a>
+      <a href="https://competencesrh.fr/contact.html">Contact</a>
+    </div>
+
+    <div class="footer-copy">
+      © 2026 CompétencesRH. Tous droits réservés.
+    </div>
+
+  </footer>
+
+  <!-- CONSENTEMENT COOKIES -->
+
+  <div
+    id="consent-banner"
+    role="dialog"
+    aria-label="Consentement aux cookies"
+  >
+
+    <span>
+      Ce site utilise des cookies de mesure d'audience
+      (Google Analytics, Microsoft Clarity), déposés uniquement
+      avec votre accord.
+    </span>
+
+    <span>
+      <button id="consent-refuse" type="button">Refuser</button>
+      <button id="consent-accept" type="button">Accepter</button>
+    </span>
+
+  </div>
+
+  <script>
+  (function () {
+
+    var KEY = 'consent_mesure';
+
+    function loadTrackers() {
+
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){
+          (c[a].q=c[a].q||[]).push(arguments)
+        };
+        t=l.createElement(r);
+        t.async=1;
+        t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];
+        y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "ymacclcqrb");
+
+      var g = document.createElement('script');
+      g.async = true;
+      g.src = 'https://www.googletagmanager.com/gtag/js?id=G-3ZT1R1H6RV';
+
+      document.head.appendChild(g);
+
+      window.dataLayer = window.dataLayer || [];
+
+      window.gtag = function(){
+        dataLayer.push(arguments);
+      };
+
+      gtag('js', new Date());
+      gtag('config', 'G-3ZT1R1H6RV');
+
+    }
+
+    var banner = document.getElementById('consent-banner');
+    var choice = null;
+
+    try {
+      choice = localStorage.getItem(KEY);
+    } catch (e) {}
+
+    if (choice === 'oui') {
+      loadTrackers();
+    } else if (choice !== 'non') {
+      banner.style.display = 'flex';
+    }
+
+    document.getElementById('consent-accept').onclick = function () {
+
+      try {
+        localStorage.setItem(KEY, 'oui');
+      } catch (e) {}
+
+      banner.style.display = 'none';
+      loadTrackers();
+
+    };
+
+    document.getElementById('consent-refuse').onclick = function () {
+
+      try {
+        localStorage.setItem(KEY, 'non');
+      } catch (e) {}
+
+      banner.style.display = 'none';
+
+    };
+
+  })();
+  </script>
+
+  <script src="https://competencesrh.fr/main.js"></script>
+
+</body>
+</html>
