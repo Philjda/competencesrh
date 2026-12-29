@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Grille salariale en PME : méthode, exemple et critères</title>
+
+  <meta name="description" content="Grille salariale en PME : choisir entre grille unique et bandes par métier, fixer minimum et maximum, placer les salaires réels et définir les critères." />
+
+  <link rel="canonical" href="https://competencesrh.fr/transparence-salariale/grille-salariale.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="CompétencesRH" />
+  <meta property="og:title" content="Grille salariale en PME : méthode, exemple et critères" />
+  <meta property="og:description" content="Grille salariale en PME : choisir entre grille unique et bandes par métier, fixer minimum et maximum, placer les salaires réels et définir les critères." />
+  <meta property="og:url" content="https://competencesrh.fr/transparence-salariale/grille-salariale.html" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Grille salariale en PME : méthode, exemple et critères" />
+  <meta name="twitter:description" content="Grille salariale en PME : choisir entre grille unique et bandes par métier, fixer minimum et maximum, placer les salaires réels et définir les critères." />
+
+  <link rel="stylesheet" href="https://competencesrh.fr/style.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    .table-wrap {
+      overflow-x: auto;
+      margin: 2rem 0;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .92rem;
+      line-height: 1.55;
+      min-width: 640px;
+    }
+
+    .data-table caption {
+      text-align: left;
+      font-family: var(--font-head, 'Syne', sans-serif);
+      font-weight: 700;
+      margin-bottom: .75rem;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: .75rem .9rem;
+      border-bottom: 1px solid rgba(128, 128, 128, .25);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .data-table th {
+      font-family: var(--font-head, 'Syne', sans-serif);
+      font-weight: 700;
+    }
+
+    .data-example {
+      margin: 2rem 0;
+      padding: clamp(1.25rem, 4vw, 2.5rem);
+      border: 1px solid rgba(128, 128, 128, .35);
+      background: rgba(128, 128, 128, .06);
+    }
+
+    .data-example h3 {
+      margin-bottom: 1rem;
+    }
+
+    .data-example ul,
+    .data-content-list {
+      padding-left: 1.25rem;
+      line-height: 1.8;
+    }
+
+    .data-example li,
+    .data-content-list li {
+      margin-bottom: .65rem;
+    }
+
+    .data-note {
+      font-size: .9rem;
+      line-height: 1.7;
+      opacity: .8;
+    }
+
+    .data-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem 1.25rem;
+      margin-top: 1.5rem;
+      font-size: .9rem;
+      line-height: 1.7;
+    }
+
+    .data-summary a {
+      text-underline-offset: .2em;
+    }
+
+    .offer-details {
+      margin-top: 1rem;
+      line-height: 1.7;
+    }
+
+    .offer-details p + p {
+      margin-top: .65rem;
+    }
+
+    .data-faq-item {
+      margin-bottom: 2rem;
+    }
+
+    .data-faq-item h3 {
+      margin-bottom: .75rem;
+    }
+
+    section[id] {
+      scroll-margin-top: 6rem;
+    }
+
+    .breadcrumb {
+      font-size: .85rem;
+      opacity: .8;
+      margin-bottom: 1rem;
+    }
+
+    .breadcrumb a {
+      color: inherit;
+      text-underline-offset: .2em;
+    }
+
+    .data-steps {
+      counter-reset: etape;
+      list-style: none;
+      padding-left: 0;
+      margin: 2rem 0;
+    }
+
+    .data-steps > li {
+      counter-increment: etape;
+      position: relative;
+      padding: 1.25rem 0 1.25rem 3.5rem;
+      border-bottom: 1px solid rgba(128, 128, 128, .25);
+      line-height: 1.75;
+    }
+
+    .data-steps > li::before {
+      content: counter(etape, decimal-leading-zero);
+      position: absolute;
+      left: 0;
+      top: 1.25rem;
+      font-family: var(--font-head, 'Syne', sans-serif);
+      font-weight: 800;
+      opacity: .6;
+    }
+
+    .data-steps h3 {
+      margin-bottom: .5rem;
+    }
+
+    /* Bandeau de consentement */
+
+    #consent-banner {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 9999;
+      background: #000;
+      color: #fff;
+      padding: 1rem 1.5rem;
+      display: none;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+    }
+
+    #consent-banner a {
+      color: #ff6b35;
+    }
+
+    #consent-banner button {
+      font-family: inherit;
+      padding: 8px 16px;
+      cursor: pointer;
+      border: 1px solid #fff;
+      background: transparent;
+      color: #fff;
+    }
+
+    #consent-banner button#consent-accept {
+      background: #ff6b35;
+      border-color: #ff6b35;
+    }
+  </style>
+
+  <!-- DONNEES STRUCTUREES -->
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://competencesrh.fr/transparence-salariale/grille-salariale.html#article",
+      "mainEntityOfPage": "https://competencesrh.fr/transparence-salariale/grille-salariale.html",
+      "headline": "Comment construire une grille salariale en PME ?",
+      "description": "Grille salariale en PME : choisir entre grille unique et bandes par métier, fixer minimum et maximum, placer les salaires réels et définir les critères.",
+      "inLanguage": "fr",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Organization",
+        "name": "CompétencesRH",
+        "url": "https://competencesrh.fr/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "CompétencesRH",
+        "url": "https://competencesrh.fr/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://competencesrh.fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Transparence salariale",
+          "item": "https://competencesrh.fr/transparence-salariale.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Grille salariale",
+          "item": "https://competencesrh.fr/transparence-salariale/grille-salariale.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+</head>
+
+<body>
+
+  <!-- NAVIGATION PRINCIPALE -->
+
+  <nav class="nav" aria-label="Navigation principale">
+
+    <a href="https://competencesrh.fr/" class="nav-logo">
+      DATA<span>RH</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="https://competencesrh.fr/">Accueil</a></li>
+      <li><a href="https://competencesrh.fr/services.html">Consultant data RH</a></li>
+      <li><a href="https://competencesrh.fr/conseil-implementation-ia-rh.html">Conseil IA RH</a></li>
+      <li><a href="https://competencesrh.fr/data-rh.html">Data RH</a></li>
+      <li><a href="https://competencesrh.fr/automatisation.html">Automatisation</a></li>
+      <li><a href="https://competencesrh.fr/ia-rh.html">IA RH</a></li>
+      <li><a href="https://competencesrh.fr/realisations.html">Réalisations</a></li>
+      <li><a href="https://competencesrh.fr/blog.html">Blog</a></li>
+    </ul>
+
+    <a href="https://competencesrh.fr/contact.html" class="nav-cta">
+      Réserver un appel →
+    </a>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <header class="page-hero">
+
+    <nav class="breadcrumb" aria-label="Fil d’Ariane">
+
+      <a href="https://competencesrh.fr/">Accueil</a> ›
+
+      <a href="https://competencesrh.fr/transparence-salariale.html">
+        Transparence salariale
+      </a> ›
+
+      <span aria-current="page">Grille salariale</span>
+
+    </nav>
+
+    <div class="section-label">
+      // Guide pratique · Politique salariale en PME · Mis à jour :
+      <time datetime="2026-12-29">29 décembre 2026</time>
+    </div>
+
+    <h1 class="page-title">
+      Comment construire une grille salariale en PME ?
+    </h1>
+
+    <p class="page-sub">
+      Une grille salariale en PME tient souvent sur une page :
+      quelques niveaux de postes, un minimum et un maximum
+      pour chacun, et des règles écrites pour passer de l’un à l’autre.
+
+      Le plus difficile n’est pas de la dessiner, mais d’y placer
+      les salaires réels. Voici la méthode, avec un exemple chiffré.
+    </p>
+
+  </header>
+
+  <main>
+
+    <!-- DEFINITION ET CADRE REGLEMENTAIRE -->
+
+    <section class="section" id="utilite">
+      <div class="blog-article">
+
+        <h2 class="section-title">
+          À quoi sert une grille salariale ?
+        </h2>
+
+        <p class="article-text">
+          Une grille salariale associe chaque niveau de poste à une
+          bande de rémunération. Elle sert à recruter sans créer
+          d’écart interne, à préparer les augmentations avec les mêmes
+          règles pour tous, et à expliquer un salaire à la personne
+          concernée.
+        </p>
+
+        <p class="article-text">
+          Elle se distingue de deux outils proches :
+        </p>
+
+        <ul class="data-content-list">
+
+          <li>
+            <strong>Les minima conventionnels</strong>
+            sont des planchers fixés par la branche.
+            Votre grille ne peut pas descendre en dessous,
+            ni sous le Smic.
+          </li>
+
+          <li>
+            <strong>La fourchette d’embauche</strong>
+            est la partie de la bande que vous annoncez pour
+            un recrutement. La méthode pour
+            <a
+              href="https://competencesrh.fr/transparence-salariale/fourchette-salariale-offre-emploi.html"
+              class="link-white-underline"
+            >fixer la fourchette d’une offre d’emploi</a>
+            fait l’objet d’un guide séparé.
+          </li>
+
+        </ul>
+
+        <p class="article-text">
+          Le Code du travail ne prévoit pas d’obligation générale
+          de créer une grille salariale interne, sous réserve
+          des dispositions conventionnelles ou contractuelles
+          applicables.
+
+          Le projet de loi sur la transparence des rémunérations,
+          toujours en première lecture au Sénat, n’impose pas
+          non plus une grille interne dans sa version déposée.
+        </p>
+
+        <p class="article-text">
+          L’article 6 de la directive (UE) 2023/970 prévoit en revanche
+          de rendre accessibles aux salariés les critères objectifs
+          de fixation et de progression des rémunérations.
+          Les États peuvent toutefois en dispenser les petites entreprises.
+
+          Le projet français vise également à mettre les bases
+          de calcul des rémunérations à la disposition des salariés.
+
+          Une grille accompagnée de critères écrits constitue
+          un moyen de s’y préparer, sans préjuger du texte définitif.
+
+          Les autres mesures sont présentées dans le guide de la
+          <a
+            href="https://competencesrh.fr/transparence-salariale.html"
+            class="link-white-underline"
+          >transparence salariale en PME</a>.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- CHOIX DU MODELE DE GRILLE -->
+
+    <section class="section" id="choix">
+      <div class="blog-article">
+
+        <h2 class="section-title">
+          Grille unique ou bandes par métier ?
+        </h2>
+
+        <div class="table-wrap">
+
+          <table class="data-table">
+
+            <caption>Trois modèles comparés</caption>
+
+            <thead>
+              <tr>
+                <th scope="col">Modèle</th>
+                <th scope="col">Avantage</th>
+                <th scope="col">Limite</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td>Grille unique</td>
+                <td>Simple à expliquer, comparaisons faciles</td>
+                <td>Peu adaptée aux métiers très demandés</td>
+              </tr>
+
+              <tr>
+                <td>Une grille par métier</td>
+                <td>Proche du marché</td>
+                <td>Cache les écarts entre métiers de valeur égale</td>
+              </tr>
+
+              <tr>
+                <td>
+                  <strong>Niveaux communs, bandes par exception</strong>
+                </td>
+                <td>Comparaisons possibles et souplesse encadrée</td>
+                <td>Chaque exception doit être justifiée</td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+        <p class="article-text">
+          <strong>Nous recommandons le troisième modèle.</strong>
+
+          Tous les postes partagent les mêmes niveaux.
+          Une famille de métiers ne reçoit une bande différente
+          que si des données de marché le démontrent.
+
+          L’exception s’écrit : métier concerné, source,
+          date et prochaine révision.
+
+          La tension du marché ne justifie pas à elle seule,
+          ni pour toujours, un écart entre des postes de valeur égale.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- ACTEURS, PERIMETRE ET GOUVERNANCE -->
+
+    <section class="section" id="cadrage">
+      <div class="blog-article">
+
+        <h2 class="section-title">
+          Qui participe, et sur quel périmètre ?
+        </h2>
+
+        <ul class="data-content-list">
+
+          <li>
+            <strong>La direction</strong>
+            fixe le budget et le positionnement par rapport au marché.
+          </li>
+
+          <li>
+            <strong>Les RH</strong>
+            classent les postes, préparent les données
+            et gardent la trace des choix.
+          </li>
+
+          <li>
+            <strong>Les managers</strong>
+            décrivent le travail réel.
+            Ils ne fixent pas les bandes de leur propre équipe.
+          </li>
+
+          <li>
+            <strong>Le CSE</strong>,
+            s’il existe, est associé tôt.
+            À partir de 50 salariés, vérifiez avec votre conseil
+            la consultation nécessaire avant l’application.
+          </li>
+
+        </ul>
+
+        <p class="article-text">
+          Couvrez toute l’entreprise dès le départ,
+          même avec une grille simple : une grille limitée
+          à un service ne permet pas de comparer les métiers.
+
+          Si vous avez plusieurs sites, partez d’une grille commune.
+          N’ajoutez une différence géographique que si le coût
+          de la vie ou le marché local la justifie,
+          et appliquez-la à tous les postes du site.
+        </p>
+
+        <p class="article-text">
+          Pour gérer la grille, un fichier Excel contrôlé
+          ou un référentiel dans le SIRH peut suffire.
+
+          Centralisez les bandes salariales et les critères
+          dans une version datée, conservez l’historique
+          des modifications et définissez les droits d’accès.
+
+          Séparez la grille du fichier nominatif des rémunérations,
+          réservé aux personnes habilitées.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- METHODE EN SIX ETAPES -->
+
+    <section class="section" id="methode">
+      <div class="blog-article">
+
+        <h2 class="section-title">
+          Construire la grille en six étapes
+        </h2>
+
+        <ol class="data-steps">
+
+          <li>
+
+            <h3>Fiabiliser les données de rémunération</h3>
+
+            <p class="article-text">
+              Vérifiez les intitulés de poste, les classifications
+              conventionnelles, le temps de travail, le salaire
+              fixe brut annuel, les primes et le variable.
+
+              Comparez les fixes sur une base annuelle brute
+              en équivalent temps plein, tout en conservant
+              séparément les montants réellement versés et
+              les autres composantes de rémunération.
+            </p>
+
+          </li>
+
+          <li>
+
+            <h3>Classer les postes par niveau</h3>
+
+            <p class="article-text">
+              Comparez les compétences, les efforts,
+              les responsabilités et les conditions de travail.
+
+              Évaluez le poste, sans regarder le salaire
+              de la personne qui l’occupe.
+
+              Quatre à six niveaux peuvent constituer un point
+              de départ pour une PME, selon la diversité
+              de ses emplois.
+            </p>
+
+          </li>
+
+          <li>
+
+            <h3>Fixer le point milieu de la bande</h3>
+
+            <p class="article-text">
+              Le point milieu (midpoint) est le salaire
+              de référence choisi pour une personne pleinement
+              autonome.
+
+              Il ne correspond pas nécessairement à la médiane
+              des salaires observés.
+
+              Croisez vos salaires actuels et des données
+              de marché comparables.
+
+              Si vous partez seulement de l’existant,
+              la grille reproduira ses écarts.
+            </p>
+
+          </li>
+
+          <li>
+
+            <h3>Définir le minimum et le maximum</h3>
+
+            <p class="article-text">
+              Le minimum rémunère une personne qui débute
+              dans le poste, le maximum une maîtrise complète
+              et durable.
+
+              La bande peut s’élargir avec le niveau,
+              car la progression y est plus longue.
+            </p>
+
+          </li>
+
+          <li>
+
+            <h3>Prévoir un léger chevauchement</h3>
+
+            <p class="article-text">
+              Le haut d’un niveau peut dépasser le bas du suivant.
+              Un expert reste ainsi mieux payé qu’un débutant
+              du niveau supérieur.
+
+              Si deux bandes se recouvrent presque entièrement,
+              elles n’en font qu’une.
+            </p>
+
+          </li>
+
+          <li>
+
+            <h3>Écrire les règles de progression</h3>
+
+            <p class="article-text">
+              Précisez ce qui fait avancer dans la bande
+              et ce qui fait changer de niveau.
+
+              Dans la bande, la maîtrise du poste évolue.
+              Pour changer de niveau, le contenu du poste
+              doit changer.
+            </p>
+
+          </li>
+
+        </ol>
+
+      </div>
+    </section>
+
+    <!-- EXEMPLE CHIFFRE -->
+
+    <section class="section" id="exemple">
+      <div class="blog-article">
+
+        <h2 class="section-title">
+          Exemple : la grille d’une PME de 90 salariés
+        </h2>
+
+        <div class="data-example">
+
+          <p class="data-note">
+            Exemple fictif. Salaires de base bruts annuels,
+            à temps plein.
+            Ces montants ne sont pas des références de marché.
+          </p>
+
+          <div class="table-wrap">
+
+            <table class="data-table">
+
+              <caption>Une grille commune à quatre niveaux</caption>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Niveau</th>
+                  <th scope="col">Postes types</th>
+                  <th scope="col">Minimum</th>
+                  <th scope="col">Point milieu</th>
+                  <th scope="col">Maximum</th>
+                  <th scope="col">Largeur</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+                  <td>1. Exécution</td>
+                  <td>Agent logistique, assistant</td>
+                  <td>24 000 €</td>
+                  <td>26 000 €</td>
+                  <td>28 000 €</td>
+                  <td>17 %</td>
+                </tr>
+
+                <tr>
+                  <td>2. Autonomie</td>
+                  <td>Gestionnaire ADV, technicien SAV</td>
+                  <td>27 000 €</td>
+                  <td>30 000 €</td>
+                  <td>33 000 €</td>
+                  <td>22 %</td>
+                </tr>
+
+                <tr>
+                  <td>3. Expertise</td>
+                  <td>Comptable confirmé, chef d’équipe</td>
+                  <td>32 000 €</td>
+                  <td>36 000 €</td>
+                  <td>40 000 €</td>
+                  <td>25 %</td>
+                </tr>
+
+                <tr>
+                  <td>4. Pilotage</td>
+                  <td>Responsable de service</td>
+                  <td>39 000 €</td>
+                  <td>45 000 €</td>
+                  <td>51 000 €</td>
+                  <td>31 %</td>
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <p class="article-text">
+            <strong>
+              Largeur (%) = (maximum − minimum) ÷ minimum × 100.
+            </strong>
+
+            Pour recruter un gestionnaire ADV, l’entreprise annonce
+            28 500 à 32 000 € : une partie seulement de la bande
+            du niveau 2.
+          </p>
+
+          <!-- COMPA-RATIO ET POSITIONNEMENT -->
+
+          <h3>Placer les salaires réels</h3>
+
+          <p class="article-text">
+            Le <strong>compa-ratio</strong> divise le salaire
+            par le point milieu de la bande :
+            1,00 signifie que le salaire correspond à cette référence.
+
+            Voici quatre situations du niveau 2.
+          </p>
+
+          <div class="table-wrap">
+
+            <table class="data-table">
+
+              <caption>Quatre salariés du niveau 2</caption>
+
+              <thead>
+
+                <tr>
+                  <th scope="col">Poste</th>
+                  <th scope="col">Salaire</th>
+                  <th scope="col">Compa-ratio</th>
+                  <th scope="col">Lecture</th>
+                  <th scope="col">Décision</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+                  <td>Technicien SAV</td>
+                  <td>26 200 €</td>
+                  <td>0,87</td>
+                  <td>Sous le minimum</td>
+                  <td>
+                    Vérifier le niveau du poste, puis prévoir 800 €
+                    de hausse pour atteindre le minimum
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Gestionnaire ADV, autonome</td>
+                  <td>27 400 €</td>
+                  <td>0,91</td>
+                  <td>Dans la bande, mais bas</td>
+                  <td>Expliquer ou corriger</td>
+                </tr>
+
+                <tr>
+                  <td>Gestionnaire ADV</td>
+                  <td>31 200 €</td>
+                  <td>1,04</td>
+                  <td>Proche du point milieu</td>
+                  <td>
+                    Positionnement cohérent avec la bande,
+                    sous réserve d’analyse
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Technicien SAV</td>
+                  <td>34 500 €</td>
+                  <td>1,15</td>
+                  <td>Au-dessus du maximum</td>
+                  <td>Vérifier le niveau et l’historique</td>
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <p class="article-text">
+            Le deuxième cas est le plus instructif :
+            le salaire est « dans la grille »,
+            donc l’écart peut passer inaperçu.
+
+            Pourtant, la position d’une personne autonome
+            mérite d’être comparée aux critères retenus
+            pour atteindre le point milieu.
+
+            Pour le dernier, une baisse du salaire contractuel
+            exigerait l’accord du salarié.
+
+            On vérifie d’abord si le poste relève du niveau 3,
+            puis on examine les règles d’évolution applicables
+            et les justifications objectives.
+          </p>
+
+        </div>
+
+        <p class="article-text">
+          Une fois les salaires placés, comparez la position
+          des femmes et des hommes dans chaque bande.
+
+          Si les unes sont regroupées en bas et les autres en haut,
+          recherchez les facteurs explicatifs :
+          c’est un signal à analyser, pas une preuve de discrimination.
+
+          Être dans la bande ne prouve pas l’équité salariale ;
+          être hors bande ne prouve pas une discrimination.
+
+          Le
+          <a
+            href="https://competencesrh.fr/analyse-donnees-rh/ecart-remuneration-categorie.html"
+            class="link-white-underline"
+          >calcul de l’écart par catégorie</a>
+          permet de mesurer cette différence
+          et de chiffrer les corrections.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- CRITERES DE PROGRESSION SALARIALE -->
+
+    <section class="section" id="criteres">
+      <div class="blog-article">
+
+        <h2 class="section-title">
+          Quels critères pour progresser dans la bande ?
+        </h2>
+
+        <p class="article-text">
+          Un critère est utile s’il est lié au poste,
+          observable et appliqué à tous.
+        </p>
+
+        <ul class="data-content-list">
+
+          <li>
+            <strong>À privilégier :</strong>
+            maîtrise des tâches décrites,
+            compétence supplémentaire réellement utilisée,
+            résultats évalués selon des règles écrites.
+          </li>
+
+          <li>
+            <strong>À encadrer :</strong>
+            l’ancienneté, qui peut désavantager les personnes
+            ayant interrompu leur carrière.
+            Précisez ce qu’elle récompense et jusqu’où.
+          </li>
+
+          <li>
+            <strong>À écarter :</strong>
+            le salaire précédent, la disponibilité supposée
+            ou l’habileté à négocier.
+          </li>
+
+        </ul>
+
+      </div>
+    </section>
+
+    <!-- DEPLOIEMENT ET ACTUALISATION -->
+
+    <section class="section" id="calendrier">
+      <div class="blog-article">
+
+        <h2 class="section-title">
+          Quand la lancer, la communiquer et la réviser ?
+        </h2>
+
+        <p class="article-text">
+          <strong>Le bon moment</strong>
+          se situe avant la campagne d’augmentations :
+          les premières corrections entrent alors
+          dans le budget de l’année.
+
+          Évitez de publier la grille avant d’avoir traité
+          les salaires sous le minimum.
+        </p>
+
+        <p class="article-text">
+          <strong>La communication</strong>
+          peut avancer par paliers.
+
+          Donnez d’abord à chacun son niveau, sa bande
+          et les critères de progression.
+
+          Ouvrez ensuite l’ensemble des bandes si les managers
+          savent y répondre.
+
+          Évitez la diffusion générale des salaires nominatifs,
+          sans préjudice des droits d’information et de
+          communication des salariés.
+        </p>
+
+        <p class="article-text">
+          <strong>La révision</strong>
+          est à prévoir chaque année, à titre de recommandation
+          de gestion.
+
+          Contrôlez aussi la grille après une hausse du Smic
+          ou des minima conventionnels, car elle peut faire
+          passer un minimum sous le plancher obligatoire.
+        </p>
+
+        <p class="article-text">
+          Pour commencer, prenez dix postes et placez leurs
+          salaires dans un tableau : les cas à examiner
+          apparaissent vite.
+
+          Si vous souhaitez un regard extérieur,
+          <a
+            href="https://competencesrh.fr/contact.html"
+            class="link-white-underline"
+          >présentez-nous votre projet de grille lors d’un échange de cadrage</a>.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- FAQ -->
+
+    <section class="section faq" id="faq">
+      <div class="blog-article">
+
+        <h2 class="section-title">
+          Questions fréquentes
+        </h2>
+
+        <div class="data-faq-item">
+
+          <h3>
+            Une petite entreprise a-t-elle besoin d’une grille ?
+          </h3>
+
+          <p class="article-text">
+            Dès que plusieurs personnes occupent des postes
+            comparables, une version simple aide à décider.
+
+            Trois niveaux et des critères écrits peuvent suffire.
+          </p>
+
+        </div>
+
+        <div class="data-faq-item">
+
+          <h3>
+            Peut-on reprendre la grille de la convention collective ?
+          </h3>
+
+          <p class="article-text">
+            Elle fixe des minima et une classification,
+            utiles comme point de départ.
+
+            Elle ne donne en général ni maximum,
+            ni règle de progression propre à votre entreprise.
+          </p>
+
+        </div>
+
+        <div class="data-faq-item">
+
+          <h3>Où placer les primes ?</h3>
+
+          <p class="article-text">
+            Construisez la grille sur le salaire de base
+            et décrivez le variable à part.
+
+            Contrôlez ensuite la rémunération totale :
+            c’est souvent là que les écarts réapparaissent.
+          </p>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SOURCES OFFICIELLES -->
+
+    <section class="section" id="sources">
+      <div class="blog-article">
+
+        <h2 class="section-title">
+          Sources
+        </h2>
+
+        <ul class="data-content-list data-note">
+
+          <li>
+            <a
+              href="https://www.senat.fr/leg/pjl25-944.html"
+              class="link-white-underline"
+              rel="noopener"
+            >Sénat, projet de loi n° 944</a>,
+
+            article 6 ·
+
+            <a
+              href="https://www.senat.fr/dossier-legislatif/pjl25-944.html"
+              class="link-white-underline"
+              rel="noopener"
+            >suivi du dossier législatif</a>
+          </li>
+
+          <li>
+            <a
+              href="https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32023L0970"
+              class="link-white-underline"
+              rel="noopener"
+            >Directive (UE) 2023/970</a>,
+            articles 4 et 6
+          </li>
+
+          <li>
+            Code du travail numérique :
+
+            <a
+              href="https://code.travail.gouv.fr/code-du-travail/l3221-2"
+              class="link-white-underline"
+              rel="noopener"
+            >article L. 3221-2</a>,
+            égalité de rémunération,
+
+            et
+
+            <a
+              href="https://code.travail.gouv.fr/code-du-travail/l3221-6"
+              class="link-white-underline"
+              rel="noopener"
+            >article L. 3221-6</a>,
+            critères et bases de calcul de la rémunération.
+          </li>
+
+        </ul>
+
+        <p class="data-note">
+          Informations générales, qui ne remplacent pas
+          un conseil juridique.
+        </p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+
+    <div class="footer-left">
+
+      <span class="nav-logo">DATA<span>RH</span></span>
+
+      <p>L’intelligence RH par la donnée.</p>
+
+    </div>
+
+    <div class="footer-links">
+
+      <a href="https://competencesrh.fr/">Accueil</a>
+      <a href="https://competencesrh.fr/services.html">Services</a>
+      <a href="https://competencesrh.fr/lexique.html">Lexique IA</a>
+      <a href="https://competencesrh.fr/contact.html">Contact</a>
+
+    </div>
+
+    <div class="footer-copy">
+      © 2026 CompétencesRH. Tous droits réservés.
+    </div>
+
+  </footer>
+
+  <!-- CONSENTEMENT COOKIES -->
+
+  <div
+    id="consent-banner"
+    role="dialog"
+    aria-label="Consentement aux cookies"
+  >
+
+    <span>
+      Ce site utilise des cookies de mesure d'audience
+      (Google Analytics, Microsoft Clarity),
+      déposés uniquement avec votre accord.
+    </span>
+
+    <span>
+      <button id="consent-refuse" type="button">Refuser</button>
+      <button id="consent-accept" type="button">Accepter</button>
+    </span>
+
+  </div>
+
+  <script>
+  (function () {
+
+    var KEY = 'consent_mesure';
+
+    function loadTrackers() {
+
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){
+          (c[a].q=c[a].q||[]).push(arguments)
+        };
+        t=l.createElement(r);
+        t.async=1;
+        t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];
+        y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "ymacclcqrb");
+
+      var g = document.createElement('script');
+
+      g.async = true;
+      g.src = 'https://www.googletagmanager.com/gtag/js?id=G-3ZT1R1H6RV';
+
+      document.head.appendChild(g);
+
+      window.dataLayer = window.dataLayer || [];
+
+      window.gtag = function(){
+        dataLayer.push(arguments);
+      };
+
+      gtag('js', new Date());
+      gtag('config', 'G-3ZT1R1H6RV');
+
+    }
+
+    var banner = document.getElementById('consent-banner');
+    var choice = null;
+
+    try {
+      choice = localStorage.getItem(KEY);
+    } catch (e) {}
+
+    if (choice === 'oui') {
+      loadTrackers();
+    } else if (choice !== 'non') {
+      banner.style.display = 'flex';
+    }
+
+    document.getElementById('consent-accept').onclick = function () {
+
+      try {
+        localStorage.setItem(KEY, 'oui');
+      } catch (e) {}
+
+      banner.style.display = 'none';
+      loadTrackers();
+
+    };
+
+    document.getElementById('consent-refuse').onclick = function () {
+
+      try {
+        localStorage.setItem(KEY, 'non');
+      } catch (e) {}
+
+      banner.style.display = 'none';
+
+    };
+
+  })();
+  </script>
+
+  <script src="https://competencesrh.fr/main.js"></script>
+
+</body>
+</html>
