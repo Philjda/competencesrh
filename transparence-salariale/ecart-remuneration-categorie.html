@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Calculez l'écart de rémunération femmes-hommes par catégorie de travail de valeur égale : formule, seuil de 5 %, exemple chiffré, rattrapage, Excel et Python.">
+
+  <title>Écart de rémunération par catégorie : calcul et seuil de 5 %</title>
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="canonical" href="https://competencesrh.fr/analyse-donnees-rh/ecart-remuneration-categorie.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    .table-wrap {
+      overflow-x: auto;
+      margin: 2rem 0;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .9rem;
+      line-height: 1.55;
+      min-width: 640px;
+    }
+
+    .data-table caption {
+      text-align: left;
+      font-family: var(--font-head);
+      font-weight: 700;
+      margin-bottom: .75rem;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: .7rem .8rem;
+      border-bottom: 1px solid rgba(128,128,128,.25);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .data-table th {
+      font-family: var(--font-head);
+      font-weight: 700;
+    }
+
+    .info-box {
+      margin: 2rem 0;
+      padding: 1.5rem 1.75rem;
+      border-left: 4px solid var(--accent);
+      background: rgba(128,128,128,.08);
+      border-radius: 8px;
+    }
+
+    .info-box p,
+    .info-box li {
+      line-height: 1.7;
+    }
+
+    .formula {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .code-block {
+      background: #1e1e2e;
+      color: #cdd6f4;
+      padding: 1.5rem;
+      border-radius: 10px;
+      font-family: var(--font-mono);
+      font-size: .82rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      margin: 1.5rem 0;
+    }
+
+    .code-block pre {
+      margin: 0;
+    }
+
+    .author-box {
+      margin-top: 4rem;
+      padding: 1.5rem 1.75rem;
+      border: 1px solid rgba(128,128,128,.25);
+      border-radius: 8px;
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://competencesrh.fr/analyse-donnees-rh/ecart-remuneration-categorie.html#article",
+        "headline": "Écart de rémunération par catégorie de travail de valeur égale : calcul, seuil de 5 % et méthode",
+        "description": "Calculez l'écart de rémunération femmes-hommes par catégorie de travail de valeur égale : formule, seuil de 5 %, exemple chiffré, rattrapage, Excel et Python.",
+        "inLanguage": "fr",
+        "mainEntityOfPage": "https://competencesrh.fr/analyse-donnees-rh/ecart-remuneration-categorie.html",
+        "datePublished": "2026-11-15",
+        "dateModified": "2026-12-29",
+        "author": {
+          "@type": "Organization",
+          "name": "CompétencesRH",
+          "url": "https://competencesrh.fr"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "CompétencesRH",
+          "url": "https://competencesrh.fr"
+        },
+        "about": [
+          {
+            "@type": "Thing",
+            "name": "Écart de rémunération entre les femmes et les hommes"
+          },
+          {
+            "@type": "Thing",
+            "name": "Directive (UE) 2023/970 sur la transparence des rémunérations"
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Accueil",
+            "item": "https://competencesrh.fr/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Analyse de données RH",
+            "item": "https://competencesrh.fr/analyse-donnees-rh.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Équité salariale",
+            "item": "https://competencesrh.fr/analyse-donnees-rh/equite-salariale.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "Écart de rémunération par catégorie",
+            "item": "https://competencesrh.fr/analyse-donnees-rh/ecart-remuneration-categorie.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://competencesrh.fr/analyse-donnees-rh/ecart-remuneration-categorie.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Comment calcule-t-on l'écart de rémunération dans une catégorie ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On compare les rémunérations moyennes des femmes et des hommes de la même catégorie : (moyenne H − moyenne F) / moyenne H × 100. On distingue le salaire de base, les composantes variables ou complémentaires et, pour le diagnostic interne, leur total. La méthode réglementaire française reste à confirmer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Que se passe-t-il si l'écart atteint 5 % ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "La directive prévoit une évaluation conjointe pour les employeurs soumis au reporting si un écart moyen d'au moins 5 % apparaît dans une catégorie, n'est pas objectivement justifié et n'a pas été corrigé dans les six mois suivant la déclaration. Le projet français prévoit des procédures adaptées à l'effectif et renvoie le seuil à un décret."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Peut-on utiliser les coefficients de la convention collective comme catégories ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Oui, comme point de départ. Il faut cependant vérifier que les postes regroupés présentent des exigences comparables selon des critères objectifs et non sexistes. Un coefficient ne suffit pas à démontrer leur valeur égale."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Que faire dans une catégorie à faible effectif ou non mixte ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "L'écart femmes-hommes n'est pas calculable si un des deux groupes est absent. Une catégorie mixte de faible effectif peut être analysée en interne, mais sa diffusion doit respecter la confidentialité et les futures modalités réglementaires."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+
+  <nav class="nav">
+    <a href="https://competencesrh.fr/" class="nav-logo">DATA<span>RH</span></a>
+
+    <ul class="nav-links">
+      <li><a href="https://competencesrh.fr/">Accueil</a></li>
+      <li><a href="https://competencesrh.fr/services.html">Consultant data RH</a></li>
+      <li><a href="https://competencesrh.fr/conseil-implementation-ia-rh.html">Conseil IA RH</a></li>
+      <li><a href="https://competencesrh.fr/data-rh.html" class="active" aria-current="page">Data RH</a></li>
+      <li><a href="https://competencesrh.fr/automatisation.html">Automatisation</a></li>
+      <li><a href="https://competencesrh.fr/ia-rh.html">IA RH</a></li>
+      <li><a href="https://competencesrh.fr/realisations.html">Réalisations</a></li>
+      <li><a href="https://competencesrh.fr/blog.html">Blog</a></li>
+    </ul>
+
+    <a href="https://competencesrh.fr/contact.html" class="nav-cta">Réserver un appel →</a>
+  </nav>
+
+  <section class="page-hero">
+
+    <div class="section-label">// Analyse de données RH · Équité salariale · Transparence</div>
+
+    <h1 class="page-title">
+      Écart de rémunération par catégorie de travail de valeur égale : le calcul pas à pas
+    </h1>
+
+    <p class="page-sub">
+      Calculer les écarts par catégorie, repérer le seuil de 5 % et préparer les correctifs : méthode, exemple chiffré, formules Excel et script Python.
+    </p>
+
+  </section>
+
+  <section class="section">
+
+    <article class="blog-article">
+
+      <p class="article-meta">// Par CompétencesRH, conseil Data &amp; IA RH · Mis à jour le 29 décembre 2026</p>
+
+      <p class="article-text">
+        Une entreprise peut afficher un écart salarial global modéré tout en présentant des différences importantes dans certaines catégories de postes. Le calcul par catégorie de travail de valeur égale permet de localiser ces écarts, d'en rechercher les causes et de construire un plan de correction. Il s'inscrit dans un
+        <a href="https://competencesrh.fr/transparence-salariale.html" class="link-white-underline">plan d'action pour la transparence salariale en PME</a>,
+        après la fiabilisation des données et la classification des emplois.
+      </p>
+
+      <div class="info-box">
+
+        <p><strong>L'essentiel</strong></p>
+
+        <p class="formula">
+          Écart (%) = (rémunération moyenne H − rémunération moyenne F) / rémunération moyenne H × 100
+        </p>
+
+        <p>
+          Calculez l'écart dans chaque catégorie de travail égal ou de valeur égale, en distinguant le salaire de base et les composantes variables ou complémentaires. Un écart brut constitue un signal d'analyse, pas une preuve automatique de discrimination.
+        </p>
+
+        <p>
+          <strong>Directive européenne :</strong> le seuil d'au moins 5 % intervient dans le déclenchement de l'évaluation conjointe des rémunérations, sous trois conditions cumulatives.
+          <strong>France :</strong> le projet de loi renvoie le seuil à un décret. Les modalités de calcul réglementaires restent à confirmer.
+        </p>
+
+      </div>
+
+      <h2 class="article-title">Trois niveaux de lecture à ne pas confondre</h2>
+
+      <ol class="article-text">
+
+        <li>
+          <strong>L'écart global :</strong> il reflète les différences de rémunération dans l'ensemble de l'entreprise, notamment celles liées à la répartition des métiers et des niveaux de responsabilité.
+        </li>
+
+        <li>
+          <strong>L'écart par catégorie :</strong> il compare les rémunérations de femmes et d'hommes accomplissant un travail égal ou de valeur égale.
+        </li>
+
+        <li>
+          <strong>Les écarts individuels et la dispersion :</strong> ils permettent d'examiner les situations atypiques et les critères de décision, dans le respect de la confidentialité.
+        </li>
+
+      </ol>
+
+      <p class="article-text">
+        Ces indicateurs sont complémentaires. Une moyenne proche de zéro peut masquer des situations individuelles injustifiées.
+      </p>
+
+      <!-- ÉTAPE 1 -->
+
+      <h2 class="article-title">Étape 1 : définir les catégories de postes de même valeur</h2>
+
+      <p class="article-text">
+        Le calcul ne peut être interprété correctement que si les catégories sont cohérentes. L'article 4 de la directive (UE) 2023/970 prévoit notamment quatre dimensions objectives : les compétences, les efforts, les responsabilités et les conditions de travail. On évalue les exigences du poste et non les qualités personnelles de son titulaire.
+      </p>
+
+      <p class="article-text">
+        La classification conventionnelle est un point de départ, pas une garantie de comparabilité. Deux métiers différents peuvent être de valeur égale. Documentez le référentiel, les critères et les rattachements avant d'examiner les salaires. Retrouvez la méthode de cotation dans notre page sur la
+        <a href="https://competencesrh.fr/transparence-salariale/classification-emplois.html" class="link-white-underline">classification des emplois de valeur égale</a>.
+      </p>
+
+      <!-- ÉTAPE 2 -->
+
+      <h2 class="article-title">Étape 2 : fiabiliser les données de rémunération</h2>
+
+      <p class="article-text">
+        Constituez un fichier couvrant une période annuelle commune. La directive prévoit un reporting fondé sur l'année civile précédente. Pour chaque salarié, recueillez au minimum :
+      </p>
+
+      <ul class="article-text">
+
+        <li>Un identifiant unique pseudonymisé, la catégorie de travail et le sexe utilisé pour l'indicateur.</li>
+
+        <li>Le salaire de base brut versé sur la période.</li>
+
+        <li>Les composantes complémentaires ou variables : primes, bonus, commissions, avantages en nature et autres éléments pertinents, conservés séparément.</li>
+
+        <li>La durée de travail de référence correspondant aux montants recueillis et les dates de présence sur la période.</li>
+
+      </ul>
+
+      <p class="article-text">
+        L'article 3 de la directive définit le niveau de rémunération à partir du brut annuel et de son équivalent horaire. Pour un diagnostic interne, le taux horaire facilite la comparaison des temps pleins et partiels. Le numérateur et le dénominateur doivent correspondre à la même période et au même périmètre : ne divisez pas une rémunération incluant des heures supplémentaires par une durée qui les exclut.
+      </p>
+
+      <p class="article-text">
+        Contrôlez les doublons, les rubriques de paie, les absences, les changements de catégorie, les entrées et sorties. Une valeur manquante n'est pas automatiquement nulle. Documentez les règles retenues et les cas à arbitrer ; ne créez pas d'exclusions arbitraires pour le futur reporting. Retrouvez notre démarche de
+        <a href="https://competencesrh.fr/data-rh/qualite-et-gouvernance-donnees-rh.html" class="link-white-underline">qualité et gouvernance des données RH</a>.
+      </p>
+
+      <!-- ÉTAPE 3 -->
+
+      <h2 class="article-title">Étape 3 : calculer l'écart dans chaque catégorie</h2>
+
+      <p class="article-text">
+        Pour chaque composante, calculez le taux horaire individuel puis la moyenne des taux de chaque groupe. Comparez les moyennes avec la formule suivante :
+      </p>
+
+      <p class="article-text formula">
+        Écart moyen (%) = (moyenne H − moyenne F) / moyenne H × 100
+      </p>
+
+      <p class="article-text">
+        Un résultat positif indique une moyenne masculine supérieure ; un résultat négatif indique l'inverse. Si l'un des groupes est absent, ou si la moyenne masculine servant de dénominateur est nulle, cet écart n'est pas calculable.
+      </p>
+
+      <p class="article-text">
+        L'article 9, paragraphe 1, point g, prévoit un indicateur par catégorie ventilé entre salaire de base et composantes complémentaires ou variables. Pour approfondir le diagnostic, calculez aussi l'écart sur la rémunération totale et un écart médian :
+      </p>
+
+      <p class="article-text formula">
+        Écart médian (%) = (médiane H − médiane F) / médiane H × 100
+      </p>
+
+      <p class="article-text">
+        La comparaison entre moyenne et médiane invite à examiner la dispersion et les valeurs atypiques. Elle ne suffit pas à établir l'origine d'un écart. La méthode proposée ici est préparatoire : l'assiette et les règles françaises définitives devront être appliquées lorsqu'elles seront fixées.
+      </p>
+
+      <!-- EXEMPLE CHIFFRÉ -->
+
+      <h2 class="article-title">Exemple chiffré : une PME de 78 salariés</h2>
+
+      <p class="article-text">
+        Supposons que cette entreprise fictive ait défini trois catégories après évaluation des emplois. Les montants sont des moyennes de rémunérations horaires individuelles brutes, base et variable comprises.
+      </p>
+
+      <div class="table-wrap">
+
+        <table class="data-table">
+
+          <caption>Écarts par catégorie (exemple fictif)</caption>
+
+          <thead>
+            <tr>
+              <th scope="col">Catégorie</th>
+              <th scope="col">Femmes</th>
+              <th scope="col">Hommes</th>
+              <th scope="col">Moyenne F</th>
+              <th scope="col">Moyenne H</th>
+              <th scope="col">Écart</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>A : techniciens et assistants de même valeur</td>
+              <td>12</td>
+              <td>18</td>
+              <td>17,60 €</td>
+              <td>18,10 €</td>
+              <td>2,8 %</td>
+            </tr>
+
+            <tr>
+              <td>B : chargés de clientèle</td>
+              <td>20</td>
+              <td>8</td>
+              <td>15,40 €</td>
+              <td>15,20 €</td>
+              <td>−1,3 %</td>
+            </tr>
+
+            <tr>
+              <td>C : ingénieurs et chefs de projet de même valeur</td>
+              <td>6</td>
+              <td>14</td>
+              <td>27,90 €</td>
+              <td>30,00 €</td>
+              <td><strong>7,0 %</strong></td>
+            </tr>
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <p class="article-text">
+        Catégorie C : (30,00 − 27,90) / 30,00 × 100 = 7,0 %. L'écart appelle une analyse des situations et des composantes de rémunération. Il ne démontre pas à lui seul une inégalité injustifiée.
+      </p>
+
+      <p class="article-text">
+        <strong>Le piège de l'écart global :</strong> en pondérant les moyennes de chaque catégorie par leurs effectifs, on obtient 18,07 € pour les femmes et 21,69 € pour les hommes, soit 16,7 % d'écart global. La composition des catégories influence ce résultat : les femmes sont davantage représentées dans la catégorie B, moins rémunérée, et moins présentes dans la catégorie C. L'écart global combine les différences entre catégories et celles à l'intérieur des catégories.
+      </p>
+
+      <h3 class="article-subtitle">Décomposer le fixe et le variable</h3>
+
+      <div class="table-wrap">
+
+        <table class="data-table">
+
+          <caption>Catégorie C : décomposition de la rémunération horaire</caption>
+
+          <thead>
+            <tr>
+              <th scope="col">Composante</th>
+              <th scope="col">Moyenne F</th>
+              <th scope="col">Moyenne H</th>
+              <th scope="col">Différence H − F</th>
+              <th scope="col">Écart</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Salaire de base</td>
+              <td>26,40 €</td>
+              <td>27,10 €</td>
+              <td>0,70 €</td>
+              <td>2,6 %</td>
+            </tr>
+
+            <tr>
+              <td>Primes et variable</td>
+              <td>1,50 €</td>
+              <td>2,90 €</td>
+              <td>1,40 €</td>
+              <td>48,3 %</td>
+            </tr>
+
+            <tr>
+              <td><strong>Total</strong></td>
+              <td><strong>27,90 €</strong></td>
+              <td><strong>30,00 €</strong></td>
+              <td><strong>2,10 €</strong></td>
+              <td><strong>7,0 %</strong></td>
+            </tr>
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <p class="article-text">
+        Les deux tiers de la différence horaire (1,40 € sur 2,10 €) se situent dans le variable. Avant d'augmenter systématiquement les salaires de base, vérifiez l'accès aux primes, leurs règles d'attribution, les objectifs fixés et les décisions prises. Cette décomposition permet de cibler les investigations, pas de conclure automatiquement à une discrimination.
+      </p>
+
+      <!-- ÉTAPE 4 -->
+
+      <h2 class="article-title">Étape 4 : interpréter le seuil de 5 %</h2>
+
+      <h3 class="article-subtitle">Ce que prévoit la directive européenne</h3>
+
+      <p class="article-text">
+        L'article 10 prévoit une évaluation conjointe avec les représentants du personnel pour les employeurs soumis au reporting lorsque trois conditions sont réunies :
+      </p>
+
+      <ol class="article-text">
+        <li>Un écart moyen d'au moins 5 % apparaît dans une catégorie de travailleurs.</li>
+
+        <li>L'employeur ne peut pas justifier cet écart par des critères objectifs et non sexistes.</li>
+
+        <li>Il n'a pas corrigé l'écart injustifié dans les six mois suivant la communication des données.</li>
+      </ol>
+
+      <h3 class="article-subtitle">Ce que prévoit le projet français</h3>
+
+      <p class="article-text">
+        Au 29 décembre 2026, le projet de loi n° 944, déposé au Sénat le 10 septembre 2026, est toujours en première lecture. Le Gouvernement annonce un seuil de 5 %, mais le texte déposé vise un écart supérieur à un pourcentage défini par décret : le seuil et ses modalités d'application restent donc à confirmer.
+      </p>
+
+      <p class="article-text">
+        Il prévoit des modalités de correction allégées pour les entreprises de 50 à 99 salariés. À partir de 100 salariés, il envisage notamment la justification des écarts, la consultation du CSE, les corrections et une éventuelle nouvelle déclaration dans les six mois, ou une procédure d'évaluation conjointe engagée directement. Ces dispositions restent à confirmer.
+      </p>
+
+      <p class="article-text">
+        Pour le diagnostic interne, on peut retenir une alerte en valeur absolue à partir de 5 %, dans les deux sens, sans arrondir le résultat avant comparaison. Ce choix prudent ne préjuge pas de la future méthodologie française.
+      </p>
+
+      <h3 class="article-subtitle">Comment agir lorsqu'un écart est identifié ?</h3>
+
+      <ol class="article-text">
+        <li>Vérifier le calcul et la qualité des données sources.</li>
+
+        <li>Vérifier les catégories sans modifier artificiellement leur périmètre.</li>
+
+        <li>Identifier les composantes de rémunération qui contribuent à l'écart.</li>
+
+        <li>Examiner les critères de décision et les situations individuelles comparables.</li>
+
+        <li>Documenter les écarts justifiés, les situations à approfondir et les corrections nécessaires.</li>
+      </ol>
+
+      <p class="article-text">
+        Des différences liées à l'expérience pertinente, aux compétences ou à la performance peuvent être objectivement justifiées, sous réserve d'une analyse de leur pertinence et de leur application non discriminatoire. Un ajustement statistique ne constitue pas, à lui seul, une justification juridique. En France, l'égalité de rémunération pour un travail égal ou de valeur égale est déjà applicable (article L. 3221-2 du Code du travail), y compris pour un écart inférieur à 5 %.
+      </p>
+
+      <!-- BUDGET DE RATTRAPAGE -->
+
+      <h2 class="article-title">Chiffrer le budget de rattrapage salarial</h2>
+
+      <p class="article-text">
+        Dans la catégorie C, supposons que trois situations individuelles injustifiées soient identifiées, nécessitant des hausses de 1 €, 1,50 € et 2 € par heure. Dans cette simulation, les six salariées sont à temps plein, avec une base annuelle théorique rémunérée de 1 820 heures (35 h × 52 semaines, distincte du temps de travail effectif). Les autres rémunérations restent inchangées.
+      </p>
+
+      <div class="table-wrap">
+
+        <table class="data-table">
+
+          <caption>Trois simulations de rattrapage — coût annuel récurrent fictif</caption>
+
+          <thead>
+            <tr>
+              <th scope="col">Scénario</th>
+              <th scope="col">Brut annuel</th>
+              <th scope="col">Coût employeur*</th>
+              <th scope="col">Écart résiduel</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Ramener mécaniquement l'écart à 5 %</td>
+              <td>6 552 €</td>
+              <td>9 304 €</td>
+              <td>5,0 %</td>
+            </tr>
+
+            <tr>
+              <td><strong>Corriger les trois situations identifiées</strong></td>
+              <td><strong>8 190 €</strong></td>
+              <td><strong>11 630 €</strong></td>
+              <td><strong>4,5 %</strong></td>
+            </tr>
+
+            <tr>
+              <td>Aligner mécaniquement les deux moyennes</td>
+              <td>22 932 €</td>
+              <td>32 563 €</td>
+              <td>0 %</td>
+            </tr>
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <p class="article-text" style="font-size:.9rem;opacity:.8;">
+        * Hypothèse illustrative de cotisations patronales de 42 % du brut, hors effets induits. Utilisez vos taux et règles de paie réels. Scénario ciblé : (1 + 1,50 + 2) × 1 820 = 8 190 € brut annuel.
+      </p>
+
+      <p class="article-text">
+        Descendre sous 5 % ne constitue pas une stratégie de mise en conformité. Le deuxième scénario répond aux trois situations identifiées, mais l'écart résiduel doit encore être expliqué et les autres situations examinées. Anticipez les effets sur les primes indexées, le coût des exercices suivants et les éventuels rappels de salaire. Intégrez ces simulations à votre
+        <a href="https://competencesrh.fr/analyse-donnees-rh/pilotage-masse-salariale.html" class="link-white-underline">pilotage de la masse salariale</a>.
+      </p>
+
+      <p class="article-text">
+        Pour éviter que les écarts se reforment, fixez des règles de progression dans une
+        <a href="https://competencesrh.fr/transparence-salariale/grille-salariale.html" class="link-white-underline">grille salariale</a>.
+      </p>
+
+      <!-- EXCEL -->
+
+      <h2 class="article-title">Calculer l'écart dans Excel</h2>
+
+      <p class="article-text">
+        Dans un tableau structuré nommé Paie, préparez une ligne unique par salarié, avec les colonnes Categorie, Sexe, Base_h, Variable_h et Total_h. Les taux horaires doivent être complets, numériques et contrôlés. Le tableau de synthèse ci-dessous utilise Total_h ; reproduisez-le en remplaçant cette colonne par Base_h puis Variable_h.
+      </p>
+
+      <div class="code-block"><pre>A2 : nom de la catégorie
+
+B2 : moyenne F
+=SIERREUR(MOYENNE.SI.ENS(Paie[Total_h];Paie[Categorie];A2;Paie[Sexe];"F");"")
+
+C2 : moyenne H
+=SIERREUR(MOYENNE.SI.ENS(Paie[Total_h];Paie[Categorie];A2;Paie[Sexe];"H");"")
+
+D2 : écart moyen
+=SI(ET(ESTNUM(B2);ESTNUM(C2);C2&gt;0);(C2-B2)/C2;"")
+
+E2 : alerte interne
+=SI(ESTNUM(D2);SI(ABS(D2)&gt;=5%;"À analyser";"");"Non calculable")
+
+F2 : médiane F
+=SIERREUR(MEDIANE(FILTRE(Paie[Total_h];(Paie[Categorie]=A2)*(Paie[Sexe]="F")));"")
+
+G2 : médiane H
+=SIERREUR(MEDIANE(FILTRE(Paie[Total_h];(Paie[Categorie]=A2)*(Paie[Sexe]="H")));"")
+
+H2 : écart médian
+=SI(ET(ESTNUM(F2);ESTNUM(G2);G2&gt;0);(G2-F2)/G2;"")
+
+I2 : effectif F
+=NB.SI.ENS(Paie[Categorie];A2;Paie[Sexe];"F")
+
+J2 : effectif H
+=NB.SI.ENS(Paie[Categorie];A2;Paie[Sexe];"H")
+
+K2 : alerte de confidentialité interne
+=SI(MIN(I2;J2)&lt;5;"Faible effectif";"")</pre></div>
+
+      <p class="article-text">
+        Formatez D et H en pourcentage sans modifier les valeurs sous-jacentes. FILTRE nécessite une version compatible, notamment Excel 365 ou Excel 2021. Contrôlez les effectifs et les valeurs manquantes avant calcul. Le repère interne de cinq personnes n'est pas un seuil légal de confidentialité. Pour automatiser les imports, consultez notre méthode de
+        <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-excel-powerquery.html" class="link-white-underline">tableau de bord Excel avec Power Query</a>.
+      </p>
+
+      <!-- PYTHON -->
+
+      <h2 class="article-title">Automatiser le calcul en Python</h2>
+
+      <p class="article-text">
+        Ce script de diagnostic utilise un CSV préparé à une ligne par salarié et par période, avec les colonnes <code>id</code>, <code>categorie</code>, <code>sexe</code> (F ou H), <code>base_annuelle</code>, <code>variable_annuelle</code> et <code>heures_annuelles</code>. Il nécessite pandas et numpy. Le fichier est pseudonymisé ; les montants sont en euros, le séparateur CSV est la virgule et les décimales utilisent le point. Un variable réellement nul doit être renseigné à zéro.
+      </p>
+
+      <p class="article-text">
+        Le script bloque les données invalides plutôt que de les éliminer silencieusement. Les ajustements de paie négatifs ou changements de catégorie nécessitent une préparation adaptée en amont. Il calcule six écarts, sur les trois composantes en moyenne et en médiane, et signale les faibles effectifs.
+      </p>
+
+      <div class="code-block"><pre>import pandas as pd
+import numpy as np
+
+df = pd.read_csv("remunerations.csv", dtype={"id": str})
+
+cles = ["id", "categorie", "sexe"]
+montants = ["base_annuelle", "variable_annuelle", "heures_annuelles"]
+requis = cles + montants
+
+if any(c not in df.columns for c in requis):
+    raise ValueError("Colonnes obligatoires manquantes.")
+
+if df.empty:
+    raise ValueError("Fichier vide.")
+
+for c in cles:
+    df[c] = df[c].astype("string").str.strip()
+
+for c in montants:
+    df[c] = pd.to_numeric(df[c], errors="coerce")
+
+invalides = (
+    df[cles].isna().any(axis=1)
+    | df[cles].eq("").any(axis=1)
+    | df["id"].duplicated(keep=False)
+    | ~df["sexe"].isin(["F", "H"])
+    | ~np.isfinite(df[montants]).all(axis=1)
+    | (df["heures_annuelles"] &lt;= 0)
+    | (df["base_annuelle"] &lt; 0)
+    | (df["variable_annuelle"] &lt; 0)
+)
+
+if invalides.any():
+    raise ValueError(
+        f"{invalides.sum()} ligne(s) à vérifier avant calcul."
+    )
+
+df["base_h"] = df["base_annuelle"] / df["heures_annuelles"]
+df["variable_h"] = df["variable_annuelle"] / df["heures_annuelles"]
+df["total_h"] = df["base_h"] + df["variable_h"]
+
+def ecart(g, col, stat):
+
+    f = g.loc[g.sexe == "F", col]
+    h = g.loc[g.sexe == "H", col]
+
+    if f.empty or h.empty:
+        return np.nan
+
+    vf, vh = getattr(f, stat)(), getattr(h, stat)()
+
+    if vh &lt;= 0 or not np.isfinite(vf) or not np.isfinite(vh):
+        return np.nan
+
+    return (vh - vf) / vh * 100
+
+lignes = []
+
+for cat, g in df.groupby("categorie"):
+
+    n_f = (g.sexe == "F").sum()
+    n_h = (g.sexe == "H").sum()
+
+    row = {
+        "categorie": cat,
+        "effectif_F": n_f,
+        "effectif_H": n_h
+    }
+
+    for comp in ["base", "variable", "total"]:
+        for stat in ["mean", "median"]:
+
+            nom = f"ecart_{stat}_{comp}_pct"
+            row[nom] = ecart(g, comp + "_h", stat)
+
+    # Alerte interne dans les deux sens.
+    # Aucun arrondi avant la comparaison au seuil.
+
+    v = row["ecart_mean_total_pct"]
+
+    row["alerte_5pct"] = (
+        abs(v) &gt;= 5 if pd.notna(v) else pd.NA
+    )
+
+    row["petit_effectif"] = min(n_f, n_h) &lt; 5
+
+    lignes.append(row)
+
+res = pd.DataFrame(lignes)
+
+# Arrondir uniquement à l'affichage.
+
+print(
+    res.to_string(
+        index=False,
+        float_format=lambda x: f"{x:.2f}"
+    )
+)</pre></div>
+
+      <p class="article-text">
+        L'alerte sur le total est un repère de pilotage interne, non une qualification réglementaire. Les écarts sur la base et le variable doivent être examinés séparément. Un résultat NaN indique une absence de calcul, et non un écart nul. Ne diffusez pas les sorties brutes hors du périmètre habilité. Pour approfondir, voir
+        <a href="https://competencesrh.fr/ia/python-rh.html" class="link-white-underline">Python pour les RH</a>.
+      </p>
+
+      <!-- CONFIDENTIALITÉ -->
+
+      <h2 class="article-title">Confidentialité et pièges à éviter</h2>
+
+      <ul class="article-text">
+
+        <li>
+          <strong>Petits effectifs :</strong> une seule rémunération peut fortement modifier la moyenne. Vérifiez le risque de réidentification, même dans un tableau agrégé.
+        </li>
+
+        <li>
+          <strong>Catégories non mixtes :</strong> l'écart entre les deux groupes n'est pas calculable. Analysez autrement la situation, notamment la répartition des emplois.
+        </li>
+
+        <li>
+          <strong>Données individuelles :</strong> limitez les accès aux personnes habilitées, séparez la table d'identification et définissez les règles de conservation.
+        </li>
+
+        <li>
+          <strong>Comparabilité :</strong> conservez la méthode, les périmètres et les versions pour pouvoir reproduire les calculs.
+        </li>
+
+      </ul>
+
+      <p class="article-text">
+        La pseudonymisation ne rend pas les données anonymes au sens du RGPD. Le projet français prévoit des restrictions de communication lorsqu'un salarié pourrait être identifié et renvoie notamment l'effectif minimal à un décret. Distinguez les résultats internes, les informations destinées aux représentants du personnel et celles communicables aux salariés. Voir notre article sur
+        <a href="https://competencesrh.fr/blog/rgpd-salaires-moyennes-anonymes.html" class="link-white-underline">les moyennes salariales et le RGPD</a>.
+      </p>
+
+      <!-- DISPERSION -->
+
+      <h2 class="article-title">Aller plus loin : la dispersion au sein des catégories</h2>
+
+      <p class="article-text">
+        Deux catégories présentant un écart moyen identique peuvent avoir des distributions salariales très différentes. Examinez également les quartiles, les valeurs atypiques et la dispersion, en tenant compte des effectifs.
+        L'<a href="https://competencesrh.fr/analyse-donnees-rh/equite-salariale.html" class="link-white-underline">analyse de l'équité salariale</a>
+        permet d'approfondir ce diagnostic, sans confondre dispersion statistique et discrimination.
+      </p>
+
+      <!-- CALENDRIER -->
+
+      <div class="info-box">
+
+        <p><strong>Le calendrier</strong></p>
+
+        <ul class="article-text">
+
+          <li>
+            <strong>Directive européenne :</strong> premiers rapports au plus tard le 7 juin 2027 pour les employeurs d'au moins 150 salariés, puis annuellement à partir de 250 et tous les trois ans entre 150 et 249 ; le 7 juin 2031 pour ceux de 100 à 149 salariés, puis tous les trois ans.
+          </li>
+
+          <li>
+            <strong>France :</strong> selon le ministère du Travail, l'Index de l'égalité professionnelle est maintenu pour la déclaration 2027. Le projet prévoit un reporting à partir de 50 salariés et une entrée en vigueur progressive. Le calendrier du futur indicateur par catégorie reste à confirmer.
+          </li>
+
+        </ul>
+
+        <p>
+          Pour suivre l'évolution des textes, consultez nos articles sur
+          <a href="https://competencesrh.fr/blog/transparence-salariale-7-indicateurs-strategie.html" class="link-white-underline">les sept indicateurs</a>
+          et
+          <a href="https://competencesrh.fr/blog/transparence-salariale-septembre-2026.html" class="link-white-underline">le projet de transposition français</a>.
+        </p>
+
+      </div>
+
+      <!-- ACCOMPAGNEMENT -->
+
+      <h2 class="article-title">Se faire accompagner</h2>
+
+      <p class="article-text">
+        CompétencesRH accompagne les PME et ETI dans la fiabilisation de leurs données de paie, la construction d'indicateurs reproductibles et l'analyse des écarts de rémunération. L'objectif est de disposer d'un diagnostic documenté, de simulations budgétaires et d'outils de pilotage activables par les équipes RH.
+      </p>
+
+      <p class="article-text">
+        <a href="https://competencesrh.fr/contact.html" class="nav-cta" style="display:inline-block;">
+          Préparer mon diagnostic d'équité salariale →
+        </a>
+      </p>
+
+      <!-- FAQ -->
+
+      <section id="faq" style="margin-top:4rem;padding-top:2rem;border-top:1px solid rgba(128,128,128,.25);">
+
+        <h2 class="article-title">Questions fréquentes</h2>
+
+        <h3 class="article-subtitle">Comment calcule-t-on l'écart de rémunération dans une catégorie ?</h3>
+
+        <p class="article-text">
+          On compare les rémunérations moyennes des femmes et des hommes de la même catégorie : (moyenne H − moyenne F) / moyenne H × 100. On distingue le salaire de base, les composantes variables ou complémentaires et, pour le diagnostic interne, leur total. La méthode réglementaire française reste à confirmer.
+        </p>
+
+        <h3 class="article-subtitle">Que se passe-t-il si l'écart atteint 5 % ?</h3>
+
+        <p class="article-text">
+          La directive prévoit une évaluation conjointe pour les employeurs soumis au reporting si un écart moyen d'au moins 5 % apparaît dans une catégorie, n'est pas objectivement justifié et n'a pas été corrigé dans les six mois suivant la déclaration. Le projet français prévoit des procédures adaptées à l'effectif et renvoie le seuil à un décret.
+        </p>
+
+        <h3 class="article-subtitle">Peut-on utiliser les coefficients de la convention collective comme catégories ?</h3>
+
+        <p class="article-text">
+          Oui, comme point de départ. Il faut cependant vérifier que les postes regroupés présentent des exigences comparables selon des critères objectifs et non sexistes. Un coefficient ne suffit pas à démontrer leur valeur égale.
+        </p>
+
+        <h3 class="article-subtitle">Que faire dans une catégorie à faible effectif ou non mixte ?</h3>
+
+        <p class="article-text">
+          L'écart femmes-hommes n'est pas calculable si un des deux groupes est absent. Une catégorie mixte de faible effectif peut être analysée en interne, mais sa diffusion doit respecter la confidentialité et les futures modalités réglementaires.
+        </p>
+
+      </section>
+
+      <!-- SOURCES OFFICIELLES -->
+
+      <section id="sources" style="margin-top:3rem;">
+
+        <h2 class="article-title">Sources officielles</h2>
+
+        <ul class="article-text">
+
+          <li>
+            <a href="https://eur-lex.europa.eu/eli/dir/2023/970/oj?locale=fr" class="link-white-underline" target="_blank" rel="noopener">
+              Directive (UE) 2023/970 du 10 mai 2023
+            </a>
+            — articles 3, 4, 9, 10 et 12.
+          </li>
+
+          <li>
+            <a href="https://www.senat.fr/leg/pjl25-944.html" class="link-white-underline" target="_blank" rel="noopener">
+              Projet de loi n° 944 déposé au Sénat le 10 septembre 2026
+            </a>
+            — texte et exposé des motifs.
+          </li>
+
+          <li>
+            <a href="https://www.senat.fr/dossier-legislatif/pjl25-944.html" class="link-white-underline" target="_blank" rel="noopener">
+              Dossier législatif du Sénat
+            </a>
+            — état de la procédure.
+          </li>
+
+          <li>
+            <a href="https://travail-emploi.gouv.fr/presentation-en-conseil-des-ministres-du-projet-de-loi-portant-transposition-de-la-directive-relative-legalite-des-remunerations-entre-les-femmes-et-les-hommes-par-la-transparence-des-remunerations" class="link-white-underline" target="_blank" rel="noopener">
+              Ministère du Travail : présentation du projet de transposition
+            </a>.
+          </li>
+
+          <li>
+            <a href="https://travail-emploi.gouv.fr/index-de-legalite-professionnelle-calcul-et-questionsreponses" class="link-white-underline" target="_blank" rel="noopener">
+              Ministère du Travail : Index de l'égalité professionnelle
+            </a>
+            — maintien confirmé en 2027.
+          </li>
+
+          <li>
+            <a href="https://code.travail.gouv.fr/code-du-travail/l3221-2" class="link-white-underline" target="_blank" rel="noopener">
+              Code du travail, article L. 3221-2
+            </a>
+            — principe d'égalité de rémunération.
+          </li>
+
+        </ul>
+
+      </section>
+
+      <p class="article-text" style="font-size:.9rem;opacity:.8;margin-top:2rem;">
+        <strong>Dernière vérification juridique : 29 décembre 2026.</strong>
+        Le projet français n'est pas encore adopté. Les exemples, formules et scripts sont destinés à la préparation d'un diagnostic interne et ne constituent ni une méthode réglementaire française définitive ni un conseil juridique individualisé.
+      </p>
+
+      <!-- AUTEUR -->
+
+      <div class="author-box">
+
+        <p class="article-text"><strong>À propos de l'auteur</strong></p>
+
+        <p class="article-text">
+          CompétencesRH accompagne les PME et ETI sur la data RH, l'équité salariale et l'IA appliquée aux ressources humaines, avec 15 ans d'expérience du métier RH et une pratique de Python et de la data science. Des tribunes sont publiées dans le Journal du Net.
+        </p>
+
+      </div>
+
+    </article>
+
+  </section>
+
+  <footer class="footer">
+
+    <div class="footer-left">
+      <span class="nav-logo">DATA<span>RH</span></span>
+      <p>L'intelligence RH par la donnée.</p>
+    </div>
+
+    <div class="footer-links">
+      <a href="https://competencesrh.fr/">Accueil</a>
+      <a href="https://competencesrh.fr/services.html">Services</a>
+      <a href="https://competencesrh.fr/lexique.html">Lexique IA</a>
+      <a href="https://competencesrh.fr/contact.html">Contact</a>
+    </div>
+
+    <div class="footer-copy">
+      © 2026 CompétencesRH. Tous droits réservés.
+    </div>
+
+  </footer>
+
+  <script src="../main.js"></script>
+
+</body>
+</html>
