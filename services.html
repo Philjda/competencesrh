@@ -4,22 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Consultant Data RH pour PME | Tableaux de bord, indicateurs & IA</title>
+  <title>Consultant Data RH pour PME | Tableaux de bord, indicateurs &amp; IA</title>
   <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "ymacclcqrb");
-</script>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-3ZT1R1H6RV"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-3ZT1R1H6RV');
 </script>
 
   <meta
@@ -65,6 +56,14 @@
       "@type": "OfferCatalog",
       "name": "Services Data RH, GEPP et IA",
       "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Diagnostic data RH",
+            "description": "Diagnostic d'une à deux semaines sur une question RH précise : absences, départs ou écarts de rémunération. Causes probables, limites des données et plan d'action priorisé."
+          }
+        },
         {
           "@type": "Offer",
           "itemOffered": {
@@ -126,6 +125,22 @@
     }
   }
   </script>
+  <style>
+    .service-body h3 { font-size: 1.6rem; font-weight: 700; margin-bottom: 1rem; letter-spacing: -0.01em; }
+    .section-intro { max-width: 760px; margin: -2rem 0 2.5rem; }
+    .section-note { max-width: 760px; margin-top: 2rem; }
+    .card p + p { margin-top: 0.8rem; }
+    .card strong, .service-body strong, .article-text strong { color: var(--text); }
+    .faq-list details { border-bottom: 1px solid var(--border); padding: 1.3rem 0; }
+    .faq-list summary { cursor: pointer; font-weight: 700; }
+    .faq-list details p { font-family: var(--font-mono); font-size: 0.82rem; color: var(--text-muted); line-height: 1.9; margin-top: 0.9rem; max-width: 760px; }
+    .price-table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 0.85rem; }
+    .price-table th, .price-table td { text-align: left; padding: 1.1rem 0.8rem; border-bottom: 1px solid var(--border); color: var(--text-muted); font-weight: 400; }
+    .price-table thead th { color: var(--accent); }
+    .price-table tbody th { color: var(--text); }
+    .price-table td:nth-child(2) { color: var(--white); }
+    @media (max-width: 768px) { .footer { grid-template-columns: 1fr; } .footer-links { flex-wrap: wrap; } .price-table { font-size: 0.68rem; } .price-table th, .price-table td { padding: 0.9rem 0.25rem; } }
+  </style>
 </head>
 
 <body>
@@ -151,269 +166,111 @@
 
 <main>
 
-  <!-- HERO -->
   <section class="page-hero">
-    <div class="section-label">// Services Data RH, GEPP et IA</div>
-
-    <h1 class="page-title">
-      Transformer vos données RH<br />
-      en <em>décisions opérationnelles.</em>
-    </h1>
-
-    <p class="page-sub">
-      CompetencesRH accompagne les PME et les ETI dans la structuration de
-      leurs données RH, le pilotage des effectifs et des compétences,
-      l'automatisation des processus et l'intégration raisonnée de l'IA.
-    </p>
-
-    <div class="hero-actions">
-      <a
-        href="https://competencesrh.fr/contact.html"
-        class="btn-primary"
-      >
-        Évaluer votre projet →
-      </a>
-
-      <a
-        href="#services"
-        class="btn-secondary"
-      >
-        Découvrir nos services
-      </a>
+    <div class="section-label">// Consultant data RH pour PME et ETI</div>
+    <h1 class="page-title">Consultant data RH : <em>comprendre vos chiffres, décider quoi faire.</em></h1>
+    <p class="page-sub">Votre logiciel vous dit que l'absentéisme ou les départs augmentent. Je vous aide à comprendre pourquoi, puis à choisir les actions utiles, avec les données que vous avez déjà.</p>
+    <div class="hero-actions" style="margin-top:2rem;">
+      <a href="https://competencesrh.fr/contact.html" class="btn-primary">Parler de votre situation →</a>
+      <a href="#diagnostic" class="btn-ghost">Voir le diagnostic</a>
+      <a href="#tarifs" class="btn-ghost">Voir les tarifs</a>
     </div>
-
     <div class="hero-stats">
-      <div class="stat">
-        <span class="stat-num">15</span>
-        <span class="stat-label">
-          années d'expérience<br />
-          RH et data
-        </span>
-      </div>
-
+      <div class="stat"><span class="stat-num">15</span><span class="stat-label">années d'expérience<br />RH et data</span></div>
       <div class="stat-divider"></div>
-
-      <div class="stat">
-        <span class="stat-num">120+</span>
-        <span class="stat-label">
-          projets et analyses<br />
-          réalisés
-        </span>
-      </div>
-
+      <div class="stat"><span class="stat-num">2&nbsp;000&nbsp;€</span><span class="stat-label">HT, à partir de,<br />pour un diagnostic</span></div>
       <div class="stat-divider"></div>
-
-      <div class="stat">
-        <span class="stat-num">48h</span>
-        <span class="stat-label">
-          délai de réponse<br />
-          ouvrées
-        </span>
-      </div>
+      <div class="stat"><span class="stat-num">48h</span><span class="stat-label">ouvrées pour une<br />première réponse</span></div>
     </div>
   </section>
 
-  <!-- POSITIONNEMENT -->
-  <section class="section fade-in">
-    <div class="section-label">// Notre proposition de valeur</div>
-
-    <h2 class="section-title">
-      Vos données RH doivent servir<br />
-      à <em>décider, pas seulement à reporter.</em>
-    </h2>
-
-    <div class="positioning-content">
-      <p class="article-text">
-        Beaucoup d'organisations disposent déjà de données RH, mais peinent
-        encore à les consolider, à les interpréter ou à les transformer en
-        actions concrètes.
-      </p>
-
-      <p class="article-text">
-        Notre rôle ne consiste pas seulement à produire un tableau de bord ou
-        un modèle d'intelligence artificielle. Nous relions vos données, vos
-        processus et vos enjeux métiers pour construire des outils qui
-        permettent de comprendre, de décider et d'agir.
-      </p>
-
-      <p class="article-text">
-        Notre approche combine expertise RH, analyse de données, GEPP,
-        automatisation et IA. La technologie reste au service d'un objectif
-        opérationnel : mieux piloter les effectifs, les compétences, les
-        parcours et les processus RH.
-      </p>
-    </div>
-  </section>
-
-  <!-- PROBLEMES CLIENTS -->
-  <section class="section fade-in">
-    <div class="section-label">// Vos enjeux</div>
-
-    <h2 class="section-title">
-      Des données disponibles,<br />
-      mais des décisions encore difficiles
-    </h2>
-
+  <section class="section fade-in" id="diagnostic">
+    <div class="section-label">// Par où commencer</div>
+    <h2 class="section-title">Un diagnostic en 1 à 2 semaines,<br /><em>sur une seule question</em></h2>
+    <p class="article-text section-intro">Vous choisissez la question qui vous préoccupe. Je pars de vos fichiers existants et je vous remets des réponses que vous pouvez présenter à votre direction.</p>
     <div class="cards">
       <div class="card">
-        <div class="card-icon">◈</div>
-        <h3>Vous manquez de visibilité</h3>
-        <p>
-          Vos données sont réparties entre le SIRH, Excel, la paie et plusieurs
-          fichiers métiers. Vous avez besoin d'une vision consolidée des
-          effectifs et des indicateurs RH.
-        </p>
+        <div class="card-icon" aria-hidden="true">01</div>
+        <h3>Pourquoi les absences augmentent-elles ?</h3>
+        <p>Quels services, quels motifs et quelles périodes pèsent le plus, et où agir en premier.</p>
+        <p>À lire : <a href="https://competencesrh.fr/blog/absenteeisme-2026-chiffres-enjeux-rh.html" class="link-white-underline">les chiffres de l'absentéisme</a>.</p>
       </div>
-
       <div class="card">
-        <div class="card-icon">◉</div>
-        <h3>Vos reportings prennent trop de temps</h3>
-        <p>
-          Les mêmes extractions sont reproduites chaque mois. Nous structurons
-          vos indicateurs et automatisons les tâches qui peuvent l'être.
-        </p>
+        <div class="card-icon" aria-hidden="true">02</div>
+        <h3>Pourquoi vos salariés partent-ils ?</h3>
+        <p>Qui part, à quel moment et dans quelles équipes. L'explication attendue n'est pas toujours la bonne.</p>
+        <p>À lire : <a href="https://competencesrh.fr/turnover.html" class="link-white-underline">analyser le turnover</a>.</p>
       </div>
-
       <div class="card">
-        <div class="card-icon">◫</div>
-        <h3>Vos compétences critiques sont difficiles à anticiper</h3>
-        <p>
-          La GEPP et le workforce planning permettent d'identifier les écarts,
-          les métiers sensibles et les actions prioritaires.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-icon">⬡</div>
-        <h3>Vous voulez utiliser l'IA sans perdre la maîtrise</h3>
-        <p>
-          Nous privilégions des usages proportionnés, documentés et supervisés,
-          adaptés à la sensibilité de vos données RH.
-        </p>
+        <div class="card-icon" aria-hidden="true">03</div>
+        <h3>D'où viennent vos écarts de rémunération ?</h3>
+        <p>Ce que l'emploi, l'ancienneté ou le temps de travail expliquent, et ce qui reste à justifier ou à corriger.</p>
+        <p>À lire : <a href="https://competencesrh.fr/blog/transparence-salariale-septembre-2026.html" class="link-white-underline">le projet de loi sur la transparence salariale</a>.</p>
       </div>
     </div>
+    <p class="article-text section-note"><strong>Vous recevez :</strong> un état de la qualité de vos données, une analyse des causes probables, un plan d'action priorisé et une restitution à la direction. Vous pouvez vous arrêter là ou poursuivre.</p>
+    <p class="article-text section-note"><strong>Budget indicatif :</strong> 2&nbsp;000 à 3&nbsp;000&nbsp;€ HT, pour une question et un périmètre définis ensemble.</p>
+    <p class="article-text section-note"><strong>Il me faut :</strong> un export de votre SIRH, de votre paie ou un fichier Excel. Vous n'avez pas à changer d'outil.</p>
   </section>
 
-  <!-- DIFFERENCIATION -->
   <section class="section fade-in">
-    <div class="section-label">// Pourquoi CompetencesRH</div>
-
-    <h2 class="section-title">
-      Une expertise RH avant<br />
-      <em>la technologie</em>
-    </h2>
-
+    <div class="section-label">// Cas clients anonymisés</div>
+    <h2 class="section-title">Ce que l'analyse<br /><em>a changé</em></h2>
     <div class="cards">
       <div class="card">
-        <div class="card-icon">◈</div>
-        <h3>RH + Data</h3>
-        <p>
-          Nous ne partons pas d'un outil à placer. Nous partons d'une question
-          RH ou métier, puis nous sélectionnons le niveau d'analyse et
-          d'automatisation réellement utile.
-        </p>
+        <div class="card-icon" aria-hidden="true">◈</div>
+        <h3>PME industrielle · 200 salariés</h3>
+        <p><strong>Problème :</strong> 40 % de turnover en production. La direction hésitait entre les salaires et le management.</p>
+        <p><strong>Ce que les données ont montré :</strong> le salaire n'était pas le facteur principal. Le manager et la distance domicile-travail pesaient davantage.</p>
+        <p><strong>Résultat observé :</strong> 12 points de turnover en moins sur le périmètre suivi.</p>
       </div>
-
       <div class="card">
-        <div class="card-icon">◉</div>
-        <h3>Une approche adaptée aux PME</h3>
-        <p>
-          Nous commençons par un périmètre maîtrisé et des données disponibles,
-          avant d'élargir le dispositif. L'objectif est d'obtenir rapidement un
-          premier résultat exploitable sans créer une usine à gaz.
-        </p>
+        <div class="card-icon" aria-hidden="true">◉</div>
+        <h3>Cabinet d'expertise comptable · 120 collaborateurs</h3>
+        <p><strong>Problème :</strong> des chefs de mission surchargés et des temps saisis que personne n'exploitait.</p>
+        <p><strong>Intervention :</strong> trois sources réunies dans un tableau de bord Power BI.</p>
+        <p><strong>Résultat observé :</strong> trois surcharges chroniques repérées et 4 heures gagnées par semaine et par gestionnaire.</p>
       </div>
-
       <div class="card">
-        <div class="card-icon">◫</div>
-        <h3>Des livrables transférables</h3>
-        <p>
-          Chaque projet comprend une documentation, une restitution et une
-          transmission des compétences. Vous devez comprendre et pouvoir
-          utiliser la solution après notre intervention.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-icon">⬡</div>
-        <h3>Une gouvernance intégrée</h3>
-        <p>
-          Les accès, la qualité des données, la traçabilité, la sécurité et la
-          supervision humaine sont pris en compte dès le cadrage.
-        </p>
+        <div class="card-icon" aria-hidden="true">◫</div>
+        <h3>ETI de services · 500 salariés</h3>
+        <p><strong>Problème :</strong> 12 heures d'onboarding par embauche, avec des documents dispersés.</p>
+        <p><strong>Intervention :</strong> un parcours automatisé et un assistant relié aux documents internes.</p>
+        <p><strong>Résultat observé :</strong> 2 heures par embauche au lieu de 12.</p>
       </div>
     </div>
+    <p class="article-text section-note">Résultats propres à chaque mission. Périmètre et méthode de mesure disponibles sur demande. <a href="https://competencesrh.fr/realisations.html" class="link-white-underline">Lire les trois cas en détail</a>.</p>
   </section>
 
-  <!-- SERVICES -->
   <section class="section services-list" id="services">
-    <div class="section-label">// Nos services</div>
-
-    <h2 class="section-title">
-      Des solutions construites<br />
-      <em>à partir de vos enjeux</em>
-    </h2>
-
+    <div class="section-label">// Services</div>
+    <h2 class="section-title">Et si le diagnostic<br /><em>appelle une suite ?</em></h2>
+    <p class="article-text section-intro">Cinq prestations, à la carte. Si votre besoin est déjà clair, on peut commencer directement par l'une d'elles.</p>
     <div class="service-item fade-in">
       <div class="service-num">01</div>
-
       <div class="service-body">
-        <h2>Audit et structuration des données RH</h2>
-
-        <p>
-          Nous analysons vos sources, vos indicateurs, vos règles de calcul et
-          vos usages afin d'identifier ce qui peut être fiabilisé, automatisé
-          ou mieux exploité. Voir ce que recouvre la <a href="https://competencesrh.fr/data-rh.html" class="link-white-underline">data RH en PME</a> et la <a href="https://competencesrh.fr/data-rh/qualite-et-gouvernance-donnees-rh.html" class="link-white-underline">qualité des données RH</a>.
-        </p>
-
-        <p>
-          <strong>Livrables :</strong>
-          cartographie des sources, diagnostic de qualité, dictionnaire des
-          indicateurs, recommandations priorisées et feuille de route.
-        </p>
-
-        <p>
-          <strong>Durée indicative :</strong> 1 à 2 semaines
-        </p>
-
+        <h3>Audit et structuration des données RH</h3>
+        <p>Pour les entreprises dont les chiffres diffèrent d'un fichier à l'autre. Je fiabilise les sources et les règles de calcul avant toute analyse.</p>
+        <p>À lire : <a href="https://competencesrh.fr/data-rh.html" class="link-white-underline">la data RH en PME</a> et <a href="https://competencesrh.fr/data-rh/qualite-et-gouvernance-donnees-rh.html" class="link-white-underline">la qualité des données RH</a>.</p>
+        <p><strong>Vous recevez :</strong> cartographie des sources, diagnostic de qualité, dictionnaire des indicateurs et feuille de route.</p>
+        <p><strong>Durée indicative :</strong> 1 à 2 semaines · <strong>Budget indicatif :</strong> 2&nbsp;000 à 3&nbsp;000&nbsp;€ HT</p>
         <ul class="service-tags">
           <li>Qualité des données</li>
           <li>KPI RH</li>
           <li>Gouvernance</li>
-          <li>Feuille de route</li>
         </ul>
       </div>
-
-      <div class="service-accent">◈</div>
+      <div class="service-accent" aria-hidden="true">◈</div>
     </div>
 
     <div class="service-item fade-in">
       <div class="service-num">02</div>
-
       <div class="service-body">
-        <h2>Tableaux de bord et reporting RH</h2>
-
-        <p>
-          Nous construisons des tableaux de bord destinés aux équipes RH, aux
-          managers et aux comités de direction. Le support est choisi selon
-          votre contexte : Power BI, Excel avancé, Python ou outil existant.
-        </p>
-
-        <p>
-          <strong>Livrables :</strong>
-          tableau de bord interactif, documentation des KPI, règles de calcul,
-          connecteurs ou procédure d'actualisation et formation des utilisateurs.
-        </p>
-
-        <p>
-          <strong>Durée indicative :</strong> 2 à 4 semaines
-        </p>
-
-        <p>
-          Nous pouvons partir d'un export Excel ou d'une source SIRH existante.
-          Le remplacement de votre SIRH n'est pas un prérequis. Voir les <a href="https://competencesrh.fr/analyse-donnees-rh/indicateurs-rh.html" class="link-white-underline">indicateurs et KPI RH</a> à suivre et comment <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-rh.html" class="link-white-underline">construire un tableau de bord RH</a>. Pour comprendre la démarche, consultez notre guide de l'<a href="https://competencesrh.fr/analyse-donnees-rh.html" class="link-white-underline">analyse des données RH</a>.
-        </p>
-
+        <h3>Tableaux de bord et reporting RH</h3>
+        <p>Pour ne plus refaire les mêmes extractions chaque mois. Le support dépend de votre contexte : Power BI, Excel, Python ou votre outil actuel. Si un logiciel standard suffit, je vous le dis.</p>
+        <p>À lire : <a href="https://competencesrh.fr/analyse-donnees-rh/indicateurs-rh.html" class="link-white-underline">les indicateurs RH à suivre</a>, <a href="https://competencesrh.fr/analyse-donnees-rh/tableau-de-bord-rh.html" class="link-white-underline">construire un tableau de bord RH</a> et <a href="https://competencesrh.fr/analyse-donnees-rh.html" class="link-white-underline">le guide de l'analyse des données RH</a>.</p>
+        <p><strong>Vous recevez :</strong> tableau de bord interactif, règles de calcul documentées, procédure d'actualisation et formation des utilisateurs.</p>
+        <p><strong>Durée indicative :</strong> 2 à 4 semaines · <strong>Budget indicatif :</strong> 3&nbsp;000 à 5&nbsp;000&nbsp;€ HT</p>
         <ul class="service-tags">
           <li>Power BI</li>
           <li>Excel avancé</li>
@@ -421,179 +278,53 @@
           <li>Connecteurs SIRH</li>
         </ul>
       </div>
-
-      <div class="service-accent">◉</div>
+      <div class="service-accent" aria-hidden="true">◉</div>
     </div>
 
     <div class="service-item fade-in">
       <div class="service-num">03</div>
-
       <div class="service-body">
-        <h2>People Analytics et analyse RH</h2>
-
-        <p>
-          Nous analysons les évolutions de vos effectifs, du turnover, de
-          l'absentéisme ou de l'engagement afin d'identifier les facteurs
-          associés, les populations à examiner et les leviers d'action.
-        </p>
-
-        <p>
-          Lorsque les données et le périmètre le permettent, des modèles
-          statistiques ou prédictifs peuvent compléter l'analyse. Ils servent
-          à éclairer les décisions et non à remplacer le jugement RH ou
-          managérial.
-        </p>
-
-        <p>
-          <strong>Livrables :</strong>
-          rapport d'analyse, indicateurs documentés, modèle exploratoire ou
-          prédictif lorsque cela est justifié, recommandations et restitution
-          à la direction.
-        </p>
-
-        <p>
-          <strong>Durée indicative :</strong> 3 à 6 semaines
-        </p>
-
-        <p>
-          En savoir plus sur <a href="https://competencesrh.fr/data-rh/people-analytics.html" class="link-white-underline">le people analytics</a>,
-          <a
-            href="https://competencesrh.fr/data-rh/people-analytics-limites.html"
-            class="link-white-underline"
-          >
-            les limites du People Analytics
-          </a>
-          et l'analyse du
-          <a
-            href="https://competencesrh.fr/turnover.html"
-            class="link-white-underline"
-          >
-            turnover
-          </a>.
-        </p>
-
+        <h3>People Analytics et analyse RH</h3>
+        <p>Pour approfondir un diagnostic : croiser plusieurs sources, comparer des populations, suivre l'effet d'une action. Un modèle prédictif n'est proposé que si le volume de données le justifie.</p>
+        <p>À lire : <a href="https://competencesrh.fr/data-rh/people-analytics.html" class="link-white-underline">le people analytics</a> et <a href="https://competencesrh.fr/data-rh/people-analytics-limites.html" class="link-white-underline">ses limites</a>.</p>
+        <p><strong>Vous recevez :</strong> rapport d'analyse, indicateurs documentés, recommandations et restitution à la direction.</p>
+        <p><strong>Durée indicative :</strong> 3 à 6 semaines · <strong>Budget indicatif :</strong> 4&nbsp;000 à 5&nbsp;000&nbsp;€ HT</p>
         <ul class="service-tags">
           <li>Effectifs</li>
           <li>Turnover</li>
           <li>Absentéisme</li>
-          <li>Segmentation</li>
+          <li>Rémunération</li>
         </ul>
       </div>
-
-      <div class="service-accent">◈</div>
+      <div class="service-accent" aria-hidden="true">◈</div>
     </div>
 
     <div class="service-item fade-in">
       <div class="service-num">04</div>
-
       <div class="service-body">
-        <h2>GEPP et workforce planning</h2>
-
-        <p>
-          Nous vous aidons à relier votre stratégie, vos emplois, vos
-          compétences et vos besoins futurs. La démarche peut commencer par
-          quelques métiers critiques avant d'être élargie progressivement.
-        </p>
-
-        <p>
-          <strong>Livrables :</strong>
-          cartographie des emplois, référentiel de compétences, analyse des
-          écarts, scénarios d'effectifs et plans d'action de recrutement,
-          formation, mobilité ou transmission.
-        </p>
-
-        <p>
-          <strong>Durée indicative :</strong> 4 à 8 semaines
-        </p>
-
-        <p>
-          Pour les entreprises concernées, la négociation obligatoire sur la
-          GEPP relève notamment du périmètre des entreprises et groupes d'au
-          moins 300 salariés, ainsi que de certains groupes de dimension
-          communautaire. Une PME peut également engager volontairement une
-          démarche proportionnée à ses enjeux.
-        </p>
-
-        <p>
-          Découvrir notre
-          <a
-            href="https://competencesrh.fr/automatisation/processus-gepp-pme.html"
-            class="link-white-underline"
-          >
-            approche du processus GEPP en PME
-          </a>.
-        </p>
-
+        <h3>GEPP et workforce planning</h3>
+        <p>Pour anticiper les départs en retraite, les métiers en tension et les compétences à transmettre. Le forfait porte sur 3 à 5 métiers critiques. Un périmètre plus large fait l'objet d'un devis séparé.</p>
+        <p>À lire : <a href="https://competencesrh.fr/automatisation/processus-gepp-pme.html" class="link-white-underline">le processus GEPP en PME</a>.</p>
+        <p><strong>Vous recevez :</strong> cartographie des emplois, référentiel de compétences, analyse des écarts, scénarios d'effectifs et plan d'action.</p>
+        <p><strong>Durée indicative :</strong> 4 à 8 semaines · <strong>Budget indicatif :</strong> 4&nbsp;000 à 5&nbsp;000&nbsp;€ HT</p>
         <ul class="service-tags">
           <li>GEPP</li>
           <li>Compétences critiques</li>
+          <li>Pyramide des âges</li>
           <li>Scénarios</li>
-          <li>Mobilité interne</li>
         </ul>
       </div>
-
-      <div class="service-accent">◫</div>
+      <div class="service-accent" aria-hidden="true">◫</div>
     </div>
 
     <div class="service-item fade-in">
       <div class="service-num">05</div>
-
       <div class="service-body">
-        <h2>Automatisation RH et IA appliquée</h2>
-
-        <p>
-          Nous automatisons certaines tâches répétitives et concevons des
-          assistants adaptés à vos processus : workflows, recherche
-          documentaire, chatbot RH, extraction d'information ou aide à la
-          classification.
-        </p>
-
-        <p>
-          Une architecture RAG peut notamment faciliter l'accès à une base
-          documentaire RH lorsque les règles, procédures et supports sont
-          nombreux ou dispersés. L'IA intervient alors pour rechercher,
-          rapprocher et synthétiser l'information, avec validation humaine.
-        </p>
-
-        <p>
-          <strong>Livrables :</strong>
-          workflow ou prototype fonctionnel, assistant ou chatbot selon le
-          besoin, documentation, règles de gouvernance et formation des
-          utilisateurs.
-        </p>
-
-        <p>
-          <strong>Durée indicative :</strong> 3 à 6 semaines
-        </p>
-
-        <p>
-          Les usages d'IA ne sont pas conçus pour prendre seuls des décisions
-          individuelles ayant un effet significatif sur les salariés ou les
-          candidats. Les finalités, les accès, les données utilisées et les
-          modalités de supervision sont définis au cadrage.
-        </p>
-
-        <p>
-          Découvrir
-          <a
-            href="https://competencesrh.fr/automatisation.html"
-            class="link-white-underline"
-          >
-            l'automatisation des processus RH
-          </a>
-          et les
-          <a
-            href="https://competencesrh.fr/semantic-search/rag.html"
-            class="link-white-underline"
-          >
-            architectures RAG appliquées aux RH
-          </a>.
-          Pour situer ces usages dans un projet d'ensemble, consultez notre
-          <a href="https://competencesrh.fr/ia-rh.html" class="link-white-underline">guide complet de l'IA RH</a>
-          ou notre offre de
-          <a href="https://competencesrh.fr/conseil-implementation-ia-rh.html" class="link-white-underline">conseil en implémentation IA RH</a>.
-        </p>
-
+        <h3>Automatisation RH et IA appliquée</h3>
+        <p>Pour les tâches répétitives et les questions qui reviennent sans cesse. L'assistant cherche dans vos documents validés, et une personne garde la décision. Le forfait couvre un seul processus ou un seul assistant.</p>
+        <p>À lire : <a href="https://competencesrh.fr/automatisation.html" class="link-white-underline">l'automatisation des processus RH</a>, <a href="https://competencesrh.fr/ia-rh.html" class="link-white-underline">le guide de l'IA RH</a> et <a href="https://competencesrh.fr/conseil-implementation-ia-rh.html" class="link-white-underline">le conseil en implémentation IA RH</a>.</p>
+        <p><strong>Vous recevez :</strong> workflow, prototype ou assistant fonctionnel, documentation, règles d'usage et formation.</p>
+        <p><strong>Durée indicative :</strong> 3 à 6 semaines · <strong>Budget indicatif :</strong> 4&nbsp;000 à 5&nbsp;000&nbsp;€ HT</p>
         <ul class="service-tags">
           <li>Workflows</li>
           <li>Assistant RH</li>
@@ -601,410 +332,114 @@
           <li>Recherche documentaire</li>
         </ul>
       </div>
-
-      <div class="service-accent">⬡</div>
+      <div class="service-accent" aria-hidden="true">⬡</div>
     </div>
+
   </section>
 
-  <!-- LIVRABLES -->
+  <section class="section fade-in" id="tarifs">
+    <div class="section-label">// Tarifs</div>
+    <h2 class="section-title">Des budgets annoncés<br /><em>avant le premier appel</em></h2>
+    <p class="article-text section-intro">Mon tarif est de <strong>600&nbsp;€ HT par jour</strong>. Les jours de travail indiqués sont approximatifs et répartis sur plusieurs semaines pour laisser le temps aux échanges et aux validations.</p>
+    <table class="price-table">
+      <thead><tr><th scope="col">Prestation</th><th scope="col">Budget indicatif HT</th><th scope="col">Travail</th><th scope="col">Étalé sur</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Diagnostic sur une question RH</th><td>2&nbsp;000 à 3&nbsp;000&nbsp;€</td><td>3 à 5 jours</td><td>1 à 2 semaines</td></tr>
+        <tr><th scope="row">Audit et structuration des données</th><td>2&nbsp;000 à 3&nbsp;000&nbsp;€</td><td>3 à 5 jours</td><td>1 à 2 semaines</td></tr>
+        <tr><th scope="row">Tableau de bord RH</th><td>3&nbsp;000 à 5&nbsp;000&nbsp;€</td><td>5 à 8 jours</td><td>2 à 4 semaines</td></tr>
+        <tr><th scope="row">Analyse People Analytics</th><td>4&nbsp;000 à 5&nbsp;000&nbsp;€</td><td>7 à 8 jours</td><td>3 à 6 semaines</td></tr>
+        <tr><th scope="row">Un processus automatisé ou un assistant RH</th><td>4&nbsp;000 à 5&nbsp;000&nbsp;€</td><td>7 à 8 jours</td><td>3 à 6 semaines</td></tr>
+        <tr><th scope="row">GEPP sur 3 à 5 métiers critiques</th><td>4&nbsp;000 à 5&nbsp;000&nbsp;€</td><td>7 à 8 jours</td><td>4 à 8 semaines</td></tr>
+      </tbody>
+    </table>
+    <p class="article-text section-note">Budgets hors taxes, hors licences et hors éventuels coûts d'hébergement ou de connecteurs. Le devis fixe le montant selon le nombre de sources, la qualité des données et l'accompagnement. Au-delà de ces périmètres, un devis séparé est établi au même tarif journalier.</p>
+  </section>
+
   <section class="section fade-in">
-    <div class="section-label">// Ce que vous recevez</div>
-
-    <h2 class="section-title">
-      Des livrables utilisables,<br />
-      <em>pas une boîte noire</em>
-    </h2>
-
+    <div class="section-label">// Échéances</div>
+    <h2 class="section-title">Deux obligations<br /><em>qui demandent des données fiables</em></h2>
     <div class="cards">
       <div class="card">
-        <div class="card-icon">01</div>
-        <h3>Un diagnostic</h3>
-        <p>
-          Vos sources, vos enjeux, vos contraintes et vos priorités sont
-          documentés avant toute construction.
-        </p>
+        <div class="card-icon" aria-hidden="true">50+</div>
+        <h3>Index de l'égalité professionnelle</h3>
+        <p>Les entreprises d'au moins 50 salariés le publient chaque année, au plus tard le 1er mars. Je vous aide à fiabiliser les données, à expliquer le résultat et à chiffrer les corrections.</p>
       </div>
-
       <div class="card">
-        <div class="card-icon">02</div>
-        <h3>Un outil ou un modèle</h3>
-        <p>
-          Tableau de bord, analyse, référentiel, workflow, prototype ou
-          architecture adaptée à votre besoin.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-icon">03</div>
-        <h3>Une documentation</h3>
-        <p>
-          Sources, règles de calcul, limites, conditions de mise à jour et
-          modalités d'utilisation.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-icon">04</div>
-        <h3>Une montée en autonomie</h3>
-        <p>
-          Restitution, formation et support post-livraison pour permettre à
-          vos équipes de poursuivre l'exploitation.
-        </p>
+        <div class="card-icon" aria-hidden="true">300+</div>
+        <h3>Négociation sur les salariés expérimentés</h3>
+        <p>Elle concerne les entreprises et groupes d'au moins 300 salariés dotés d'une section syndicale représentative. Un diagnostic doit la précéder : je prépare les données et leur analyse.</p>
       </div>
     </div>
+    <p class="article-text section-note">Mon intervention porte sur les données et leur interprétation. Elle ne remplace pas l'avis de votre conseil juridique.</p>
   </section>
 
-  <!-- CAS D'USAGE -->
-  <section class="section fade-in">
-    <div class="section-label">// Cas d'usage anonymisés</div>
-
-    <h2 class="section-title">
-      Des situations concrètes,<br />
-      <em>des résultats mesurables</em>
-    </h2>
-
-    <div class="cards">
-
-      <div class="card">
-        <div class="card-icon">◈</div>
-
-        <h3>PME industrielle · 200 salariés</h3>
-
-        <p>
-          <strong>Enjeu :</strong>
-          turnover élevé dans les services techniques.
-        </p>
-
-        <p>
-          <strong>Intervention :</strong>
-          analyse des données disponibles, segmentation des populations et
-          tableau de bord de suivi.
-        </p>
-
-        <p>
-          <strong>Résultat observé :</strong>
-          baisse de 12 points du turnover sur le périmètre suivi.
-        </p>
-
-        <p class="case-note">
-          Résultat anonymisé ; périmètre et méthode de mesure disponibles sur
-          demande.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-icon">◉</div>
-
-        <h3>Entreprise technologique · 80 salariés</h3>
-
-        <p>
-          <strong>Enjeu :</strong>
-          absence de reporting RH consolidé et décisions prises sans indicateur
-          partagé.
-        </p>
-
-        <p>
-          <strong>Intervention :</strong>
-          tableau de bord Power BI connecté aux données disponibles et
-          documentation de 15 KPI.
-        </p>
-
-        <p>
-          <strong>Résultat observé :</strong>
-          identification précoce d'une dérive d'absentéisme et lancement d'un
-          plan d'action.
-        </p>
-
-        <p class="case-note">
-          Cas anonymisé ; résultat présenté selon le périmètre de la mission.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-icon">◫</div>
-
-        <h3>ETI de services · 500 salariés</h3>
-
-        <p>
-          <strong>Enjeu :</strong>
-          onboarding documentaire chronophage et nombreuses questions
-          récurrentes.
-        </p>
-
-        <p>
-          <strong>Intervention :</strong>
-          workflow de suivi et assistant documentaire connecté aux ressources
-          internes validées.
-        </p>
-
-        <p>
-          <strong>Résultat observé :</strong>
-          réduction du temps moyen d'onboarding et prise en charge d'une grande
-          partie des questions récurrentes.
-        </p>
-
-        <p class="case-note">
-          Cas anonymisé ; les indicateurs dépendent du périmètre documentaire
-          retenu.
-        </p>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- METHODE -->
   <section class="section process">
-    <div class="section-label">// Notre méthode</div>
-
-    <h2 class="section-title">
-      Quatre étapes,<br />
-      <em>un projet maîtrisé</em>
-    </h2>
-
+    <div class="section-label">// Méthode</div>
+    <h2 class="section-title">Quatre étapes,<br /><em>un projet maîtrisé</em></h2>
     <div class="process-steps">
-
-      <div class="process-step fade-in">
-        <span class="step-num">1</span>
-        <h3>Écoute</h3>
-        <p>
-          Un échange de cadrage pour comprendre votre problème, vos objectifs,
-          vos données et vos contraintes.
-        </p>
-      </div>
-
-      <div class="process-arrow">→</div>
-
-      <div class="process-step fade-in">
-        <span class="step-num">2</span>
-        <h3>Diagnostic</h3>
-        <p>
-          Analyse de la maturité data, du périmètre, des sources et des
-          conditions de réussite.
-        </p>
-      </div>
-
-      <div class="process-arrow">→</div>
-
-      <div class="process-step fade-in">
-        <span class="step-num">3</span>
-        <h3>Construction</h3>
-        <p>
-          Livraisons itératives, points de suivi et ajustements selon les
-          retours des utilisateurs.
-        </p>
-      </div>
-
-      <div class="process-arrow">→</div>
-
-      <div class="process-step fade-in">
-        <span class="step-num">4</span>
-        <h3>Autonomie</h3>
-        <p>
-          Documentation, formation et support post-livraison pour faciliter la
-          prise en main par vos équipes.
-        </p>
-      </div>
-
+      <div class="process-step fade-in"><span class="step-num">1</span><h3>Écoute</h3><p>Un échange de cadrage gratuit de 45 minutes sur votre problème, vos données et vos contraintes.</p></div>
+      <div class="process-arrow" aria-hidden="true">→</div>
+      <div class="process-step fade-in"><span class="step-num">2</span><h3>Diagnostic</h3><p>Vérification des données, analyse et premières réponses. Vous décidez ensuite de la suite.</p></div>
+      <div class="process-arrow" aria-hidden="true">→</div>
+      <div class="process-step fade-in"><span class="step-num">3</span><h3>Construction</h3><p>Livraisons par étapes et point chaque semaine, si le projet se poursuit.</p></div>
+      <div class="process-arrow" aria-hidden="true">→</div>
+      <div class="process-step fade-in"><span class="step-num">4</span><h3>Autonomie</h3><p>Documentation, formation et support, pour que vos équipes prennent le relais.</p></div>
     </div>
-
-    <p style="max-width:760px;line-height:1.8;margin-top:2rem;opacity:.85;">
-      Une mission peut être courte, avec un diagnostic de 4 à 6 semaines, ou s'inscrire dans un accompagnement de 3 à 6 mois :
-      tableaux de bord Power BI connectés à votre SIRH, modèles de prédiction du turnover, automatisation des reportings récurrents.
-      Interventions en Île-de-France et à distance. 15 ans d'expertise RH et data, plus de 120 projets livrés.
-      Voir la <a href="https://competencesrh.fr/methodologie.html" class="link-white-underline">méthode détaillée</a> et <a href="https://competencesrh.fr/realisations.html" class="link-white-underline">trois cas clients chiffrés</a>.
-    </p>
-    <p style="max-width:760px;line-height:1.8;margin-top:1rem;opacity:.85;">
-      Tribunes publiées dans le Journal du Net : <a href="https://www.journaldunet.com/e-rh/1550947-l-ia-act-en-rh-le-veritable-test-de-maturite-numerique-des-entreprises-francaises/" class="link-white-underline" target="_blank" rel="noopener">l'AI Act en RH</a>, <a href="https://www.journaldunet.com/e-rh/1551397-le-vrai-defi-des-circuits-de-validation-rh/" class="link-white-underline" target="_blank" rel="noopener">le vrai défi des circuits de validation RH</a>, <a href="https://www.journaldunet.com/e-rh/1552017-l-illusion-des-donnees-synthetiques-en-rh-quand-l-innovation-rencontre-le-rgpd/" class="link-white-underline" target="_blank" rel="noopener">les données synthétiques en RH face au RGPD</a>.
-    </p>
+    <p class="article-text section-note">Devis détaillé sous 5 jours une fois le périmètre défini : livrables, durée, budget et exclusions. Un accompagnement complet dure de 3 à 6 mois. J'interviens principalement à distance, et sur site en Île-de-France. <a href="https://competencesrh.fr/methodologie.html" class="link-white-underline">Voir la méthode détaillée</a>.</p>
   </section>
 
-  <!-- GARANTIES -->
   <section class="section fade-in">
-    <div class="section-label">// Nos engagements</div>
-
-    <h2 class="section-title">
-      Un cadre clair,<br />
-      <em>du premier échange à la livraison</em>
-    </h2>
-
-    <div class="cards">
-
-      <div class="card">
-        <div class="card-icon">✓</div>
-        <h3>Réponse sous 48h ouvrées</h3>
-        <p>
-          Chaque demande reçoit une première réponse permettant de préciser le
-          besoin et la prochaine étape.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-icon">✓</div>
-        <h3>Devis détaillé sous 5 jours</h3>
-        <p>
-          Lorsque le périmètre est suffisamment défini, le devis présente les
-          livrables, la durée, le budget et les hypothèses.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-icon">✓</div>
-        <h3>Un périmètre explicite</h3>
-        <p>
-          Les sources, les exclusions, les responsabilités et les conditions de
-          réussite sont précisés avant le lancement.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-icon">✓</div>
-        <h3>Transfert inclus</h3>
-        <p>
-          La documentation, la restitution et la formation sont prévues dans le
-          dispositif de livraison.
-        </p>
-      </div>
-
-    </div>
+    <div class="section-label">// Vos données</div>
+    <h2 class="section-title">Des données sensibles,<br /><em>un cadre fixé dès le départ</em></h2>
+    <p class="article-text">Les finalités, les accès, la durée de conservation et la supervision sont définis avant tout traitement. Je limite les données au nécessaire et je les pseudonymise lorsque le projet le demande.</p>
+    <p class="article-text section-note">Les analyses servent à repérer des tendances et des causes possibles. Aucune ne doit décider seule du sort d'un salarié ou d'un candidat.</p>
+    <p class="article-text section-note">À lire : <a href="https://competencesrh.fr/conformite/rgpd-donnees-salaries.html" class="link-white-underline">le RGPD appliqué aux données salariés</a> et <a href="https://competencesrh.fr/conformite/ai-act-pme-guide.html" class="link-white-underline">l'AI Act pour les PME</a>.</p>
+    <p class="article-text section-note">Mes tribunes dans le Journal du Net : <a href="https://www.journaldunet.com/e-rh/1550947-l-ia-act-en-rh-le-veritable-test-de-maturite-numerique-des-entreprises-francaises/" class="link-white-underline" target="_blank" rel="noopener">l'AI Act en RH</a>, <a href="https://www.journaldunet.com/e-rh/1551397-le-vrai-defi-des-circuits-de-validation-rh/" class="link-white-underline" target="_blank" rel="noopener">les circuits de validation RH</a> et <a href="https://www.journaldunet.com/e-rh/1552017-l-illusion-des-donnees-synthetiques-en-rh-quand-l-innovation-rencontre-le-rgpd/" class="link-white-underline" target="_blank" rel="noopener">les données synthétiques face au RGPD</a>.</p>
   </section>
 
-  <!-- CONFORMITE -->
-  <section class="section fade-in">
-    <div class="section-label">// Données et gouvernance</div>
-
-    <h2 class="section-title">
-      Une IA utile,<br />
-      <em>mais toujours gouvernée</em>
-    </h2>
-
-    <p class="article-text">
-      Les projets RH peuvent mobiliser des données personnelles et parfois
-      sensibles. Nous définissons donc les finalités, les accès, les sources,
-      les règles de conservation et les modalités de supervision avant de
-      déployer un traitement.
-    </p>
-
-    <p class="article-text">
-      Les analyses peuvent aider à repérer des tendances, des écarts ou des
-      facteurs associés à une situation. Elles ne doivent pas être utilisées
-      comme une décision entièrement automatisée concernant un salarié ou un
-      candidat lorsqu'elle produit un effet juridique ou un effet significatif
-      similaire.
-    </p>
-
-    <p class="article-text">
-      Lorsque le projet le nécessite, le cadrage prend également en compte la
-      minimisation des données, la pseudonymisation, la traçabilité, la
-      sécurité, l'information des personnes et l'analyse des risques.
-    </p>
-
-    <p class="article-text">
-      En savoir plus sur
-      <a
-        href="https://competencesrh.fr/conformite/rgpd-donnees-salaries.html"
-        class="link-white-underline"
-      >
-        le RGPD appliqué aux données salariés
-      </a>
-      et sur
-      <a
-        href="https://competencesrh.fr/conformite/ai-act-pme-guide.html"
-        class="link-white-underline"
-      >
-        l'AI Act pour les PME
-      </a>.
-    </p>
-  </section>
-
-  <!-- CTA -->
-  <section class="cta-band">
-    <div class="cta-band-inner">
-      <p class="cta-band-text">
-        Un enjeu de pilotage RH,<br />
-        <em>une donnée à structurer ou un processus à automatiser ?</em>
-      </p>
-
-      <a
-        href="https://competencesrh.fr/contact.html"
-        class="btn-primary"
-      >
-        Évaluer votre projet →
-      </a>
-    </div>
-  </section>
-
-  <!-- FAQ -->
   <section class="section fade-in">
     <div class="section-label">// Questions fréquentes</div>
-
-    <h2 class="section-title">
-      Avant de lancer<br />
-      <em>votre projet</em>
-    </h2>
-
+    <h2 class="section-title">Avant de<br /><em>se lancer</em></h2>
     <div class="faq-list">
-
       <details>
-        <summary>Combien coûte un projet Data RH ?</summary>
-        <p>
-          Le budget dépend du périmètre, des sources de données et du niveau d'accompagnement souhaité. Il est établi sur devis après l'échange de cadrage.
-        </p>
+        <summary>Combien coûte une mission ?</summary>
+        <p>Mon tarif est de 600&nbsp;€ HT par jour. Comptez 2&nbsp;000 à 3&nbsp;000&nbsp;€ HT pour un diagnostic ou un audit de données, 3&nbsp;000 à 5&nbsp;000&nbsp;€ HT pour un tableau de bord et 4&nbsp;000 à 5&nbsp;000&nbsp;€ HT pour une analyse approfondie, une automatisation ou une démarche GEPP. Le devis fixe le montant après l'échange de cadrage, qui est gratuit.</p>
       </details>
-
+      <details>
+        <summary>J'ai déjà un logiciel avec des tableaux de bord. Pourquoi faire appel à vous ?</summary>
+        <p>Gardez-le. Il vous donne les chiffres. J'interviens pour en vérifier la fiabilité, les croiser avec d'autres sources, en chercher les causes et vous aider à décider.</p>
+      </details>
       <details>
         <summary>Faut-il changer de SIRH ?</summary>
-        <p>
-          Non. Le projet peut partir de votre SIRH existant, d'une API ou
-          d'exports Excel. L'objectif est d'abord de valoriser les données
-          disponibles et de définir les besoins d'intégration réellement
-          nécessaires.
-        </p>
+        <p>Non. Je pars de votre SIRH existant, d'une API ou d'exports Excel.</p>
       </details>
-
+      <details>
+        <summary>Nos données sont incomplètes. Est-ce un obstacle ?</summary>
+        <p>Rarement au départ. Le diagnostic précise ce que vos données permettent de conclure, ce qu'elles ne permettent pas et ce qu'il faut corriger en priorité.</p>
+      </details>
       <details>
         <summary>Travaillez-vous à distance ou sur site ?</summary>
-        <p>
-          Les missions sont principalement réalisées à distance, avec des
-          réunions de cadrage et de suivi en visioconférence. Des interventions
-          sur site peuvent être prévues pour les phases de lancement, d'atelier
-          ou de formation. Les éventuels déplacements sont précisés dans le
-          devis.
-        </p>
+        <p>Principalement à distance. Je peux me déplacer pour un lancement, un atelier ou une formation. Les déplacements figurent au devis.</p>
       </details>
-
       <details>
-        <summary>Quels sont vos délais d'intervention ?</summary>
-        <p>
-          Une première réponse est apportée sous 48 heures ouvrées. Le
-          démarrage dépend ensuite de la disponibilité des parties prenantes,
-          du périmètre et de l'accès aux données. Un calendrier prévisionnel est
-          fourni avec le devis.
-        </p>
+        <summary>Quand pouvez-vous commencer ?</summary>
+        <p>Vous recevez une première réponse sous 48 heures ouvrées. Le démarrage dépend ensuite du périmètre et de l'accès aux données. Le calendrier est joint au devis.</p>
       </details>
-
       <details>
-        <summary>Proposez-vous une formation des équipes ?</summary>
-        <p>
-          Oui. La restitution, la documentation et une session de transfert
-          sont prévues selon le périmètre de la mission. Un support
-          post-livraison peut également être défini afin de faciliter
-          l'appropriation et la mise à jour des livrables.
-        </p>
+        <summary>Formez-vous nos équipes ?</summary>
+        <p>Oui. La restitution, la documentation et une session de transfert sont prévues selon le périmètre de la mission.</p>
       </details>
-
       <details>
-        <summary>
-          La GEPP est-elle obligatoire pour toutes les PME ?
-        </summary>
-        <p>
-          Non. La négociation obligatoire sur la GEPP concerne notamment les
-          entreprises et groupes d'au moins 300 salariés, ainsi que certains
-          groupes de dimension communautaire. Une PME peut toutefois mettre en
-          place volontairement une démarche GEPP proportionnée à ses enjeux de
-          recrutement, de compétences, de mobilité ou de transformation.
-        </p>
+        <summary>La GEPP est-elle obligatoire pour toutes les PME ?</summary>
+        <p>Non. La négociation obligatoire concerne notamment les entreprises et groupes d'au moins 300 salariés, ainsi que certains groupes de dimension communautaire. Une PME peut engager la démarche volontairement.</p>
       </details>
+    </div>
+  </section>
 
+  <section class="cta-band">
+    <div class="cta-band-inner">
+      <p class="cta-band-text">Absences, départs, écarts de salaire :<br /><em>quelle question voulez-vous éclaircir ?</em></p>
+      <a href="https://competencesrh.fr/contact.html" class="btn-primary">Réserver un échange de 45 minutes →</a>
     </div>
   </section>
 
